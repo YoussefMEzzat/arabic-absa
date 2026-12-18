@@ -1,0 +1,233 @@
+{
+ "question": "فندق مكارم أم القرى: إيه الجانب اللي محتاج تحسين أكتر من غيره، وإيه الحاجات المحددة اللي النزلاء اشتكوا منها فيه؟",
+ "mode": "full",
+ "status": "answered",
+ "answer": "**الخلاصة:** الجانب الذي محتاج تحسينه أكتر هو \"المرافق\" (FACILITIES).\n\n- 53.1% سلبي (n=143) في \"المرافق\"، مع 76 شكوى سلبية.\n- 53.1% سلبي (n=143) في \"المرافق\"، مع 76 شكوى سلبية.\n\nالإشكالات المحددة:\n- ضيق المواقف ونقص التنظيف [R:391828]\n- ضعف الواي فاي [R:393242]\n- مطعم غير مميز وقلة في الخدمات [R:393364]\n- الباصات تحتاج نظافة أكثر [R:392470]\n\nملاحظة النموذج: الجانب المذكور هو توقعات نموذج، وليس تسمية بشرية. دقة التصنيف: 0.8917 على جوهر المراجعات.",
+ "tool_calls": 2,
+ "tools_used": [
+  "priority_score",
+  "top_complaints"
+ ],
+ "cited_ids": [
+  391828,
+  392470,
+  393242,
+  393364
+ ],
+ "retrieved_ids": [
+  391828,
+  392301,
+  392470,
+  393242,
+  393364
+ ],
+ "verification": {
+  "passed": true,
+  "attempts": [
+   {
+    "attempt": 0,
+    "deterministic": [],
+    "llm": [],
+    "llm_status": "supported"
+   }
+  ]
+ },
+ "trace": {
+  "question": "فندق مكارم أم القرى: إيه الجانب اللي محتاج تحسين أكتر من غيره، وإيه الحاجات المحددة اللي النزلاء اشتكوا منها فيه؟",
+  "mode": "full",
+  "total_seconds": 36.2,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=ok: The question asks for the most critical aspect needing improvement and specific complaints, both of which can be answered using our data on hotel aspects and negative target words. | steps=['priority_score: Identify the aspect with the highest priority (volume x negativity) for فندق مكارم أم القرى.', \"top_complaints: Find the most frequent negative target words (e.g., 'المكيف', 'النظافة') for the top-priority aspect of فندق مكارم أم القرى.\"]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 9.61
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call priority_score",
+    "tool": "priority_score",
+    "args": {
+     "hotel": "فندق مكارم أم القرى"
+    },
+    "result": {
+     "hotel": "فندق مكارم أم القرى",
+     "formula": "priority = 100 * (negative + 20*p_all_hotels) / (n + 20) * n / n_reviews",
+     "n_reviews": 300,
+     "ranking": [
+      {
+       "aspect": "FACILITIES",
+       "n": 143,
+       "negative": 76,
+       "pct_negative": 53.1,
+       "avg_negative_rate_all_hotels": 63.1,
+       "priority": 25.91,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 1
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 178,
+       "negative": 69,
+       "pct_negative": 38.8,
+       "avg_negative_rate_all_hotels": 37.8,
+       "priority": 22.94,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 2
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 50,
+       "negative": 41,
+       "pct_negative": 82.0,
+       "avg_negative_rate_all_hotels": 82.2,
+       "priority": 13.68,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 3
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 71,
+       "negative": 39,
+       "pct_negative": 54.9,
+       "avg_negative_rate_all_hotels": 45.6,
+       "priority": 12.52,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 4
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 49,
+       "negative": 31,
+       "pct_negative": 63.3,
+       "avg_negative_rate_all_hotels": 60.1,
+       "priority": 10.18,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 5
+      },
+      {
+       "aspect": "PRICE",
+       "n": 59,
+       "negative": 25,
+       "pct_negative": 42.4,
+       "avg_negative_rate_all_hotels": 71.7,
+       "priority": 9.79,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 6
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 62,
+       "negative": 29,
+       "pct_negative": 46.8,
+       "avg_negative_rate_all_hotels": 11.5,
+       "priority": 7.89,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 7
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 49,
+       "negative": 20,
+       "pct_negative": 40.8,
+       "avg_negative_rate_all_hotels": 39.6,
+       "priority": 6.61,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 8
+      },
+      {
+       "aspect": "HOTEL",
+       "n": 120,
+       "negative": 44,
+       "pct_negative": 36.7,
+       "avg_negative_rate_all_hotels": 32.3,
+       "priority": 14.42,
+       "small_sample": false,
+       "actionable": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 3.03
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "decides to call top_complaints",
+    "tool": "top_complaints",
+    "args": {
+     "hotel": "فندق مكارم أم القرى",
+     "aspect": "FACILITIES"
+    },
+    "result": {
+     "hotel": "فندق مكارم أم القرى",
+     "aspect": "FACILITIES",
+     "negative_opinions": 76,
+     "complaints": [
+      {
+       "target": "الباصات",
+       "count": 9,
+       "example_review_id": 392470,
+       "example": "<review>١- المواقف مزدحمه جداً ٢- الباصات الناقله للحرم مقبوله لكن تحتاج لنظافه اكثر٣- مع علمي بنظام الفنادق واوقات استلام وتسليم الغرف ان كان بالامكن تحديد تسعيره ان احتجت لتأخير استلام الغرفه علماً ان ادارة الفندق تعاونت معي جدا في التأخير.</review>"
+      },
+      {
+       "target": "المطعم",
+       "count": 8,
+       "example_review_id": 393364,
+       "example": "<review>لا يوجد القنوات المتاحة و المعروفة في النايل سات خدمات المطعم سيئ حيث لا يرد على الإتصالات</review>"
+      },
+      {
+       "target": "المواقف",
+       "count": 7,
+       "example_review_id": 391828,
+       "example": "<review>مكان الأفطار غير نظيف ويوجد كثير من الذباب في المطعم-حجم دورة المياه صغير جدا-المواقف ضيقه جدا ولا يوجد الكثير.</review>"
+      },
+      {
+       "target": "الواي فاي",
+       "count": 7,
+       "example_review_id": 393242,
+       "example": "<review>الفندق لا يليق ب 5 نجوم 1/ الباص يقف بعيد عن الحرم 2/ الإفطار أقل من العادي وغير مميز 3/ الشراشف عليها بقع من الحبر 4 / لا يوجد مقهى في اللوبي 5/ قلة عدد الموظفين 6/ ضعف في الواي فاي 7/ لا يوجد عوازل بين الغرف مما أدى الى الإزعاج أثناء النوم</review>"
+      },
+      {
+       "target": "مواقف السيارات",
+       "count": 5,
+       "example_review_id": 392301,
+       "example": "<review>مواقف السيارات تحتاج لعناية وترتيب أفضل</review>"
+      }
+     ]
+    },
+    "seconds": 4.38
+   },
+   {
+    "step": 4,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** الجانب الذي محتاج تحسينه أكتر هو \"المرافق\" (FACILITIES).\n\n- 53.1% سلبي (n=143) في \"المرافق\"، مع 76 شكوى سلب...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 17.4
+   },
+   {
+    "step": 5,
+    "role": "Verifier",
+    "thought": "PASS",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 1.8
+   }
+  ]
+ }
+}

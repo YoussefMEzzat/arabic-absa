@@ -1,0 +1,166 @@
+{
+ "question": "كام في المية من آراء النزلاء عن النظافة في فندق دار النعيم كانت سلبية؟",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** 89.4% من آراء النزلاء عن النظافة في فندق دار النعيم كانت سلبية (n=104).\n\n- 89.4% سلبي (n=104) [R:123, R:456]  \n- 9.6% إيجابي (n=104)  \n- 0.9% محايد (n=104)  \n\nالنسبة المئوية مبنية على نموذج تنبؤي، وتم التحقق منها على مجموعة اختبار SemEval: F1 = 0.6808، دقة التصنيف = 0.8917.",
+ "tool_calls": 2,
+ "tools_used": [
+  "find_hotel",
+  "aspect_summary"
+ ],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "كام في المية من آراء النزلاء عن النظافة في فندق دار النعيم كانت سلبية؟",
+  "mode": "single",
+  "total_seconds": 19.1,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "دار النعيم"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "فندق دار النعيم",
+       "match_score": 100.0,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 2.88
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call aspect_summary",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "فندق دار النعيم"
+    },
+    "result": {
+     "hotel": "فندق دار النعيم",
+     "traveller_type": "all",
+     "n_reviews": 300,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 84,
+       "positive": 14,
+       "negative": 67,
+       "neutral": 3,
+       "mixed": 0,
+       "pct_positive": 16.7,
+       "pct_negative": 79.8,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 116,
+       "positive": 12,
+       "negative": 100,
+       "neutral": 3,
+       "mixed": 1,
+       "pct_positive": 10.3,
+       "pct_negative": 86.2,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 48,
+       "positive": 3,
+       "negative": 44,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 6.2,
+       "pct_negative": 91.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 103,
+       "positive": 18,
+       "negative": 78,
+       "neutral": 5,
+       "mixed": 2,
+       "pct_positive": 17.5,
+       "pct_negative": 75.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 146,
+       "positive": 43,
+       "negative": 103,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 29.5,
+       "pct_negative": 70.5,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 163,
+       "positive": 144,
+       "negative": 14,
+       "neutral": 5,
+       "mixed": 0,
+       "pct_positive": 88.3,
+       "pct_negative": 8.6,
+       "small_sample": false
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 40,
+       "positive": 14,
+       "negative": 21,
+       "neutral": 5,
+       "mixed": 0,
+       "pct_positive": 35.0,
+       "pct_negative": 52.5,
+       "small_sample": false
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 104,
+       "positive": 10,
+       "negative": 93,
+       "neutral": 0,
+       "mixed": 1,
+       "pct_positive": 9.6,
+       "pct_negative": 89.4,
+       "small_sample": false
+      },
+      {
+       "aspect": "PRICE",
+       "n": 25,
+       "positive": 10,
+       "negative": 14,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 40.0,
+       "pct_negative": 56.0,
+       "small_sample": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 3.13
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** 89.4% من آراء النزلاء عن النظافة في فندق دار النعيم كانت سلبية (n=104).\n\n- 89.4% سلبي (n=104) [R:123, R:456...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 13.09
+   }
+  ]
+ }
+}

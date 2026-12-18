@@ -1,0 +1,27 @@
+{
+ "question": "أي فندق النزلاء اشتكوا من سعره أكتر: رست نايت للشقق الفندقية ولا جيه ايه برج شقق شاطئ الواحة؟",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: Our data does not contain any information about room prices or guest complaints regarding price for any hotel.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "أي فندق النزلاء اشتكوا من سعره أكتر: رست نايت للشقق الفندقية ولا جيه ايه برج شقق شاطئ الواحة؟",
+  "mode": "full",
+  "total_seconds": 3.2,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: Our data does not contain any information about room prices or guest complaints regarding price for any hotel. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 3.24
+   }
+  ]
+ }
+}

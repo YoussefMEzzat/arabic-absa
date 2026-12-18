@@ -1,0 +1,324 @@
+D:\OneDrive\Desktop\arabic-absa\notebook\Arabic_ABSA_Review_Intelligence.py:207: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+D:\OneDrive\Desktop\arabic-absa\notebook\Arabic_ABSA_Review_Intelligence.py:207: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+D:\OneDrive\Desktop\arabic-absa\notebook\Arabic_ABSA_Review_Intelligence.py:207: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+FAST_DEV_RUN=True  LOAD_TRAINED=False  RUN_AGENT_EVAL=True
+Project root: D:\OneDrive\Desktop\arabic-absa
+Python 3.11.17 | torch 2.14.1+cu126 | transformers 4.57.6 | sklearn 1.9.1 | pandas 3.1.2 | numpy 2.4.6
+Device: cuda | NVIDIA GeForce RTX 3060 Laptop GPU
+All SemEval counts match.
+                 train  test     expected
+aspect                                   
+HOTEL             1814   465  (1814, 465)
+SERVICE           1709   438  (1709, 438)
+LOCATION           921   258   (921, 258)
+FACILITIES         906   234   (906, 234)
+ROOMS              795   182   (795, 182)
+FOOD_DRINKS        779   197   (779, 197)
+CLEANLINESS        716   169   (716, 169)
+PRICE              518   106   (518, 106)
+ROOMS_AMENITIES    446   105   (446, 105)
+{
+ "null_targets_train": 889,
+ "null_targets_test": 232,
+ "conflict_pairs_train": 94,
+ "conflict_pairs_test": 28,
+ "explicit_targets_train": 9620,
+ "offsets_matching_text": 9620,
+ "targets_not_on_word_boundary": 1796,
+ "targets_not_on_word_boundary_pct": 18.7,
+ "train_sentences_leaked_from_test": 5,
+ "out_of_scope_train": 10,
+ "out_of_scope_test": 2,
+ "no_opinion_train": 12
+}
+Leaked sentences: ['لا أوصي به', 'فندق سيئ جدا', 'فندق جميل', 'فندق سيئ', 'الأثاث قديم جدًا والخدمة سيئة ولا أنصح أحد بالإقامة فيه']
+           train  dev  test
+reviews      265  101   130
+sentences    300  120   150
+opinions     654  259   303
+Word length percentiles (train): {0.5: 18.0, 0.9: 40.0, 0.99: 65.98999999999978}
+                                      size  mean
+hotel                                           
+فندق دار النعيم                        300  2.47
+الأصيل أجياد                           300  3.13
+أجنحة طيبة أراك                        300  3.34
+فندق جولدن توليب المكتان               300  3.52
+المروة ريحان من روتانا - مكة           300  3.55
+فندق مكارم أم القرى                    300  3.80
+هيلتون جدة                             300  3.84
+برايد للشقق الفندقية                   300  3.85
+فندق وان تو وان - كونكورد الفجيرة      300  3.91
+رست نايت للشقق الفندقية                300  3.93
+دوسيت ريزيدنس مرسى دبي                 300  3.98
+رمادا الشارقة للشقق الفندقية           300  4.02
+فندق مكة هيلتون                        300  4.09
+جيه ايه برج شقق شاطئ الواحة            300  4.12
+ستارز هوم للاجنحة الفندقية - الحمراء   300  4.22
+أجنحة بودل التحلية                     300  4.28
+سوفتيل دبي جميرا بيتش                  300  4.29
+سوفيتل دبي داون تاون                   300  4.34
+انتركونتيننتال دبي فيستيفال سيتي       300  4.49
+روزوود أبوظبي                          300  4.68
+Reviews with a title stripped: 0.999
+                                     title                                                                                                                                                                                                                                                                                                                        body
+0  الشقق واسعة ومريحة جدا والأثاث راقي جدا                                                                                                                                                                                                                                                      كل شي ممتاز. الخدمة سيئة و أواني المطبخ قليلة والمواقف ضيقة في البدروم
+1                                 استثنائي                                                                                                                                                                                                                                                                                                    كانت الاقامة جميلة. لاشي
+2                             اقامه ممتازة  مكان جميل تعامل راقي من طاقم العمل واخص بالشكر الاستاذ محمود على كرمه ورقي تعامله ونتمنى ان نجد مثله اصحاب قرارات في مثل هذه المواقع اللي اساسها الاخلاق الطيبه والتعامل الراقي. السعر مبالغ فيه وطريقة احتساب مدة الاقامة وكذلك المصاعد متعبة وبطئية والنت لايرقى الى مستوى السكن ظعيف جدا جدا جدا ويحتاج الى اعادة النظر
+3                                    ممتاز                                                                                                                                                                                                                                                           موقع الفندق ممتاز. يحتاج لزيادة عدد المواقف للسيارات وتركيب مضلات
+4                         فندق جميل وهاديء                                                                                                                                                                                                                                                                فندق ممتاز 10 / 10 شكرا لكل العاملين في بودل التحلية. لا شيء
+                                                                     raw                                           light                                      aggressive
+0   الفندق جمييييييل جداااا والموظفين مش متعاونين خالص 😡 www.booking.com  الفندق جمييل جداا والموظفين مش متعاونين خالص 😡  الفندق جمييل جداا والموظفين مش متعاونين خالص 😡
+1  <b>الغرفة</b> نظيـــــفة لكن الإفطار غير متنوع، للتواصل test@mail.com     الغرفة نظيفة لكن الإفطار غير متنوع، للتواصل     الغرفه نظيفه لكن الافطار غير متنوع، للتواصل
+2                               المُوقِع مُمتاز والسعر مناسب جدا جدا!!!!          المُوقِع مُمتاز والسعر مناسب جدا جدا!!             الموقع ممتاز والسعر مناسب جدا جدا!!
+Share of SemEval train sentences changed by light cleaning: 17.7%
+HARD bodies changed by light cleaning: 14.1%
+train  Task A sentences=  300  Task B rows=  560  Task C pairs=  568 (with >=1 span: 509)
+dev    Task A sentences=  120  Task B rows=  224  Task C pairs=  226 (with >=1 span: 211)
+test   Task A sentences=  150  Task B rows=  303  Task C pairs=  275 (with >=1 span: 249)
+Task B train polarity share: {'positive': 0.593, 'negative': 0.352, 'neutral': 0.055}
+  C=0.1: dev micro-F1=0.5054 at threshold -0.15
+  C=0.3: dev micro-F1=0.5074 at threshold -0.25
+  C=1.0: dev micro-F1=0.5093 at threshold -0.25
+SVM Task A dev: {'micro_f1': 0.5093, 'micro_precision': 0.5396, 'micro_recall': 0.4823, 'macro_f1': 0.1398, 'macro_precision': 0.1484, 'macro_recall': 0.146} 
+chosen C = 1.0 threshold = -0.25
+  C=0.1: dev macro-F1=0.4976
+  C=0.3: dev macro-F1=0.5005
+  C=1.0: dev macro-F1=0.4865
+SVM Task B dev: {'accuracy': 0.7366, 'macro_f1': 0.5005, 'per_class_f1': {'positive': 0.8175, 'negative': 0.6839, 'neutral': 0.0}}
+SVM Task A test @34: {'micro_f1': 0.4436, 'micro_precision': 0.477, 'micro_recall': 0.4145, 'macro_f1': 0.1446, 'macro_precision': 0.1462, 'macro_recall': 0.1597}
+SVM Task A test @9 : {'micro_f1': 0.5366, 'micro_precision': 0.5764, 'micro_recall': 0.5019, 'macro_f1': 0.4143, 'macro_precision': 0.4884, 'macro_recall': 0.3873}
+SVM Task B test: {'accuracy': 0.7129, 'macro_f1': 0.5472, 'per_class_f1': {'positive': 0.7753, 'negative': 0.7042, 'neutral': 0.1622}}C:\Users\dell\miniconda3\envs\absa\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\dell\.cache\huggingface\hub\models--aubmindlab--bert-base-arabertv02. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+Task B class weights (pos/neg/neu): [0.56 0.95 6.02]
+{'epoch': 1, 'train_loss': 0.7959, 'dev_macro_f1': 0.0388}
+{'epoch': 2, 'train_loss': 0.6865, 'dev_macro_f1': 0.0684}
+{'epoch': 1, 'train_loss': 1.0823, 'dev_macro_f1': 0.4179}
+{'epoch': 2, 'train_loss': 0.8519, 'dev_macro_f1': 0.4959}
+ epoch  train_loss  dev_macro_f1
+     1      0.7959        0.0388
+     2      0.6865        0.0684
+ epoch  train_loss  dev_macro_f1
+     1      1.0823        0.4179
+     2      0.8519        0.4959
+BiLSTM Task A test @34: {'micro_f1': 0.2579, 'micro_precision': 0.1645, 'micro_recall': 0.5964, 'macro_f1': 0.0579, 'macro_precision': 0.0368, 'macro_recall': 0.1937}
+BiLSTM Task B test: {'accuracy': 0.5446, 'macro_f1': 0.4381, 'per_class_f1': {'positive': 0.5768, 'negative': 0.6199, 'neutral': 0.1176}}
+LOCATION#GENERAL       -> positive | top attended: ['لكن', 'جدا', '##يب', 'شيء']
+FOOD_DRINKS#QUALITY    -> neutral  | top attended: ['لكن', 'جدا', '##يب', 'شيء']
+[A AraBERT seed=42] {'epoch': 1, 'train_loss': 0.9464, 'dev_metric': 0.0493, 'elapsed_s': 1.7}
+C:\Users\dell\miniconda3\envs\absa\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\dell\.cache\huggingface\hub\models--UBC-NLP--MARBERTv2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at UBC-NLP/MARBERTv2 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+[A MARBERTv2 seed=42] {'epoch': 1, 'train_loss': 0.9065, 'dev_metric': 0.0851, 'elapsed_s': 0.9}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[B AraBERT seed=42] {'epoch': 1, 'train_loss': 0.9449, 'dev_metric': 0.304, 'elapsed_s': 0.9}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at UBC-NLP/MARBERTv2 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[B MARBERTv2 seed=42] {'epoch': 1, 'train_loss': 1.0566, 'dev_metric': 0.3938, 'elapsed_s': 1.0}
+Some weights of BertForTokenClassification were not initialized from the model checkpoint at UBC-NLP/MARBERTv2 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+D:\OneDrive\Desktop\arabic-absa\notebook\Arabic_ABSA_Review_Intelligence.py:1351: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+Dev winners: {'A': 'MARBERTv2', 'B': 'MARBERTv2'}
+task   encoder  seed  best_epoch_dev  epochs_run  train_time_s  test_micro_f1_34  test_macro_f1_34  test_micro_f1_9  test_macro_f1_9  test_micro_f1_34_global_t  test_accuracy  test_macro_f1  test_neutral_f1
+   A   AraBERT    42          0.0493           1           2.0            0.2092            0.0538           0.3438           0.2866                     0.1692            NaN            NaN              NaN
+   A MARBERTv2    42          0.0851           1           1.3            0.2142            0.0711           0.3490           0.2732                     0.1600            NaN            NaN              NaN
+   B   AraBERT    42          0.3040           1           1.2               NaN               NaN              NaN              NaN                        NaN         0.5215         0.2400              0.0
+   B MARBERTv2    42          0.3938           1           1.5               NaN               NaN              NaN              NaN                        NaN         0.6040         0.3919              0.0
+{
+ "A": {
+  "test_micro_f1_34": {
+   "mean": 0.2142,
+   "std": 0.0
+  },
+  "test_macro_f1_34": {
+   "mean": 0.0711,
+   "std": 0.0
+  },
+  "test_micro_f1_9": {
+   "mean": 0.349,
+   "std": 0.0
+  },
+  "test_macro_f1_9": {
+   "mean": 0.2732,
+   "std": 0.0
+  },
+  "encoder": "MARBERTv2",
+  "n_seeds": 1
+ },
+ "B": {
+  "test_accuracy": {
+   "mean": 0.604,
+   "std": 0.0
+  },
+  "test_macro_f1": {
+   "mean": 0.3919,
+   "std": 0.0
+  },
+  "test_neutral_f1": {
+   "mean": 0.0,
+   "std": 0.0
+  },
+  "encoder": "MARBERTv2",
+  "n_seeds": 1
+ }
+}
+[C MARBERTv2 seed=42] {'epoch': 1, 'train_loss': 1.3368, 'dev_metric': 0.0433, 'elapsed_s': 0.9}
+`torch_dtype` is deprecated! Use `dtype` instead!
+D:\OneDrive\Desktop\arabic-absa\notebook\Arabic_ABSA_Review_Intelligence.py:207: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at UBC-NLP/MARBERTv2 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Task C encoder: MARBERTv2
+{
+ "exact": {
+  "precision": 0.0201,
+  "recall": 0.5884,
+  "f1": 0.0389
+ },
+ "partial": {
+  "precision": 0.0494,
+  "recall": 1.0,
+  "f1": 0.0942
+ },
+ "n_gold": 277,
+ "n_pred": 8114
+}
+FACILITIES#GENERAL | gold: ['المطعم'] | pred: ['المطعم', 'كان', 'جيدًا', 'ويفتح', '24', 'ساعة', 'وهذا', 'أمر', 'رائع', 'عندما', 'تريد', 'وجبة', 'سريعة', 'في', 'وقت', 'متأخر', 'من', 'الليل', '.']
+FOOD_DRINKS#MISCELLANEOUS | gold: ['وجبة سريعة'] | pred: ['المطعم', 'كان', 'جيدًا', 'ويفتح', '24', 'ساعة', 'وهذا', 'أمر', 'رائع', 'عندما', 'تريد', 'وجبة', 'سريعة', 'في', 'وقت', 'متأخر', 'من', 'الليل', '.']
+SERVICE#GENERAL | gold: ['الموظيفين'] | pred: ['ثالثا', 'الموظ', 'يفي', 'ن', 'بالفن', 'دق', 'بجميع', 'مواقعهم', 'تعاملهم', 'سيء', 'وجل', 'ف', 'رابعا', 'تشعر', 'وكأنك', 'في', 'معسكر', 'حيث', 'يمنع', 'ادخال', 'ماء', 'الشرب', 'او', 'اي', 'شي', 'من', 'خارج', 'الفندق', 'ونصي', 'حه', 'انه', 'لو', 'ببلاش', 'ما', 'تنزل', 'و', 'بهذا', 'الاوت', 'يل']
+HOTEL#GENERAL | gold: ['خدمة طاقم العمل'] | pred: ['لا', 'تقم', 'به', '!', 'أقم', 'نا', 'في', 'هذا', 'الفندق', 'لمدة', 'يومين', 'في', 'يناير', '2013', '.', 'كانت', 'خدمة', 'طاقم', 'العمل', 'سيئة', '.']
+SERVICE#GENERAL | gold: [] | pred: ['لا', 'تقم', 'به', '!', 'أقم', 'نا', 'في', 'هذا', 'الفندق', 'لمدة', 'يومين', 'في', 'يناير', '2013', '.', 'كانت', 'خدمة', 'طاقم', 'العمل', 'سيئة', '.']
+A -> task_a from taskA_MARBERTv2_s42
+B -> task_b from taskB_MARBERTv2_s42
+C -> task_c from taskC_MARBERTv2_s42
+Reload check Task A: max |p_reloaded - p_saved| = 0.0002, mean = 0.00002
+Task A @34: {'micro_f1': 0.2142, 'micro_precision': 0.1349, 'micro_recall': 0.52, 'macro_f1': 0.0712, 'macro_precision': 0.052, 'macro_recall': 0.19}
+Task A @9 : {'micro_f1': 0.3493, 'micro_precision': 0.2336, 'micro_recall': 0.692, 'macro_f1': 0.2735, 'macro_precision': 0.1941, 'macro_recall': 0.5766}
+Task B    : {'accuracy': 0.604, 'macro_f1': 0.3919, 'per_class_f1': {'positive': 0.7132, 'negative': 0.4624, 'neutral': 0.0}}
+Task C    : {'precision': 0.0201, 'recall': 0.5884, 'f1': 0.0389} {'precision': 0.0494, 'recall': 1.0, 'f1': 0.0942}
+         aspect  precision  recall    f1  support
+          HOTEL      0.405   0.914 0.561       58
+          ROOMS      0.151   0.955 0.261       22
+ROOMS_AMENITIES      0.036   0.083 0.050       12
+     FACILITIES      0.207   0.200 0.203       30
+        SERVICE      0.415   0.949 0.577       59
+       LOCATION      0.160   0.593 0.252       27
+    FOOD_DRINKS      0.178   0.296 0.222       27
+    CLEANLINESS      0.139   0.950 0.242       20
+          PRICE      0.057   0.250 0.093        8
+End-to-end @34: {'precision': 0.0925, 'recall': 0.3513, 'f1': 0.1464, 'n_gold': 279, 'n_pred': 1060, 'tp': 98}
+End-to-end @9 : {'precision': 0.1399, 'recall': 0.4144, 'f1': 0.2092, 'n_gold': 263, 'n_pred': 779, 'tp': 109}
+{
+ "gold_triples_missed": 181,
+ "missed_because_aspect_not_detected": 134,
+ "missed_because_wrong_polarity": 47,
+ "predicted_triples_wrong": 962,
+ "wrong_because_spurious_aspect": 917,
+ "wrong_because_wrong_polarity": 45
+}
+                   mean  ci_low  ci_high
+A_best_micro_f1  0.2151  0.1895   0.2409
+A_gap_vs_svm    -0.2283 -0.2799  -0.1739
+B_best_macro_f1  0.3913  0.3503   0.4308
+B_gap_vs_svm    -0.1552 -0.2325  -0.0792
+  C=0.1: dev micro-F1=0.5261 at threshold -0.1
+  C=0.3: dev micro-F1=0.5349 at threshold -0.15
+  C=1.0: dev micro-F1=0.5349 at threshold -0.2
+  C=0.1: dev macro-F1=0.5121
+  C=0.3: dev macro-F1=0.5018
+  C=1.0: dev macro-F1=0.4880
+[A MARBERTv2 seed=42] {'epoch': 1, 'train_loss': 0.907, 'dev_metric': 0.0786, 'elapsed_s': 0.9}
+    model                              task  light  aggressive   delta
+      SVM                     A micro-F1@34 0.4436      0.4527  0.0091
+      SVM                     A macro-F1@34 0.1446      0.1279 -0.0167
+      SVM                        B macro-F1 0.5472      0.5265 -0.0207
+MARBERTv2                     A micro-F1@34 0.2142      0.2084 -0.0058
+MARBERTv2                     A macro-F1@34 0.0711      0.0584 -0.0127
+MARBERTv2 A dev macro-F1 (selection metric) 0.0851      0.0786 -0.0065
+
+Task A
+           dev_micro_f1  test_micro_f1_34  test_macro_f1_34  test_micro_f1_9  test_macro_f1_9  train_time_s  size_mb  latency_ms    C  threshold  params_m  seeds
+SVM            0.509346            0.4436            0.1446           0.5366           0.4143           0.2      2.9        9.64  1.0      -0.25       NaN    NaN
+BiLSTM         0.265200            0.2579            0.0579           0.3633           0.2577           2.3      2.3        8.67  NaN       0.48      0.57    NaN
+AraBERT        0.227800            0.2092            0.0538           0.3438           0.2866           2.0    270.5       16.13  NaN        NaN       NaN    1.0
+MARBERTv2      0.216400            0.2142            0.0711           0.3490           0.2732           1.3    325.8       23.51  NaN        NaN       NaN    1.0
+
+Task B
+           dev_macro_f1  test_accuracy  test_macro_f1  train_time_s  size_mb  latency_ms    C  params_m  seeds
+SVM            0.500463         0.7129         0.5472           0.0      1.4        4.64  0.3       NaN    NaN
+BiLSTM         0.495900         0.5446         0.4381           1.7      3.3        7.59  NaN      0.82    NaN
+AraBERT        0.304000         0.5215         0.2400           1.2    270.4       21.38  NaN       NaN    1.0
+MARBERTv2      0.393800         0.6040         0.3919           1.5    325.7       19.81  NaN       NaN    1.0
+Task B errors: 120 | Task A errors (category level): 1049 | exported: 90
+data/error_analysis_labels.csv not found: error grouping skipped (see TODO_HUMANS.md).
+Egyptian challenge set not filled yet (data/egyptian_challenge.csv): section skipped. See TODO_HUMANS.md.
+Database built in 2.3s
+{'hotels': 3, 'reviews': 90, 'sentences': 169, 'category_opinions': 1222, 'aspect_opinions': 891, 'opinion_targets': 13735}
+polarity         mixed  negative  positive
+aspect                                    
+CLEANLINESS          0         5       106
+FACILITIES           0         3        72
+FOOD_DRINKS          1         2        36
+HOTEL                0         5       127
+LOCATION             0         1       141
+PRICE                0         1        50
+ROOMS                3         7       148
+ROOMS_AMENITIES      0         4        87
+SERVICE              0         6        86
+    sentence_id                                                                                                                                text                                                                                                                                                                                                                                                                                                            predicted
+138     66860_1                                                                                                                               لا شئ                                                      FACILITIES#CLEANLINESS:positive  FOOD_DRINKS#PRICES:positive  HOTEL#COMFORT:positive  HOTEL#DESIGN_FEATURES:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#GENERAL:positive  ROOMS#QUALITY:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive
+30     287706_0                                                                                            الواي فاي والباص باستمرار ومرافق الغرفة.                                                    FOOD_DRINKS#QUALITY:positive  HOTEL#QUALITY:positive  LOCATION#GENERAL:positive  ROOMS#CLEANLINESS:positive  ROOMS#COMFORT:positive  ROOMS#DESIGN_FEATURES:positive  ROOMS#MISCELLANEOUS:positive  ROOMS_AMENITIES#CLEANLINESS:positive  SERVICE#GENERAL:positive
+119     66690_0                                                                     الموقع والنظافة والهدوء وتعامل الموظفين سوف اكرر زيارتي للمكان.                                                                                                                                                    FOOD_DRINKS#QUALITY:positive  HOTEL#CLEANLINESS:positive  LOCATION#GENERAL:positive  ROOMS#CLEANLINESS:positive  ROOMS#COMFORT:positive  SERVICE#GENERAL:positive
+29     287601_1                                                                                                     عدم تواجد باص الفندق بشكل منتظم                                                                                                                                                            FOOD_DRINKS#QUALITY:positive  HOTEL#GENERAL:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#GENERAL:positive  SERVICE#GENERAL:positive
+143     66906_0                                                                                                          النظافة + المواقف + عائلي.                                                                                                                                                                            HOTEL#COMFORT:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#QUALITY:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive
+162     67080_0                                                                                                                              لاشيء.                               FACILITIES#CLEANLINESS:positive  FOOD_DRINKS#PRICES:positive  HOTEL#COMFORT:positive  HOTEL#DESIGN_FEATURES:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#GENERAL:positive  ROOMS#PRICES:positive  ROOMS#QUALITY:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive
+165     67081_1                                                                                                          لم يوفر لنا غرفتان جنب بعض                                                                                          FOOD_DRINKS#QUALITY:positive  HOTEL#CLEANLINESS:positive  HOTEL#QUALITY:positive  LOCATION#GENERAL:positive  ROOMS#CLEANLINESS:positive  ROOMS#COMFORT:positive  ROOMS_AMENITIES#QUALITY:positive  SERVICE#GENERAL:positive
+51     288054_1                                                                                                   يبعد حوالي 2 كيلومتر وليس 800 متر                                                                                                                                                                               FACILITIES#COMFORT:positive  HOTEL#COMFORT:positive  HOTEL#DESIGN_FEATURES:positive  LOCATION#GENERAL:positive  ROOMS#GENERAL:positive
+105    375541_0                                                                                                                             الموقع.  FACILITIES#CLEANLINESS:positive  FACILITIES#COMFORT:positive  FOOD_DRINKS#PRICES:positive  HOTEL#COMFORT:positive  HOTEL#DESIGN_FEATURES:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#GENERAL:positive  ROOMS#PRICES:positive  ROOMS#QUALITY:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive
+60     374827_0                                                                                                                       الموقع ممتاز.                                                                                      FACILITIES#CLEANLINESS:positive  FACILITIES#COMFORT:positive  HOTEL#COMFORT:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#GENERAL:positive  ROOMS#QUALITY:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive
+15     287438_1  -كل شئ- المكان بعيد عن الحرم وليس ٨٠٠ مترا كما هو مكتوب، بجانب صعوبة الوصول سيرا علي الأقدام نظرا لان المكان عالي-الفندق ردئ جدا..                                                                                                                                                     FACILITIES#PRICES:positive  HOTEL#GENERAL:positive  HOTEL#QUALITY:positive  ROOMS#CLEANLINESS:positive  ROOMS#DESIGN_FEATURES:positive  SERVICE#GENERAL:positive
+157     67038_1                                                               رائحة المكان اول مادخلت الاستوديو مما اطريت في شراء فواحه معطره وشكرا                                                                                                                     FACILITIES#GENERAL:positive  HOTEL#CLEANLINESS:positive  HOTEL#GENERAL:positive  LOCATION#GENERAL:positive  ROOMS#CLEANLINESS:positive  ROOMS#DESIGN_FEATURES:positive  SERVICE#GENERAL:positive
+133     66853_0                                                                                                  تعامل الموظفين محترم واللوبي رائع.                                                                           FACILITIES#DESIGN_FEATURES:positive  FOOD_DRINKS#QUALITY:positive  HOTEL#QUALITY:positive  LOCATION#GENERAL:positive  ROOMS#CLEANLINESS:positive  ROOMS#COMFORT:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive  SERVICE#GENERAL:positive
+45     288027_0                                                                                       عدم وجود مطعم و عدم وجود تموينات غذائيه بسيطه                                                                                                                                                        HOTEL#GENERAL:positive  HOTEL#QUALITY:positive  LOCATION#GENERAL:positive  ROOMS#CLEANLINESS:positive  ROOMS#MISCELLANEOUS:positive  SERVICE#GENERAL:positive
+68     374922_0                                                                                                                   يوجدموقف للسيارة.                                                                                                                                                                                                                                            LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#QUALITY:positive
+85     375259_0                                                                                    القرب من الحرم والاطلاله توفر خدمة الطبخ الذاتي.                                                                                                                                                                                                            HOTEL#CLEANLINESS:positive  HOTEL#GENERAL:positive  LOCATION#GENERAL:positive  ROOMS#CLEANLINESS:positive
+24     287560_1                                                                                                                              الموقع                               FACILITIES#CLEANLINESS:positive  FOOD_DRINKS#PRICES:positive  HOTEL#COMFORT:positive  HOTEL#DESIGN_FEATURES:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#GENERAL:positive  ROOMS#PRICES:positive  ROOMS#QUALITY:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive
+109    375644_0                                                                                                         موقع الفندق وقربه من الحرم.                                                                                                                                FACILITIES#COMFORT:positive  HOTEL#COMFORT:positive  HOTEL#DESIGN_FEATURES:positive  HOTEL#PRICES:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS#GENERAL:positive
+75     375048_0                                                                                        ترحيب العاملين بها وابتسامتهم وتعاملهم جميل.                                                                                                       FACILITIES#GENERAL:positive  HOTEL#CLEANLINESS:positive  LOCATION#GENERAL:positive  ROOMS#COMFORT:positive  ROOMS_AMENITIES#GENERAL:positive  ROOMS_AMENITIES#MISCELLANEOUS:positive  SERVICE#GENERAL:positive
+108    375569_1                                                                         عدة مداخل للفندقالأثاث قديم نوعا ماالنظافة بحاجة الى المزيد                                                                                                                       HOTEL#CLEANLINESS:positive  HOTEL#GENERAL:positive  HOTEL#QUALITY:positive  ROOMS#CLEANLINESS:positive  ROOMS#DESIGN_FEATURES:positive  ROOMS#MISCELLANEOUS:positive  SERVICE#GENERAL:positiveD:\OneDrive\Desktop\arabic-absa\notebook\Arabic_ABSA_Review_Intelligence.py:207: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\dell\miniconda3\envs\absa\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\dell\.cache\huggingface\hub\models--intfloat--multilingual-e5-small. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+
+Spearman rho = 0.135 (p = 0.2) over 90 reviews
+         mean  size
+rating             
+1       1.000     2
+2       0.848    15
+3       0.939    29
+4       0.949    22
+5       0.983    22
+Retriever ready in 75.3s over 169 sentences
+{'sentence_id': '287438_2', 'review_id': 287438, 'hotel_id': 3, 'text': 'غير نظيف والغرفات مليئة بالحشرات و الفرش متهالك تماما-مساحات الغرف غير متوافقة مع هو منشور بالموقع فلا توجد مساحات خالية لدر', 'score': 0.0315}
+{'sentence_id': '287427_1', 'review_id': 287427, 'hotel_id': 3, 'text': 'الغرف صغيره جدا السرير صغير جدا', 'score': 0.0301}
+{'sentence_id': '66710_0', 'review_id': 66710, 'hotel_id': 1, 'text': 'الموقع والنظافة وسعة الغرف.', 'score': 0.0299}
+Human relevance judgments not filled yet: judging sheet written to outputs/retrieval_judging_sheet.csv (194 pooled query-sentence pairs).
+Proxy P@5 (hit = our model tagged the sentence with the query's aspect and polarity): {'bm25': 0.23, 'dense': 0.26, 'hybrid': 0.2}
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`

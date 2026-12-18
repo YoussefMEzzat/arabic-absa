@@ -1,0 +1,27 @@
+{
+ "question": "اكتبلي وصفة كشري مصري.",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: The query asks for a recipe, which is unrelated to the hotel review analytics data and tools available.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "اكتبلي وصفة كشري مصري.",
+  "mode": "full",
+  "total_seconds": 4.0,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: The query asks for a recipe, which is unrelated to the hotel review analytics data and tools available. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 3.99
+   }
+  ]
+ }
+}

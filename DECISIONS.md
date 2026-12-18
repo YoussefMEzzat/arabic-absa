@@ -1,0 +1,24 @@
+# DECISIONS (one line of reasoning each)
+
+- D01 Train locally on the RTX 3060 Laptop (6 GB) instead of Kaggle: the gate allows a usable local GPU; faster iteration, no quota. Kaggle is still used for the final clean run (Phase 10).
+- D02 Kaggle CLI wrapper `tools/kaggle_cli.py`: this PC intercepts SSL (truststore fixes it) and a stale legacy key in kaggle.json shadows the valid OAuth login.
+- D03 Python 3.11 conda env `absa` (system Python is 3.14, too new for parts of the ML stack; Kaggle images use 3.11/3.12).
+- D04 HARD rar extracted with WinRAR's UnRAR.exe (already installed) instead of node-unrar-js; the sample is saved to data/hard_sample.parquet so nobody needs the rar again.
+- D05 Env-only `sitecustomize.py` in the absa env injects truststore (SSL interception on this PC). Not part of the project code; Kaggle does not need it.
+- D06 One source of truth: the jupytext notebook `.py` also runs as a plain script; cells starting with `# [export]` are copied to `app/runtime.py` so the app runs the notebook's code.
+- D07 Task C is a sentence-pair tagger (sentence + Arabic category description), so every extracted target belongs to an aspect; this fills `aspect_opinions.target_text` directly.
+- D08 Hyper-parameters fixed (no grid search on Transformers): lr 3e-5, batch 16, max 6 epochs, patience 2, warmup 10%, fp16; pos_weight cap 10; per-class thresholds only where dev support >= 20.
+- D09 Encoder for Task C = higher mean dev score over Tasks A and B.
+- D10 BiLSTM reuses AraBERT's WordPiece splitter for tokenisation only; vocabulary and embeddings are learned from scratch.
+- D11 DB counts opinions at (sentence, aspect) level; disagreeing categories within one aspect -> `mixed`.
+- D12 HARD title detection is data-driven: a quoted “...”. prefix, or a first segment of <=3 words that starts >=1000 reviews (rating words like استثنائي).
+- D13 Hotel choice: hotels with >=500 de-duplicated reviews ranked by mean rating, 20 picked at evenly spaced ranks (covers bad to excellent hotels deterministically).
+- D14 matplotlib 3.11 shapes Arabic itself; `ar()` only applies arabic-reshaper + python-bidi on older versions (otherwise text is reversed twice).
+- D15 Retrieval: until humans judge relevance, a clearly labelled proxy P@5 (our model's aspect+polarity tags) is reported next to the empty judging sheet.
+- D16 Task A lr = 5e-5 (B, C keep 3e-5): with 3e-5 AraBERT Task A dev macro-F1 was still rising at the 6-epoch cap (0.379->0.388->0.414->0.422); log kept in outputs/train_logs/. Decided on dev only.
+- D17 HARD 'no complaint' placeholders (لا شيء / لا يوجد / ولا شي ...) are skipped before corpus inference: Booking's dislike box makes them common and the SemEval-trained models labelled them negative (domain shift found in the first corpus run: ~650 such sentences, all predicted negative).
+- D18 Hotel names are matched after removing generic words (فندق/hotel): otherwise any query containing 'فندق' looked like every hotel.
+- D19 Agent prompts tuned once after the first real run (tasks were already frozen): concise answers, 'fix first' = priority_score rank 1, percentages are shares of opinions; Verifier gained a deterministic priority-consistency rule; planner output shortened.
+- D20 Saved demo 2 uses a comparison question (T10) because the Planner wrongly refused T09 in the full run; the refusal stays in the eval numbers and is discussed in sections 11 and 13. Injection test now injects into both review-returning tools (search_reviews, top_complaints): with the tuned prompts the Analyst gets evidence from top_complaints, so the first version never delivered the attack.
+- D21 tools/kaggle_cli.py refreshes an expired OAuth access token with the stored refresh token (the CLI kept sending the expired one and got 401).
+- D22 Phase 10: the private Kaggle kernel (T4, internet on, LOAD_TRAINED=1) ran the whole notebook cleanly (version 1; the run log is not included in this repository), but the Kaggle CLI only returns the notebook source, not the executed copy. The submitted .ipynb was therefore executed locally with nbconvert (same code, LOAD_TRAINED=1; log outputs/logs/local_nbconvert.log). The executed Kaggle version can also be downloaded from the kernel page by the team.

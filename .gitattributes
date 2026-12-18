@@ -1,0 +1,5 @@
+# Language statistics: count only the project code (Python and Jupyter Notebook).
+# The SemEval files ending in .xml.B were detected as Brainfuck (extension .b).
+data/** linguist-vendored linguist-detectable=false
+models/** linguist-vendored linguist-detectable=false
+outputs/** linguist-vendored linguist-detectable=false

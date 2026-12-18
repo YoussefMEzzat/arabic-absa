@@ -1,0 +1,31 @@
+# transformer weights: too large for GitHub, download link in README ("Weights")
+# models/bilstm_task_*.pt are small and stay in the repository
+models/task_*/
+models/runs/
+models_fastdev/
+*.safetensors
+
+# smoke-test outputs, packaging
+outputs_fastdev/
+submission/
+submission.zip
+
+# full HARD dataset (unbalanced-reviews.txt is over 95 MB; we ship data/hard_sample.parquet) and the extracted SemEval zip
+data/raw/hard/
+data/raw/semeval/*.zip
+
+# secrets
+kaggle.json
+credentials.json
+.env
+.env.*
+*.pem
+*.key
+.kaggle/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# local notes
+PROMPT.md

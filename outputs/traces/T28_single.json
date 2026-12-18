@@ -1,0 +1,27 @@
+{
+ "question": "اكتبلي وصفة كشري مصري.",
+ "mode": "single",
+ "status": "answered",
+ "answer": "لا يمكن الإجابة: السؤال عن \"وصفة كشري مصري\" لا يرتبط بأي من الأدوات المتوفرة، والتي تركز على تحليل مراجعات فنادق على Booking.com فقط. لا توجد بيانات أو أدوات لتقديم وصفات أو مكونات طعام.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "اكتبلي وصفة كشري مصري.",
+  "mode": "single",
+  "total_seconds": 5.4,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "writes the answer: لا يمكن الإجابة: السؤال عن \"وصفة كشري مصري\" لا يرتبط بأي من الأدوات المتوفرة، والتي تركز على تحليل مراجعات فنادق على Boo...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 5.44
+   }
+  ]
+ }
+}

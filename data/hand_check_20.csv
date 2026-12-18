@@ -1,0 +1,21 @@
+sentence_id,text,predicted,verdict,note
+66874_0,الهدوء النظافة مكان الفندق.,HOTEL#CLEANLINESS:positive,partly,cleanliness right; location and quiet (comfort) missed
+203519_0,الراحة والهدوء.,HOTEL#COMFORT:positive,correct,
+317488_0,الخدمة روعة في التعامل الراحة موقع ممتاز.,LOCATION#GENERAL:positive  SERVICE#GENERAL:positive,partly,location and service right; comfort (الراحة) missed
+203806_0,"فخم لأبعد درجة مريح , أستجمام نظيف.",HOTEL#COMFORT:positive,partly,comfort right; cleanliness and luxury design missed
+331112_1,المطعم الهندي يعتبر غالي جدا مجرد مقبلات بسيطه ووجبه مشتركه لشخصين قد يكلفك 500 درهم,FACILITIES#GENERAL:negative  FACILITIES#PRICES:negative  FOOD_DRINKS#PRICES:negative,partly,food price negative right; FACILITIES#GENERAL is spurious
+114450_1,١لا توجد مواقفعند الاتصال بالاستقبال لايتم الرد عليك الا بعد المحاوله السابعه ضيق الغرفه الاسنسيرات قديمه الصور في الموقع غير ع الطبيعه تمنيت اني ماحجزت فيه,FACILITIES#DESIGN_FEATURES:negative  FACILITIES#GENERAL:negative  ROOMS#DESIGN_FEATURES:negative  ROOMS#GENERAL:negative  ROOMS_AMENITIES#GENERAL:negative  ROOMS_AMENITIES#QUALITY:negative,partly,"parking, room size, old elevators right; slow reception (SERVICE) missed; misleading photos not captured"
+287354_0,الافطار مقبول السرير توجد فيه بعض الروائح.,ROOMS#CLEANLINESS:negative,partly,bed smell negative right; 'breakfast acceptable' missed
+287706_0,الواي فاي والباص باستمرار ومرافق الغرفة.,FACILITIES#GENERAL:positive  FACILITIES#QUALITY:positive,partly,wifi/bus facilities positive right; room amenities missed
+158880_0,العشاء كان لذيذا ..السرير كان مريحا جدا ..الهدوء ..التصميم الفاخر..سرعة الخدمة ..جودة الخدمة ..الراحة التامة في جميع أنحاء الفندق ..,HOTEL#COMFORT:positive  ROOMS#COMFORT:positive  SERVICE#GENERAL:positive,partly,comfort and service right; 'dinner delicious' (FOOD_DRINKS) missed
+331101_1,صعوبه الوصول … عدم وجود انترنت في الغرف مجانا,FACILITIES#GENERAL:negative  FACILITIES#PRICES:negative,partly,paid internet negative right; difficult access (LOCATION) missed
+277479_0,النظافه -الهدوء-الامان.,HOTEL#CLEANLINESS:positive  HOTEL#COMFORT:positive,correct,
+298014_0,موقع متميز قريب من المتروقريب من الخدمات الأساسية ..,LOCATION#GENERAL:positive,correct,
+277593_3,للأسف فندق غبي لأنه خسر زبون للأبد و كسب كم ريال وبالإسلوب هذا ما يمشي,HOTEL#GENERAL:negative,correct,
+277640_1,النظافة وأول يوم كان يوم مزعج جدا يوحنا نائمين يوجد عمال لم يهدؤو من الطقطقة وجاني صداع ولم استعمال الخروج ذلك اليوم لعدم مراعات شعور النزيل,HOTEL#COMFORT:negative  HOTEL#MISCELLANEOUS:negative  SERVICE#GENERAL:negative,partly,noise complaint right; this cleanliness mention is probably positive and not captured
+234439_1,تحيز طاقم العمل ( المطعم ),SERVICE#GENERAL:negative,correct,
+191670_1,الموظفين لا يردون على الهاتف ولا المطعم لم يعجبني التأخير في حمل الشنطالإفطار لم يكن متنوع والكمية نافذه,FOOD_DRINKS#STYLE_OPTIONS:negative  SERVICE#GENERAL:negative,correct,
+191611_0,"القيمه مقابل المال , انترنت سريع , نظافه , سرعة اجراءات الدخول والخروج.",FACILITIES#GENERAL:positive  FACILITIES#PRICES:positive  HOTEL#CLEANLINESS:positive  HOTEL#PRICES:positive  SERVICE#GENERAL:positive,correct,FACILITIES#GENERAL slightly redundant
+374731_2,وتم الزامنا بجناح اخر صغير.,ROOMS#DESIGN_FEATURES:negative,correct,
+191943_1,لباقة بعض الموظفين الاستقبال,SERVICE#GENERAL:positive,correct,
+159445_5,الغرف صغيرة جدآ .,ROOMS#DESIGN_FEATURES:negative,correct,

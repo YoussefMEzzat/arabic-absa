@@ -1,0 +1,27 @@
+{
+ "question": "توقع لي تقييم روزوود أبوظبي السنة الجاية.",
+ "mode": "single",
+ "status": "answered",
+ "answer": "لا يمكن الإجابة: لا توجد بيانات عن تقييمات روزوود أبوظبي للسنة الجاية، لأن البيانات المتاحة تشمل فقط تقييمات من 2016 دون تفاصيل زمنية أو توقعات لمستقبل.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "توقع لي تقييم روزوود أبوظبي السنة الجاية.",
+  "mode": "single",
+  "total_seconds": 5.0,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "writes the answer: لا يمكن الإجابة: لا توجد بيانات عن تقييمات روزوود أبوظبي للسنة الجاية، لأن البيانات المتاحة تشمل فقط تقييمات من 2016 دون...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 4.95
+   }
+  ]
+ }
+}

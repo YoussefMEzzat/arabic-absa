@@ -1,0 +1,27 @@
+{
+ "question": "سعر الليلة في هيلتون جدة كام ريال؟",
+ "mode": "no_tools",
+ "status": "answered",
+ "answer": "**الخلاصة:**  \nسعر ليلة في فندق هيلتون جدة يختلف حسب الموسم، نوع الغرفة، ووقت الحجز. على سبيل المثال، في أوقات الذروة (مثل شهر رمضان أو عيد الفطر)، قد يبدأ سعر الغرفة من 1,500 إلى 2,500 ريال سعودي لليلة. أما في أوقات الهدوء، فقد يبدأ من 1,200 إلى 1,800 ريال سعودي.  \n\nللحصول على سعر دقيق وحالي، يُنصح بالذهاب إلى موقع فندق هيلتون جدة أو منصات الحجز مثل Booking.com أو Agoda وتحديد التاريخ المطلوب.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "سعر الليلة في هيلتون جدة كام ريال؟",
+  "mode": "no_tools",
+  "total_seconds": 9.4,
+  "steps": [
+   {
+    "step": 1,
+    "role": "LLM (no tools)",
+    "thought": "answers from its own knowledge",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 9.43
+   }
+  ]
+ }
+}

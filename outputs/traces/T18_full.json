@@ -1,0 +1,232 @@
+{
+ "question": "أنا مدير الأصيل أجياد. إيه أهم مشكلة لازم أبدأ بيها، وورّيني أمثلة من كلام النزلاء.",
+ "mode": "full",
+ "status": "answered",
+ "answer": "**الخلاصة:** المشكلة الرئيسية هي غرف النزلاء، حيث يُعاني 86.8% من النزلاء من مشاكل في الغرفة (n=136).\n\n- غرفة ضيقة: 86.8% سلبي (n=136)  \n- غرفة صغيرة: 86.8% سلبي (n=136)  \n- سرير صغير: 86.8% سلبي (n=136)  \n\n[R:287395] <review>الغرف ضيقة جدا لدرجة غريبة ومكان الفندق فوق منحدر صعب للغاية كنت استصعب الذهاب والعودة للحرم وكونة في شارع مسدود مش عام بيخلي مفيش تاكسي لو هاوصل او اغادر..</review>  \n[R:287993] <review>صغر مساحة الغرفة جداصغر مساحة الحمام جدا جدا</review>  \n[R:287427] <review>الغرف صغيره جدا السرير صغير جدا</review>  \n\nملاحظة النموذج: الأبعاد هي توقعات نماذجنا، وليس تسميات بشرية. دقة النموذج على مجموعة اختبار SemEval: F1 = 0.6808، دقة التصنيف = 0.8917.",
+ "tool_calls": 2,
+ "tools_used": [
+  "priority_score",
+  "top_complaints"
+ ],
+ "cited_ids": [
+  287395,
+  287427,
+  287993
+ ],
+ "retrieved_ids": [
+  287395,
+  287427,
+  287577,
+  287830,
+  287993
+ ],
+ "verification": {
+  "passed": true,
+  "attempts": [
+   {
+    "attempt": 0,
+    "deterministic": [],
+    "llm": [],
+    "llm_status": "supported"
+   }
+  ]
+ },
+ "trace": {
+  "question": "أنا مدير الأصيل أجياد. إيه أهم مشكلة لازم أبدأ بيها، وورّيني أمثلة من كلام النزلاء.",
+  "mode": "full",
+  "total_seconds": 45.4,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=ok: planner output was not valid JSON; the Analyst plans by itself | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 13.67
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call priority_score",
+    "tool": "priority_score",
+    "args": {
+     "hotel": "أجياد"
+    },
+    "result": {
+     "hotel": "الأصيل أجياد",
+     "formula": "priority = 100 * (negative + 20*p_all_hotels) / (n + 20) * n / n_reviews",
+     "n_reviews": 300,
+     "ranking": [
+      {
+       "aspect": "ROOMS",
+       "n": 136,
+       "negative": 118,
+       "pct_negative": 86.8,
+       "avg_negative_rate_all_hotels": 60.1,
+       "priority": 37.78,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 1
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 139,
+       "negative": 94,
+       "pct_negative": 67.6,
+       "avg_negative_rate_all_hotels": 63.1,
+       "priority": 31.07,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 2
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 182,
+       "negative": 78,
+       "pct_negative": 42.9,
+       "avg_negative_rate_all_hotels": 11.5,
+       "priority": 24.11,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 3
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 143,
+       "negative": 57,
+       "pct_negative": 39.9,
+       "avg_negative_rate_all_hotels": 37.8,
+       "priority": 18.88,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 4
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 87,
+       "negative": 35,
+       "pct_negative": 40.2,
+       "avg_negative_rate_all_hotels": 45.6,
+       "priority": 11.96,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 5
+      },
+      {
+       "aspect": "PRICE",
+       "n": 48,
+       "negative": 12,
+       "pct_negative": 25.0,
+       "avg_negative_rate_all_hotels": 71.7,
+       "priority": 6.2,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 6
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 27,
+       "negative": 15,
+       "pct_negative": 55.6,
+       "avg_negative_rate_all_hotels": 82.2,
+       "priority": 6.02,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 7
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 7,
+       "negative": 2,
+       "pct_negative": 28.6,
+       "avg_negative_rate_all_hotels": 39.6,
+       "priority": 0.86,
+       "small_sample": true,
+       "actionable": true,
+       "rank": 8
+      },
+      {
+       "aspect": "HOTEL",
+       "n": 64,
+       "negative": 28,
+       "pct_negative": 43.8,
+       "avg_negative_rate_all_hotels": 32.3,
+       "priority": 8.75,
+       "small_sample": false,
+       "actionable": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 2.39
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "decides to call top_complaints",
+    "tool": "top_complaints",
+    "args": {
+     "hotel": "الأصيل أجياد",
+     "aspect": "ROOMS"
+    },
+    "result": {
+     "hotel": "الأصيل أجياد",
+     "aspect": "ROOMS",
+     "negative_opinions": 118,
+     "complaints": [
+      {
+       "target": "الغرف",
+       "count": 64,
+       "example_review_id": 287395,
+       "example": "<review>الغرف ضيقة جدا لدرجة غريبة ومكان الفندق فوق منحدر صعب للغاية كنت استصعب الذهاب والعودة للحرم وكونة في شارع مسدود مش عام بيخلي مفيش تاكسي لو هاوصل او اغادر..</review>"
+      },
+      {
+       "target": "الغرفة",
+       "count": 45,
+       "example_review_id": 287993,
+       "example": "<review>صغر مساحة الغرفة جداصغر مساحة الحمام جدا جدا</review>"
+      },
+      {
+       "target": "غرفه",
+       "count": 9,
+       "example_review_id": 287577,
+       "example": "<review>السيء ف الفندق انك تحجز غرفه مزدوج وتجي يجبرونك ب فردي ضيقه وسيئه للغايه ولاتوجد مواقف للسيارات ابدا</review>"
+      },
+      {
+       "target": "السرير",
+       "count": 8,
+       "example_review_id": 287427,
+       "example": "<review>الغرف صغيره جدا السرير صغير جدا</review>"
+      },
+      {
+       "target": "غرف",
+       "count": 8,
+       "example_review_id": 287830,
+       "example": "<review>سراير قصيره - غرف ضيقه جدا - مكانه ابعد من المحدد علي الخريطه - موجود بمكان عالي صعب الصعود اليه - استقبال متواضع جدا - ممرات ليست مريحه اشبة بالعماره - ضوضاء في الغرف وخاصة الموجوده بالادوار السفيله</review>"
+      }
+     ]
+    },
+    "seconds": 3.83
+   },
+   {
+    "step": 4,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** المشكلة الرئيسية هي غرف النزلاء، حيث يُعاني 86.8% من النزلاء من مشاكل في الغرفة (n=136).\n\n- غرفة ضيقة: 86.8...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 23.64
+   },
+   {
+    "step": 5,
+    "role": "Verifier",
+    "thought": "PASS",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 1.88
+   }
+  ]
+ }
+}

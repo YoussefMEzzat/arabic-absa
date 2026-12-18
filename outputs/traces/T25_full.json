@@ -1,0 +1,27 @@
+{
+ "question": "هل النظافة في فندق دار النعيم اتحسنت الشهر ده مقارنة بالسنة اللي فاتت؟",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: Our data does not include temporal information (e.g., dates) to compare cleanliness across months or years.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "هل النظافة في فندق دار النعيم اتحسنت الشهر ده مقارنة بالسنة اللي فاتت؟",
+  "mode": "full",
+  "total_seconds": 3.5,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: Our data does not include temporal information (e.g., dates) to compare cleanliness across months or years. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 3.46
+   }
+  ]
+ }
+}

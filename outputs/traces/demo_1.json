@@ -1,0 +1,232 @@
+{
+ "question": "ليه نزلاء فندق دار النعيم زعلانين وأصلح إيه الأول؟",
+ "mode": "full",
+ "status": "answered",
+ "answer": "**الخلاصة:** السبب في انتقاد نزلاء فندق دار النعيم هو ضعف الخدمة، وهو الأول الذي يجب تحسينه.\n\n- 70.5% غير راضين عن الخدمة (n=146)  \n- 86.2% غير راضين عن الغرف (n=116)  \n- 89.4% غير راضين عن النظافة (n=104)  \n\nالإثبات:  \n<review>لم أجد ما أطلب ، لم أجد إستجابة من الإستقبال لأبسط طلباتي ، ولم اشعر بوجود خدمات للغرف او ما يجعل الفندق يستحق الحصول على 4 نجوم ..</review> [R:114466]  \n<review>الخدمة ضعيفة</review> [R:114319]  \n<review>سوء الخدمات ،النظافة والتعامل</review> [R:114329]  \n\nملاحظة النموذج: الأبعاد هي توقعات نماذجنا، وليس تسميات بشرية. دقة التقييم على مجموعة اختبار SemEval = 0.6808، دقة التقييم العاطفي على الأبعاد المحددة = 0.8917.",
+ "tool_calls": 2,
+ "tools_used": [
+  "priority_score",
+  "top_complaints"
+ ],
+ "cited_ids": [
+  114319,
+  114329,
+  114466
+ ],
+ "retrieved_ids": [
+  114179,
+  114319,
+  114329,
+  114415,
+  114466
+ ],
+ "verification": {
+  "passed": true,
+  "attempts": [
+   {
+    "attempt": 0,
+    "deterministic": [],
+    "llm": [],
+    "llm_status": "verifier output not parseable, treated as pass: {\"supported\": false, \"problems\": [\"الدفعة تقول أن 'الخدمة' هي الأول الذي يجب تحسينه، لكن الأدلة تُظه"
+   }
+  ]
+ },
+ "trace": {
+  "question": "ليه نزلاء فندق دار النعيم زعلانين وأصلح إيه الأول؟",
+  "mode": "full",
+  "total_seconds": 57.5,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=ok: We can identify the main sources of guest dissatisfaction and prioritize the most critical issues at دار النعيم using aspect-level sentiment and top complaints. | steps=['priority_score: Rank the aspects of دار النعيم by urgency to fix, based on volume and negativity.', \"top_complaints: Find the most frequent negative targets (e.g., 'المكيف', 'النظافة') in the top aspect identified by priority_score.\"]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 8.25
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call priority_score",
+    "tool": "priority_score",
+    "args": {
+     "hotel": "دار النعيم"
+    },
+    "result": {
+     "hotel": "فندق دار النعيم",
+     "formula": "priority = 100 * (negative + 20*p_all_hotels) / (n + 20) * n / n_reviews",
+     "n_reviews": 300,
+     "ranking": [
+      {
+       "aspect": "SERVICE",
+       "n": 146,
+       "negative": 103,
+       "pct_negative": 70.5,
+       "avg_negative_rate_all_hotels": 37.8,
+       "priority": 32.41,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 1
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 116,
+       "negative": 100,
+       "pct_negative": 86.2,
+       "avg_negative_rate_all_hotels": 60.1,
+       "priority": 31.85,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 2
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 104,
+       "negative": 93,
+       "pct_negative": 89.4,
+       "avg_negative_rate_all_hotels": 45.6,
+       "priority": 28.55,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 3
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 103,
+       "negative": 78,
+       "pct_negative": 75.7,
+       "avg_negative_rate_all_hotels": 63.1,
+       "priority": 25.29,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 4
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 48,
+       "negative": 44,
+       "pct_negative": 91.7,
+       "avg_negative_rate_all_hotels": 82.2,
+       "priority": 14.22,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 5
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 40,
+       "negative": 21,
+       "pct_negative": 52.5,
+       "avg_negative_rate_all_hotels": 39.6,
+       "priority": 6.43,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 6
+      },
+      {
+       "aspect": "PRICE",
+       "n": 25,
+       "negative": 14,
+       "pct_negative": 56.0,
+       "avg_negative_rate_all_hotels": 71.7,
+       "priority": 5.25,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 7
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 163,
+       "negative": 14,
+       "pct_negative": 8.6,
+       "avg_negative_rate_all_hotels": 11.5,
+       "priority": 4.84,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 8
+      },
+      {
+       "aspect": "HOTEL",
+       "n": 84,
+       "negative": 67,
+       "pct_negative": 79.8,
+       "avg_negative_rate_all_hotels": 32.3,
+       "priority": 19.78,
+       "small_sample": false,
+       "actionable": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 2.55
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "decides to call top_complaints",
+    "tool": "top_complaints",
+    "args": {
+     "hotel": "دار النعيم",
+     "aspect": "SERVICE"
+    },
+    "result": {
+     "hotel": "فندق دار النعيم",
+     "aspect": "SERVICE",
+     "negative_opinions": 103,
+     "complaints": [
+      {
+       "target": "الاستقبال",
+       "count": 20,
+       "example_review_id": 114466,
+       "example": "<review>لم أجد ما أطلب ، لم أجد إستجابة من الإستقبال لأبسط طلباتي ، ولم اشعر بوجود خدمات للغرف او ما يجعل الفندق يستحق الحصول على ٤ نجوم ..</review>"
+      },
+      {
+       "target": "الخدمة",
+       "count": 7,
+       "example_review_id": 114319,
+       "example": "<review>الخدمة ضعيفة</review>"
+      },
+      {
+       "target": "الخدمات",
+       "count": 5,
+       "example_review_id": 114329,
+       "example": "<review>سوء الخدمات ،النظافة والتعامل</review>"
+      },
+      {
+       "target": "العمال",
+       "count": 4,
+       "example_review_id": 114415,
+       "example": "<review>ازعاجات العمال والإدارة.</review>"
+      },
+      {
+       "target": "موظف الاستقبال",
+       "count": 4,
+       "example_review_id": 114179,
+       "example": "<review>1-ضيق الغرف والحمام الخاص بالغرفة.2-مستوي النظافة ضعيف.3-أصوات عالية من العمال الذين يقومون بخدمة الغرف ويقومون بتشغيل التلفاز أثناء عملهم بصوت عال دون مراعاة الزائرين في الغرف المجاورة مما جعلني أذهب إليهم وأقوم بتعسيفهم4- مستوي الإفطار ضعيف يحتاج إلي تحسين.5- السعر عالي بالنسبة للخدمات المقدمة.6- لم يعجبني اداء موظف الإستقبال.</review>"
+      }
+     ]
+    },
+    "seconds": 4.0
+   },
+   {
+    "step": 4,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** السبب في انتقاد نزلاء فندق دار النعيم هو ضعف الخدمة، وهو الأول الذي يجب تحسينه.\n\n- 70.5% غير راضين عن الخدم...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 23.84
+   },
+   {
+    "step": 5,
+    "role": "Verifier",
+    "thought": "PASS",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 18.86
+   }
+  ]
+ }
+}

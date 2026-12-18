@@ -1,0 +1,234 @@
+{
+ "question": "برايد للشقق الفندقية: حدد أولوية الإصلاح الأولى مع أرقام وأدلة من المراجعات.",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** أولوية الإصلاح هي \"المعدات والخدمات\" (FACILITIES) بسبب 47.7% من المراجعات السلبية (n=153).\n\n- \"المعدات والخدمات\": 47.7% سلبي (n=153)  \n- \"الخدمة\": 36.1% سلبي (n=147)  \n- \"مزايا الغرفة\": 86.2% سلبي (n=58)  \n\nالأدلة:  \n- <review>النت ضعيف</review> [R:298218]  \n- <review>الواي فاي - عدم وجود نشرات المطاعم للتوصيل</review> [R:298086]  \n- <review>مقابل الميترو رخيص واسع هادئ جميل لايصلح للترفيه لايوجد كحول يصلح للعوائل لايوجد مطعم.</review> [R:297831]  \n\nملاحظة النموذج: الأبعاد هي توقعات نماذجنا، لا تُعد تسميات بشرية. دقة التقييم على مجموعة SemEval: F1 = 0.6808، دقة التقييم على الأبعاد المحددة = 0.8917.",
+ "tool_calls": 3,
+ "tools_used": [
+  "find_hotel",
+  "priority_score",
+  "top_complaints"
+ ],
+ "cited_ids": [
+  297831,
+  298086,
+  298218
+ ],
+ "retrieved_ids": [
+  297831,
+  297869,
+  298086,
+  298218,
+  298303
+ ],
+ "verification": null,
+ "trace": {
+  "question": "برايد للشقق الفندقية: حدد أولوية الإصلاح الأولى مع أرقام وأدلة من المراجعات.",
+  "mode": "single",
+  "total_seconds": 33.6,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "برايد للشقق الفندقية"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "برايد للشقق الفندقية",
+       "match_score": 100.0,
+       "n_reviews": 300
+      },
+      {
+       "name": "ستارز هوم للاجنحة الفندقية - الحمراء",
+       "match_score": 85.5,
+       "n_reviews": 300
+      },
+      {
+       "name": "رست نايت للشقق الفندقية",
+       "match_score": 83.7,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 2.72
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call priority_score",
+    "tool": "priority_score",
+    "args": {
+     "hotel": "برايد للشقق الفندقية"
+    },
+    "result": {
+     "hotel": "برايد للشقق الفندقية",
+     "formula": "priority = 100 * (negative + 20*p_all_hotels) / (n + 20) * n / n_reviews",
+     "n_reviews": 300,
+     "ranking": [
+      {
+       "aspect": "FACILITIES",
+       "n": 153,
+       "negative": 73,
+       "pct_negative": 47.7,
+       "avg_negative_rate_all_hotels": 63.1,
+       "priority": 25.24,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 1
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 147,
+       "negative": 53,
+       "pct_negative": 36.1,
+       "avg_negative_rate_all_hotels": 37.8,
+       "priority": 17.77,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 2
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 58,
+       "negative": 50,
+       "pct_negative": 86.2,
+       "avg_negative_rate_all_hotels": 82.2,
+       "priority": 16.47,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 3
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 81,
+       "negative": 43,
+       "pct_negative": 53.1,
+       "avg_negative_rate_all_hotels": 45.6,
+       "priority": 13.93,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 4
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 58,
+       "negative": 32,
+       "pct_negative": 55.2,
+       "avg_negative_rate_all_hotels": 60.1,
+       "priority": 10.91,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 5
+      },
+      {
+       "aspect": "PRICE",
+       "n": 55,
+       "negative": 17,
+       "pct_negative": 30.9,
+       "avg_negative_rate_all_hotels": 71.7,
+       "priority": 7.66,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 6
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 225,
+       "negative": 8,
+       "pct_negative": 3.6,
+       "avg_negative_rate_all_hotels": 11.5,
+       "priority": 3.15,
+       "small_sample": false,
+       "actionable": true,
+       "rank": 7
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 6,
+       "negative": 5,
+       "pct_negative": 83.3,
+       "avg_negative_rate_all_hotels": 39.6,
+       "priority": 0.99,
+       "small_sample": true,
+       "actionable": true,
+       "rank": 8
+      },
+      {
+       "aspect": "HOTEL",
+       "n": 133,
+       "negative": 58,
+       "pct_negative": 43.6,
+       "avg_negative_rate_all_hotels": 32.3,
+       "priority": 18.68,
+       "small_sample": false,
+       "actionable": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 2.69
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "decides to call top_complaints",
+    "tool": "top_complaints",
+    "args": {
+     "hotel": "برايد للشقق الفندقية",
+     "aspect": "FACILITIES"
+    },
+    "result": {
+     "hotel": "برايد للشقق الفندقية",
+     "aspect": "FACILITIES",
+     "negative_opinions": 73,
+     "complaints": [
+      {
+       "target": "النت",
+       "count": 13,
+       "example_review_id": 298218,
+       "example": "<review>النت ضعيف</review>"
+      },
+      {
+       "target": "الواي فاي",
+       "count": 11,
+       "example_review_id": 298086,
+       "example": "<review>الواي فاي - عدم وجود نشرات المطاعم للتوصيل</review>"
+      },
+      {
+       "target": "مطعم",
+       "count": 11,
+       "example_review_id": 297831,
+       "example": "<review>مقابل الميترو رخيص واسع هادئ جميل لايصلح للترفيه لايوجد كحول يصلح للعوائل لايوجد مطعم.</review>"
+      },
+      {
+       "target": "الانترنت",
+       "count": 7,
+       "example_review_id": 297869,
+       "example": "<review>ضيق المواقفو تقطيع الانترنت</review>"
+      },
+      {
+       "target": "مواقف السيارات",
+       "count": 6,
+       "example_review_id": 298303,
+       "example": "<review>1-مواقف السيارات صغيرة وضيقة جدا2-يوجد عامل واحد لتوصيل الشنط والاغراض للنزلاء3-عمال النظافة بالغرف لايقومون بتنظيف الغرفة بشكل جيد</review>"
+      }
+     ]
+    },
+    "seconds": 3.83
+   },
+   {
+    "step": 4,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** أولوية الإصلاح هي \"المعدات والخدمات\" (FACILITIES) بسبب 47.7% من المراجعات السلبية (n=153).\n\n- \"المعدات والخ...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 24.4
+   }
+  ]
+ }
+}

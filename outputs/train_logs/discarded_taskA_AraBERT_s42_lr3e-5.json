@@ -1,0 +1,48 @@
+{
+ "task": "A",
+ "encoder": "AraBERT",
+ "seed": 42,
+ "text_col": "clean",
+ "lr": 3e-05,
+ "batch_size": 16,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.7015,
+   "dev_metric": 0.225,
+   "elapsed_s": 43.3
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.4711,
+   "dev_metric": 0.3293,
+   "elapsed_s": 85.0
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.3809,
+   "dev_metric": 0.379,
+   "elapsed_s": 126.3
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.3241,
+   "dev_metric": 0.3882,
+   "elapsed_s": 167.2
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.2861,
+   "dev_metric": 0.4143,
+   "elapsed_s": 206.9
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.2647,
+   "dev_metric": 0.4217,
+   "elapsed_s": 249.0
+  }
+ ],
+ "best_dev_metric": 0.4217,
+ "train_time_s": 249.3
+}

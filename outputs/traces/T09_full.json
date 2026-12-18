@@ -1,0 +1,27 @@
+{
+ "question": "أنهي فندق نظافته أحسن: سوفيتل دبي داون تاون ولا سوفتيل دبي جميرا بيتش؟",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: Our data does not include cleanliness scores or direct comparisons of cleanliness across hotels in terms of overall 'best' or 'worst' with numerical or ranked metrics.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "أنهي فندق نظافته أحسن: سوفيتل دبي داون تاون ولا سوفتيل دبي جميرا بيتش؟",
+  "mode": "full",
+  "total_seconds": 4.5,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: Our data does not include cleanliness scores or direct comparisons of cleanliness across hotels in terms of overall 'best' or 'worst' with numerical or ranked metrics. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 4.51
+   }
+  ]
+ }
+}

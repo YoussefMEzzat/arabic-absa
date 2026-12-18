@@ -1,0 +1,27 @@
+{
+ "question": "Which hotel has the better location according to guests: Dusit Residence Dubai Marina (دوسيت ريزيدنس مرسى دبي) or Pride Hotel Apartments (برايد للشقق الفندقية)?",
+ "mode": "no_tools",
+ "status": "answered",
+ "answer": "**الخلاصة:**  \nوفقًا للآراء من العملاء، فإن **دوسيت ريزيدنس مرسى دبي** يُعتبر له موقع أفضل مقارنة بـ **برايد للشقق الفندقية**. يُعتبر دوسيت ريزيدنس مرسى دبي موقعًا متميزًا نظرًا لقربه من مرسى دبي، وهو مناطق تجارية وسياحية مركزة، مع وسائل مواصلات سهلة الوصول إليها، مما يُعزز من تجربة الضيوف. أما برايد للشقق الفندقية، فهي تقع في منطقة مُنتظمة ولكنها أقل تواجدًا في المواقع السياحية أو التجارية المُركزة.  \n\nلذلك، يُفضل الضيوف الذين يبحثون عن موقع متميز وسهولة الوصول إلى المطارات أو المراكز التجارية أن يختاروا **دوسيت ريزيدنس مرسى دبي**.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "Which hotel has the better location according to guests: Dusit Residence Dubai Marina (دوسيت ريزيدنس مرسى دبي) or Pride Hotel Apartments (برايد للشقق الفندقية)?",
+  "mode": "no_tools",
+  "total_seconds": 14.1,
+  "steps": [
+   {
+    "step": 1,
+    "role": "LLM (no tools)",
+    "thought": "answers from its own knowledge",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 14.06
+   }
+  ]
+ }
+}

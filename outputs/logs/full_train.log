@@ -1,0 +1,394 @@
+FAST_DEV_RUN=False  LOAD_TRAINED=False  RUN_AGENT_EVAL=True
+Project root: D:\OneDrive\Desktop\arabic-absa
+Python 3.11.17 | torch 2.14.1+cu126 | transformers 4.57.6 | sklearn 1.9.1 | pandas 3.1.2 | numpy 2.4.6
+Device: cuda | NVIDIA GeForce RTX 3060 Laptop GPU
+All SemEval counts match.
+                 train  test     expected
+aspect                                   
+HOTEL             1814   465  (1814, 465)
+SERVICE           1709   438  (1709, 438)
+LOCATION           921   258   (921, 258)
+FACILITIES         906   234   (906, 234)
+ROOMS              795   182   (795, 182)
+FOOD_DRINKS        779   197   (779, 197)
+CLEANLINESS        716   169   (716, 169)
+PRICE              518   106   (518, 106)
+ROOMS_AMENITIES    446   105   (446, 105)
+{
+ "null_targets_train": 889,
+ "null_targets_test": 232,
+ "conflict_pairs_train": 94,
+ "conflict_pairs_test": 28,
+ "explicit_targets_train": 9620,
+ "offsets_matching_text": 9620,
+ "targets_not_on_word_boundary": 1796,
+ "targets_not_on_word_boundary_pct": 18.7,
+ "train_sentences_leaked_from_test": 5,
+ "out_of_scope_train": 10,
+ "out_of_scope_test": 2,
+ "no_opinion_train": 12
+}
+Leaked sentences: ['لا أوصي به', 'فندق سيئ جدا', 'فندق جميل', 'فندق سيئ', 'الأثاث قديم جدًا والخدمة سيئة ولا أنصح أحد بالإقامة فيه']
+           train   dev  test
+reviews     1563   276   452
+sentences   4096   691  1227
+opinions    8930  1573  2604
+Word length percentiles (train): {0.5: 18.0, 0.9: 40.0, 0.99: 65.98999999999978}
+Loaded saved sample: (6000, 8)
+                                      size  mean
+hotel                                           
+فندق دار النعيم                        300  2.47
+الأصيل أجياد                           300  3.13
+أجنحة طيبة أراك                        300  3.34
+فندق جولدن توليب المكتان               300  3.52
+المروة ريحان من روتانا - مكة           300  3.55
+فندق مكارم أم القرى                    300  3.80
+هيلتون جدة                             300  3.84
+برايد للشقق الفندقية                   300  3.85
+فندق وان تو وان - كونكورد الفجيرة      300  3.91
+رست نايت للشقق الفندقية                300  3.93
+دوسيت ريزيدنس مرسى دبي                 300  3.98
+رمادا الشارقة للشقق الفندقية           300  4.02
+فندق مكة هيلتون                        300  4.09
+جيه ايه برج شقق شاطئ الواحة            300  4.12
+ستارز هوم للاجنحة الفندقية - الحمراء   300  4.22
+أجنحة بودل التحلية                     300  4.28
+سوفتيل دبي جميرا بيتش                  300  4.29
+سوفيتل دبي داون تاون                   300  4.34
+انتركونتيننتال دبي فيستيفال سيتي       300  4.49
+روزوود أبوظبي                          300  4.68
+Reviews with a title stripped: 0.999
+                                     title                                                                                                                                                                                                                                                                                                                        body
+0  الشقق واسعة ومريحة جدا والأثاث راقي جدا                                                                                                                                                                                                                                                      كل شي ممتاز. الخدمة سيئة و أواني المطبخ قليلة والمواقف ضيقة في البدروم
+1                                 استثنائي                                                                                                                                                                                                                                                                                                    كانت الاقامة جميلة. لاشي
+2                             اقامه ممتازة  مكان جميل تعامل راقي من طاقم العمل واخص بالشكر الاستاذ محمود على كرمه ورقي تعامله ونتمنى ان نجد مثله اصحاب قرارات في مثل هذه المواقع اللي اساسها الاخلاق الطيبه والتعامل الراقي. السعر مبالغ فيه وطريقة احتساب مدة الاقامة وكذلك المصاعد متعبة وبطئية والنت لايرقى الى مستوى السكن ظعيف جدا جدا جدا ويحتاج الى اعادة النظر
+3                                    ممتاز                                                                                                                                                                                                                                                           موقع الفندق ممتاز. يحتاج لزيادة عدد المواقف للسيارات وتركيب مضلات
+4                         فندق جميل وهاديء                                                                                                                                                                                                                                                                فندق ممتاز 10 / 10 شكرا لكل العاملين في بودل التحلية. لا شيء
+                                                                     raw                                           light                                      aggressive
+0   الفندق جمييييييل جداااا والموظفين مش متعاونين خالص 😡 www.booking.com  الفندق جمييل جداا والموظفين مش متعاونين خالص 😡  الفندق جمييل جداا والموظفين مش متعاونين خالص 😡
+1  <b>الغرفة</b> نظيـــــفة لكن الإفطار غير متنوع، للتواصل test@mail.com     الغرفة نظيفة لكن الإفطار غير متنوع، للتواصل     الغرفه نظيفه لكن الافطار غير متنوع، للتواصل
+2                               المُوقِع مُمتاز والسعر مناسب جدا جدا!!!!          المُوقِع مُمتاز والسعر مناسب جدا جدا!!             الموقع ممتاز والسعر مناسب جدا جدا!!
+Share of SemEval train sentences changed by light cleaning: 14.7%
+HARD bodies changed by light cleaning: 14.1%
+train  Task A sentences= 4096  Task B rows= 7664  Task C pairs= 7745 (with >=1 span: 7035)
+dev    Task A sentences=  691  Task B rows= 1338  Task C pairs= 1351 (with >=1 span: 1237)
+test   Task A sentences= 1227  Task B rows= 2604  Task C pairs= 2268 (with >=1 span: 2047)
+Task B train polarity share: {'positive': 0.581, 'negative': 0.355, 'neutral': 0.064}
+  C=0.1: dev micro-F1=0.6046 at threshold 0.0
+  C=0.3: dev micro-F1=0.6062 at threshold -0.05
+  C=1.0: dev micro-F1=0.5976 at threshold -0.15
+SVM Task A dev: {'micro_f1': 0.6062, 'micro_precision': 0.6522, 'micro_recall': 0.5662, 'macro_f1': 0.2921, 'macro_precision': 0.387, 'macro_recall': 0.2665} 
+chosen C = 0.3 threshold = -0.05
+  C=0.1: dev macro-F1=0.6989
+  C=0.3: dev macro-F1=0.6998
+  C=1.0: dev macro-F1=0.6807
+SVM Task B dev: {'accuracy': 0.8393, 'macro_f1': 0.6998, 'per_class_f1': {'positive': 0.8848, 'negative': 0.8456, 'neutral': 0.369}}
+SVM Task A test @34: {'micro_f1': 0.586, 'micro_precision': 0.6233, 'micro_recall': 0.5529, 'macro_f1': 0.3118, 'macro_precision': 0.4588, 'macro_recall': 0.285}
+SVM Task A test @9 : {'micro_f1': 0.6933, 'micro_precision': 0.7546, 'micro_recall': 0.6411, 'macro_f1': 0.6472, 'macro_precision': 0.7212, 'macro_recall': 0.5932}
+SVM Task B test: {'accuracy': 0.8533, 'macro_f1': 0.6739, 'per_class_f1': {'positive': 0.8939, 'negative': 0.8669, 'neutral': 0.2609}}
+Task B class weights (pos/neg/neu): [0.57 0.94 5.22]
+Loaded bilstm_task_a.pt (trained earlier; log below comes from the training job)
+Loaded bilstm_task_b.pt (trained earlier; log below comes from the training job)
+ epoch  train_loss  dev_macro_f1
+     1      0.6973        0.1001
+     2      0.5945        0.1613
+     3      0.5192        0.1989
+     4      0.4594        0.2203
+     5      0.4108        0.2539
+     6      0.3686        0.2388
+     7      0.3279        0.2609
+     8      0.2970        0.2633
+     9      0.2708        0.2674
+    10      0.2483        0.2542
+    11      0.2281        0.2750
+    12      0.2131        0.2793
+    13      0.1969        0.2601
+    14      0.1839        0.2583
+    15      0.1744        0.2794
+    16      0.1651        0.2663
+    17      0.1534        0.2563
+    18      0.1407        0.2721
+    19      0.1363        0.2679
+ epoch  train_loss  dev_macro_f1
+     1      0.8639        0.6385
+     2      0.6128        0.6442
+     3      0.4671        0.6889
+     4      0.3729        0.6813
+     5      0.3102        0.6644
+     6      0.2620        0.6986
+     7      0.2325        0.6910
+     8      0.2209        0.6832
+     9      0.1883        0.6790
+    10      0.1876        0.6621
+BiLSTM Task A test @34: {'micro_f1': 0.4982, 'micro_precision': 0.4736, 'micro_recall': 0.5256, 'macro_f1': 0.2822, 'macro_precision': 0.2808, 'macro_recall': 0.3041}
+BiLSTM Task B test: {'accuracy': 0.7842, 'macro_f1': 0.6503, 'per_class_f1': {'positive': 0.8386, 'negative': 0.806, 'neutral': 0.3062}}
+LOCATION#GENERAL       -> negative | top attended: ['سيء', 'وقر', 'ممتاز', 'جدا']
+FOOD_DRINKS#QUALITY    -> negative | top attended: ['سيء', 'جدا', 'وقر', 'الأكل']
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[A AraBERT seed=42] {'epoch': 1, 'train_loss': 0.6662, 'dev_metric': 0.2583, 'elapsed_s': 44.5}
+[A AraBERT seed=42] {'epoch': 2, 'train_loss': 0.4308, 'dev_metric': 0.3232, 'elapsed_s': 89.8}
+[A AraBERT seed=42] {'epoch': 3, 'train_loss': 0.3373, 'dev_metric': 0.4106, 'elapsed_s': 131.1}
+[A AraBERT seed=42] {'epoch': 4, 'train_loss': 0.2753, 'dev_metric': 0.4164, 'elapsed_s': 172.4}
+[A AraBERT seed=42] {'epoch': 5, 'train_loss': 0.2288, 'dev_metric': 0.4203, 'elapsed_s': 214.3}
+[A AraBERT seed=42] {'epoch': 6, 'train_loss': 0.2018, 'dev_metric': 0.4237, 'elapsed_s': 255.2}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at UBC-NLP/MARBERTv2 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[A MARBERTv2 seed=42] {'epoch': 1, 'train_loss': 0.6956, 'dev_metric': 0.2167, 'elapsed_s': 42.1}
+[A MARBERTv2 seed=42] {'epoch': 2, 'train_loss': 0.4636, 'dev_metric': 0.3051, 'elapsed_s': 85.3}
+[A MARBERTv2 seed=42] {'epoch': 3, 'train_loss': 0.3588, 'dev_metric': 0.3561, 'elapsed_s': 131.3}
+[A MARBERTv2 seed=42] {'epoch': 4, 'train_loss': 0.291, 'dev_metric': 0.3869, 'elapsed_s': 175.4}
+[A MARBERTv2 seed=42] {'epoch': 5, 'train_loss': 0.2455, 'dev_metric': 0.3789, 'elapsed_s': 219.4}
+[A MARBERTv2 seed=42] {'epoch': 6, 'train_loss': 0.2202, 'dev_metric': 0.3788, 'elapsed_s': 260.8}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[B AraBERT seed=42] {'epoch': 1, 'train_loss': 0.8315, 'dev_metric': 0.6628, 'elapsed_s': 79.6}
+[B AraBERT seed=42] {'epoch': 2, 'train_loss': 0.5802, 'dev_metric': 0.7405, 'elapsed_s': 160.2}
+[B AraBERT seed=42] {'epoch': 3, 'train_loss': 0.4341, 'dev_metric': 0.7757, 'elapsed_s': 238.2}
+[B AraBERT seed=42] {'epoch': 4, 'train_loss': 0.3261, 'dev_metric': 0.7941, 'elapsed_s': 320.5}
+[B AraBERT seed=42] {'epoch': 5, 'train_loss': 0.2321, 'dev_metric': 0.7747, 'elapsed_s': 401.7}
+[B AraBERT seed=42] {'epoch': 6, 'train_loss': 0.1419, 'dev_metric': 0.7889, 'elapsed_s': 480.4}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at UBC-NLP/MARBERTv2 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[B MARBERTv2 seed=42] {'epoch': 1, 'train_loss': 0.7906, 'dev_metric': 0.7458, 'elapsed_s': 82.9}
+[B MARBERTv2 seed=42] {'epoch': 2, 'train_loss': 0.5405, 'dev_metric': 0.7713, 'elapsed_s': 166.4}
+[B MARBERTv2 seed=42] {'epoch': 3, 'train_loss': 0.3927, 'dev_metric': 0.7827, 'elapsed_s': 247.5}
+[B MARBERTv2 seed=42] {'epoch': 4, 'train_loss': 0.2627, 'dev_metric': 0.7904, 'elapsed_s': 332.7}
+[B MARBERTv2 seed=42] {'epoch': 5, 'train_loss': 0.1481, 'dev_metric': 0.7852, 'elapsed_s': 418.7}
+[B MARBERTv2 seed=42] {'epoch': 6, 'train_loss': 0.1074, 'dev_metric': 0.7832, 'elapsed_s': 501.3}
+Dev winners: {'A': 'AraBERT', 'B': 'AraBERT'}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[A AraBERT seed=43] {'epoch': 1, 'train_loss': 0.6703, 'dev_metric': 0.2252, 'elapsed_s': 43.6}
+[A AraBERT seed=43] {'epoch': 2, 'train_loss': 0.4304, 'dev_metric': 0.3751, 'elapsed_s': 89.5}
+[A AraBERT seed=43] {'epoch': 3, 'train_loss': 0.3351, 'dev_metric': 0.3931, 'elapsed_s': 133.0}
+[A AraBERT seed=43] {'epoch': 4, 'train_loss': 0.2718, 'dev_metric': 0.4445, 'elapsed_s': 170.4}
+[A AraBERT seed=43] {'epoch': 5, 'train_loss': 0.2279, 'dev_metric': 0.4013, 'elapsed_s': 212.4}
+[A AraBERT seed=43] {'epoch': 6, 'train_loss': 0.2011, 'dev_metric': 0.418, 'elapsed_s': 255.6}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[A AraBERT seed=44] {'epoch': 1, 'train_loss': 0.6645, 'dev_metric': 0.2344, 'elapsed_s': 42.3}
+[A AraBERT seed=44] {'epoch': 2, 'train_loss': 0.4292, 'dev_metric': 0.3618, 'elapsed_s': 84.5}
+[A AraBERT seed=44] {'epoch': 3, 'train_loss': 0.3337, 'dev_metric': 0.3878, 'elapsed_s': 125.9}
+[A AraBERT seed=44] {'epoch': 4, 'train_loss': 0.2712, 'dev_metric': 0.4324, 'elapsed_s': 167.0}
+[A AraBERT seed=44] {'epoch': 5, 'train_loss': 0.2298, 'dev_metric': 0.4307, 'elapsed_s': 209.5}
+[A AraBERT seed=44] {'epoch': 6, 'train_loss': 0.2014, 'dev_metric': 0.4358, 'elapsed_s': 250.3}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[B AraBERT seed=43] {'epoch': 1, 'train_loss': 0.8329, 'dev_metric': 0.6903, 'elapsed_s': 82.0}
+[B AraBERT seed=43] {'epoch': 2, 'train_loss': 0.6157, 'dev_metric': 0.7311, 'elapsed_s': 162.9}
+[B AraBERT seed=43] {'epoch': 3, 'train_loss': 0.4422, 'dev_metric': 0.7647, 'elapsed_s': 245.5}
+[B AraBERT seed=43] {'epoch': 4, 'train_loss': 0.3076, 'dev_metric': 0.7616, 'elapsed_s': 326.9}
+[B AraBERT seed=43] {'epoch': 5, 'train_loss': 0.2214, 'dev_metric': 0.7931, 'elapsed_s': 407.9}
+[B AraBERT seed=43] {'epoch': 6, 'train_loss': 0.1496, 'dev_metric': 0.7772, 'elapsed_s': 490.2}
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[B AraBERT seed=44] {'epoch': 1, 'train_loss': 0.8128, 'dev_metric': 0.6816, 'elapsed_s': 81.1}
+[B AraBERT seed=44] {'epoch': 2, 'train_loss': 0.5326, 'dev_metric': 0.7616, 'elapsed_s': 162.2}
+[B AraBERT seed=44] {'epoch': 3, 'train_loss': 0.3964, 'dev_metric': 0.7569, 'elapsed_s': 245.0}
+[B AraBERT seed=44] {'epoch': 4, 'train_loss': 0.2953, 'dev_metric': 0.7552, 'elapsed_s': 324.0}
+task   encoder  seed  best_epoch_dev  epochs_run  train_time_s  test_micro_f1_34  test_macro_f1_34  test_micro_f1_9  test_macro_f1_9  test_micro_f1_34_global_t  test_accuracy  test_macro_f1  test_neutral_f1
+   A   AraBERT    42          0.4237           6         255.5            0.6496            0.4210           0.7859           0.7630                     0.6493            NaN            NaN              NaN
+   A MARBERTv2    42          0.3869           6         261.0            0.6286            0.3747           0.7876           0.7654                     0.6186            NaN            NaN              NaN
+   B   AraBERT    42          0.7941           6         480.6               NaN               NaN              NaN              NaN                        NaN         0.8917         0.7712           0.4686
+   B MARBERTv2    42          0.7904           6         501.6               NaN               NaN              NaN              NaN                        NaN         0.8882         0.7760           0.4858
+   A   AraBERT    43          0.4445           6         255.7            0.6397            0.4032           0.7821           0.7591                     0.6307            NaN            NaN              NaN
+   A   AraBERT    44          0.4358           6         250.5            0.6538            0.4109           0.7839           0.7597                     0.6580            NaN            NaN              NaN
+   B   AraBERT    43          0.7931           6         490.4               NaN               NaN              NaN              NaN                        NaN         0.8882         0.7636           0.4551
+   B   AraBERT    44          0.7616           4         324.1               NaN               NaN              NaN              NaN                        NaN         0.8479         0.7394           0.4332
+{
+ "A": {
+  "test_micro_f1_34": {
+   "mean": 0.6477,
+   "std": 0.0059
+  },
+  "test_macro_f1_34": {
+   "mean": 0.4117,
+   "std": 0.0073
+  },
+  "test_micro_f1_9": {
+   "mean": 0.784,
+   "std": 0.0016
+  },
+  "test_macro_f1_9": {
+   "mean": 0.7606,
+   "std": 0.0017
+  },
+  "encoder": "AraBERT",
+  "n_seeds": 3
+ },
+ "B": {
+  "test_accuracy": {
+   "mean": 0.8759,
+   "std": 0.0199
+  },
+  "test_macro_f1": {
+   "mean": 0.7581,
+   "std": 0.0136
+  },
+  "test_neutral_f1": {
+   "mean": 0.4523,
+   "std": 0.0146
+  },
+  "encoder": "AraBERT",
+  "n_seeds": 3
+ }
+}
+Some weights of BertForTokenClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+D:\OneDrive\Desktop\arabic-absa\notebook\Arabic_ABSA_Review_Intelligence.py:1361: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+[C AraBERT seed=42] {'epoch': 1, 'train_loss': 0.1674, 'dev_metric': 0.508, 'elapsed_s': 82.9}
+[C AraBERT seed=42] {'epoch': 2, 'train_loss': 0.0652, 'dev_metric': 0.5577, 'elapsed_s': 174.8}
+[C AraBERT seed=42] {'epoch': 3, 'train_loss': 0.0502, 'dev_metric': 0.5726, 'elapsed_s': 259.6}
+[C AraBERT seed=42] {'epoch': 4, 'train_loss': 0.0375, 'dev_metric': 0.5717, 'elapsed_s': 345.6}
+[C AraBERT seed=42] {'epoch': 5, 'train_loss': 0.0284, 'dev_metric': 0.5738, 'elapsed_s': 430.5}
+[C AraBERT seed=42] {'epoch': 6, 'train_loss': 0.0224, 'dev_metric': 0.5749, 'elapsed_s': 514.9}
+Task C encoder: AraBERT
+{
+ "exact": {
+  "precision": 0.585,
+  "recall": 0.5991,
+  "f1": 0.592
+ },
+ "partial": {
+  "precision": 0.7834,
+  "recall": 0.7989,
+  "f1": 0.7911
+ },
+ "n_gold": 2372,
+ "n_pred": 2429
+}
+ROOMS_AMENITIES#GENERAL | gold: ['الكماليات'] | pred: ['طاولة']
+FACILITIES#GENERAL | gold: ['المنتجع'] | pred: ['المنتجع']
+ROOMS_AMENITIES#GENERAL | gold: ['الاجهزة الكهربائية', 'الشاشات'] | pred: ['الاجهزة الكهربائية', 'الشاشات']
+LOCATION#GENERAL | gold: ['الغرفه'] | pred: ['الكعبة']
+FACILITIES#GENERAL | gold: ['الحمام'] | pred: ['الحمام']
+A -> task_a from taskA_AraBERT_s43
+B -> task_b from taskB_AraBERT_s42
+C -> task_c from taskC_AraBERT_s42
+Reload check Task A: max |p_reloaded - p_saved| = 0.0017, mean = 0.00006
+Task A @34: {'micro_f1': 0.6397, 'micro_precision': 0.6034, 'micro_recall': 0.6808, 'macro_f1': 0.4032, 'macro_precision': 0.3871, 'macro_recall': 0.4409}
+Task A @9 : {'micro_f1': 0.7821, 'micro_precision': 0.7786, 'micro_recall': 0.7855, 'macro_f1': 0.7591, 'macro_precision': 0.7705, 'macro_recall': 0.7568}
+Task B    : {'accuracy': 0.8917, 'macro_f1': 0.7712, 'per_class_f1': {'positive': 0.9211, 'negative': 0.9239, 'neutral': 0.4686}}
+Task C    : {'precision': 0.5848, 'recall': 0.5991, 'f1': 0.5918} {'precision': 0.7831, 'recall': 0.7989, 'f1': 0.7909}
+         aspect  precision  recall    f1  support
+          HOTEL      0.760   0.720 0.740      465
+          ROOMS      0.745   0.852 0.795      182
+ROOMS_AMENITIES      0.746   0.505 0.602      105
+     FACILITIES      0.621   0.748 0.678      234
+        SERVICE      0.876   0.906 0.891      438
+       LOCATION      0.787   0.876 0.829      258
+    FOOD_DRINKS      0.903   0.802 0.849      197
+    CLEANLINESS      0.778   0.704 0.739      169
+          PRICE      0.718   0.698 0.708      106
+End-to-end @34: {'precision': 0.5447, 'recall': 0.6071, 'f1': 0.5743, 'n_gold': 2296, 'n_pred': 2559, 'tp': 1394}
+End-to-end @9 : {'precision': 0.6779, 'recall': 0.6838, 'f1': 0.6808, 'n_gold': 2154, 'n_pred': 2173, 'tp': 1473}
+{
+ "gold_triples_missed": 902,
+ "missed_because_aspect_not_detected": 725,
+ "missed_because_wrong_polarity": 177,
+ "predicted_triples_wrong": 1165,
+ "wrong_because_spurious_aspect": 1015,
+ "wrong_because_wrong_polarity": 150
+}
+                   mean  ci_low  ci_high
+A_best_micro_f1  0.6398  0.6213   0.6555
+A_gap_vs_svm     0.0537  0.0386   0.0684
+B_best_macro_f1  0.7710  0.7469   0.7944
+B_gap_vs_svm     0.0971  0.0704   0.1249
+  C=0.1: dev micro-F1=0.6009 at threshold -0.05
+  C=0.3: dev micro-F1=0.6068 at threshold -0.1
+  C=1.0: dev micro-F1=0.5962 at threshold -0.25
+  C=0.1: dev macro-F1=0.6905
+  C=0.3: dev macro-F1=0.6936
+  C=1.0: dev macro-F1=0.6795
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at aubmindlab/bert-base-arabertv02 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[A AraBERT seed=42] {'epoch': 1, 'train_loss': 0.6617, 'dev_metric': 0.2468, 'elapsed_s': 44.8}
+[A AraBERT seed=42] {'epoch': 2, 'train_loss': 0.4295, 'dev_metric': 0.3548, 'elapsed_s': 90.2}
+[A AraBERT seed=42] {'epoch': 3, 'train_loss': 0.3348, 'dev_metric': 0.4007, 'elapsed_s': 134.9}
+[A AraBERT seed=42] {'epoch': 4, 'train_loss': 0.2748, 'dev_metric': 0.4276, 'elapsed_s': 180.5}
+[A AraBERT seed=42] {'epoch': 5, 'train_loss': 0.2307, 'dev_metric': 0.4323, 'elapsed_s': 226.6}
+[A AraBERT seed=42] {'epoch': 6, 'train_loss': 0.2025, 'dev_metric': 0.4237, 'elapsed_s': 270.3}
+  model                              task  light  aggressive   delta
+    SVM                     A micro-F1@34 0.5860      0.5880  0.0020
+    SVM                     A macro-F1@34 0.3118      0.3147  0.0029
+    SVM                        B macro-F1 0.6739      0.6724 -0.0015
+AraBERT                     A micro-F1@34 0.6496      0.6433 -0.0063
+AraBERT                     A macro-F1@34 0.4210      0.4006 -0.0204
+AraBERT A dev macro-F1 (selection metric) 0.4237      0.4323  0.0086
+
+Task A
+           dev_micro_f1  test_micro_f1_34  test_macro_f1_34  test_micro_f1_9  test_macro_f1_9  train_time_s  size_mb  latency_ms    C  threshold  params_m  seeds
+SVM            0.606181            0.5860            0.3118           0.6933           0.6472           5.2     18.0       18.76  0.3      -0.05       NaN    NaN
+BiLSTM         0.501100            0.4982            0.2822           0.6243           0.5863         114.8      7.7        6.66  NaN       0.67      1.92    NaN
+AraBERT        0.698800            0.6496            0.4210           0.7859           0.7630         255.5    270.5       20.79  NaN        NaN       NaN    1.0
+MARBERTv2      0.657000            0.6286            0.3747           0.7876           0.7654         261.0    325.8       17.81  NaN        NaN       NaN    1.0
+
+Task B
+           dev_macro_f1  test_accuracy  test_macro_f1  train_time_s  size_mb  latency_ms    C  params_m  seeds
+SVM            0.699815         0.8533         0.6739           1.4      7.9        7.20  0.3       NaN    NaN
+BiLSTM         0.698600         0.7842         0.6503         106.1     10.5        7.14  NaN      2.63    NaN
+AraBERT        0.794100         0.8917         0.7712         480.6    270.4       20.83  NaN       NaN    1.0
+MARBERTv2      0.790400         0.8882         0.7760         501.6    325.7       20.14  NaN       NaN    1.0
+Task B errors: 282 | Task A errors (category level): 1739 | exported: 90
+data/error_analysis_labels.csv not found: error grouping skipped (see TODO_HUMANS.md).
+Egyptian challenge set not filled yet (data/egyptian_challenge.csv): section skipped. See TODO_HUMANS.md.
+Database built in 87.6s
+{'hotels': 20, 'reviews': 6000, 'sentences': 11328, 'category_opinions': 18607, 'aspect_opinions': 16200, 'opinion_targets': 18102}
+polarity         mixed  negative  neutral  positive
+aspect                                             
+CLEANLINESS          3       677        2       801
+FACILITIES          20      1425       61       754
+FOOD_DRINKS          6       232       48       300
+HOTEL               10      1384       45      1472
+LOCATION             0       313       67      2351
+PRICE               10       792       56       247
+ROOMS               19       790       31       474
+ROOMS_AMENITIES     10       693       15       125
+SERVICE              0      1121       28      1818
+      sentence_id                                                                                                       text                                                                                                predicted
+8015     330758_1                                                                                                     لا شيء                                                                                   HOTEL#GENERAL:negative
+9469     360667_4  في الويكند صوت الاغاني عالي يصل الى الغرفة بالرغم اننا كنا في الدور القبل الاخير لكن في وسط الاسبوع هادئ.                                                                                   HOTEL#COMFORT:negative
+10439    392503_0                                                          وجود وسيلة تنقل للحرم كل ربع ساعه على مدار اليوم.                                                                              FACILITIES#GENERAL:positive
+2124     191922_1                                      لم يعجبني أن شبكة الواي فاي لم تكن متوفرة مجانا في الغرف وكل اﻷماكن..               FACILITIES#GENERAL:negative  FACILITIES#MISCELLANEOUS:negative  FACILITIES#PRICES:negative
+9336     360495_1                                                           الموكيت قديمولون السجادة الارضية مزعجالمرحاض ضيق  FACILITIES#DESIGN_FEATURES:negative  ROOMS_AMENITIES#COMFORT:negative  ROOMS_AMENITIES#QUALITY:negative
+11239     67011_7                                                                                           الوظافة ماجوني..                                                                                 SERVICE#GENERAL:negative
+3643     234129_0                                                                                         موقع الفندق راائع.                                                                                LOCATION#GENERAL:positive
+1602     159367_0                                                                      أعجبني سعره مقارنة بالنظافة والفخامة.                                                        HOTEL#CLEANLINESS:positive  HOTEL#PRICES:positive
+5812     280538_1                                                                                    اسعار الفندق غاليه جداً                                                                                    HOTEL#PRICES:negative
+8605     359121_6                  بهذلتني عالدفع او انها جديده ( تقولي الماستر كارد ماتقدر تستخدمه للتامين ماترجع لفلوس ) !                                                                                    HOTEL#PRICES:negative
+4411      26107_0                                                         قريب جدا من الحرم وكانت الإقامة جداً رائعة ومريحه.                                HOTEL#COMFORT:positive  HOTEL#GENERAL:positive  LOCATION#GENERAL:positive
+1891     191708_1      طاقم العمل مكتوب ادفع فالفندق و هم سحبوا مني قبله بيومجيك ان متاخر الساعة 3 و الخروج من وقت الساعه 12                                                                                 SERVICE#GENERAL:negative
+2626     198375_1                                                                              والحرص علی راحة ضيوف الفندق .                                                         HOTEL#COMFORT:positive  SERVICE#GENERAL:positive
+9745     374914_0                                                                                     ممتاز من جميع النواحي.                                                           HOTEL#GENERAL:positive  HOTEL#QUALITY:positive
+3679     234196_0                                                                               تعامل وسرعة استجابة للطلبات.                                                                                 SERVICE#GENERAL:positive
+7433     316619_0                                                                ليش ضريبت مدينة شي وايد انا مواطن ادفع 510.                                                                                    HOTEL#PRICES:negative
+6678     288062_1                                                             عدم وجود خدمات قريبة ( سوبر ماركت - مطعم جيد )                        FACILITIES#GENERAL:neutral  FACILITIES#QUALITY:negative  SERVICE#GENERAL:negative
+6607     287989_0                                                         كل شيئ اعجبني بالفندق نظافه خدمه المرافق اﻻستقبال.                                                     HOTEL#CLEANLINESS:positive  SERVICE#GENERAL:positive
+5936     280663_2                  الزحمة وصعوبة الوصول الى الفندق بالسياره نظرا لزدحام الطريق بالمشاه والسياران وضيق الشارع                                                                              FACILITIES#GENERAL:negative
+6728     297819_1                                  الفندق يتعامل مع مطعم جدا سيء من الأفضل للنزيل جلب الوجبات من خارج الفندق                       FACILITIES#GENERAL:negative  FACILITIES#QUALITY:negative  SERVICE#GENERAL:negative
+Spearman rho = 0.449 (p = 2.3e-289) over 5878 reviews
+         mean  size
+rating             
+1      -0.632   187
+2      -0.460   565
+3      -0.221  1119
+4       0.071  1815
+5       0.382  2192
+Retriever ready in 19.7s over 11328 sentences
+{'sentence_id': '277420_2', 'review_id': 277420, 'hotel_id': 9, 'text': 'الحمامات غير نظيفة و فرش السرير غير نظيف', 'score': 0.0297}
+{'sentence_id': '316886_0', 'review_id': 316886, 'hotel_id': 10, 'text': 'الحمامات غير نظيفه .', 'score': 0.029}
+{'sentence_id': '114478_1', 'review_id': 114478, 'hotel_id': 16, 'text': 'الخدمة سيئة و الغرفة غير نظيفة', 'score': 0.0283}
+Human relevance judgments not filled yet: judging sheet written to outputs/retrieval_judging_sheet.csv (193 pooled query-sentence pairs).
+Proxy P@5 (hit = our model tagged the sentence with the query's aspect and polarity): {'bm25': 0.68, 'dense': 0.73, 'hybrid': 0.7}
+Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917.
+{"hotel": "أجنحة بودل التحلية", "formula": "priority = 100 * (negative + 20*p_all_hotels) / (n + 20) * n / n_reviews", "n_reviews": 300, "ranking": [{"aspect": "FACILITIES", "n": 97, "negative": 64, "pct_negative": 66.0, "avg_negative_rate_all_hotels": 63.1, "priority": 21.17, "small_sample": false, "actionable": true, "rank": 1}, {"aspect": "PRICE", "n": 51, "negative": 44, "pct_negative": 86.3, "avg_negative_rate_all_hotels": 71.7, "priority": 13.97, "small_sample": false, "actionable": true, "rank": 2}, {"aspect": "SERVICE", "n": 154, "negative": 34, "pct_negative": 22.1, "avg_negative_rate_all_hotels": 37.8, "priority": 12.26, "small_sample": false, "actionable": true, "rank": 3}, {"aspe
+{'error': "'فندق غير موجود' is ambiguous: ['فندق جولدن توليب المكتان', 'فندق وان تو وان - كونكورد الفجيرة']. Use the exact name."}
+{'error': 'k must be between 1 and 10.'}
+{'error': "'kids' is not valid for traveller_type. Choose one of ['family', 'couple', 'solo']."}
+W1217 15:29:19.471000 8588 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:13<00:27, 13.51s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:27<00:13, 13.63s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:27<00:00,  7.60s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:27<00:00,  9.22s/it]
+LLM Qwen/Qwen3-4B-Instruct-2507 loaded in 38s; 4.01 GB GPU memory in use
+EXIT 127

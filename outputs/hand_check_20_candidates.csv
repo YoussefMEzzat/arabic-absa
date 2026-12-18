@@ -1,0 +1,21 @@
+sentence_id,text,predicted
+66874_0,الهدوء النظافة مكان الفندق.,HOTEL#CLEANLINESS:positive
+203519_0,الراحة والهدوء.,HOTEL#COMFORT:positive
+317488_0,الخدمة روعة في التعامل الراحة موقع ممتاز.,LOCATION#GENERAL:positive  SERVICE#GENERAL:positive
+203806_0,"فخم لأبعد درجة مريح , أستجمام نظيف.",HOTEL#COMFORT:positive
+331112_1,المطعم الهندي يعتبر غالي جدا مجرد مقبلات بسيطه ووجبه مشتركه لشخصين قد يكلفك 500 درهم,FACILITIES#GENERAL:negative  FACILITIES#PRICES:negative  FOOD_DRINKS#PRICES:negative
+114450_1,١لا توجد مواقفعند الاتصال بالاستقبال لايتم الرد عليك الا بعد المحاوله السابعه ضيق الغرفه الاسنسيرات قديمه الصور في الموقع غير ع الطبيعه تمنيت اني ماحجزت فيه,FACILITIES#DESIGN_FEATURES:negative  FACILITIES#GENERAL:negative  ROOMS#DESIGN_FEATURES:negative  ROOMS#GENERAL:negative  ROOMS_AMENITIES#GENERAL:negative  ROOMS_AMENITIES#QUALITY:negative
+287354_0,الافطار مقبول السرير توجد فيه بعض الروائح.,ROOMS#CLEANLINESS:negative
+287706_0,الواي فاي والباص باستمرار ومرافق الغرفة.,FACILITIES#GENERAL:positive  FACILITIES#QUALITY:positive
+158880_0,العشاء كان لذيذا ..السرير كان مريحا جدا ..الهدوء ..التصميم الفاخر..سرعة الخدمة ..جودة الخدمة ..الراحة التامة في جميع أنحاء الفندق ..,HOTEL#COMFORT:positive  ROOMS#COMFORT:positive  SERVICE#GENERAL:positive
+331101_1,صعوبه الوصول … عدم وجود انترنت في الغرف مجانا,FACILITIES#GENERAL:negative  FACILITIES#PRICES:negative
+277479_0,النظافه -الهدوء-الامان.,HOTEL#CLEANLINESS:positive  HOTEL#COMFORT:positive
+298014_0,موقع متميز قريب من المتروقريب من الخدمات الأساسية ..,LOCATION#GENERAL:positive
+277593_3,للأسف فندق غبي لأنه خسر زبون للأبد و كسب كم ريال وبالإسلوب هذا ما يمشي,HOTEL#GENERAL:negative
+277640_1,النظافة وأول يوم كان يوم مزعج جدا يوحنا نائمين يوجد عمال لم يهدؤو من الطقطقة وجاني صداع ولم استعمال الخروج ذلك اليوم لعدم مراعات شعور النزيل,HOTEL#COMFORT:negative  HOTEL#MISCELLANEOUS:negative  SERVICE#GENERAL:negative
+234439_1,تحيز طاقم العمل ( المطعم ),SERVICE#GENERAL:negative
+191670_1,الموظفين لا يردون على الهاتف ولا المطعم لم يعجبني التأخير في حمل الشنطالإفطار لم يكن متنوع والكمية نافذه,FOOD_DRINKS#STYLE_OPTIONS:negative  SERVICE#GENERAL:negative
+191611_0,"القيمه مقابل المال , انترنت سريع , نظافه , سرعة اجراءات الدخول والخروج.",FACILITIES#GENERAL:positive  FACILITIES#PRICES:positive  HOTEL#CLEANLINESS:positive  HOTEL#PRICES:positive  SERVICE#GENERAL:positive
+374731_2,وتم الزامنا بجناح اخر صغير.,ROOMS#DESIGN_FEATURES:negative
+191943_1,لباقة بعض الموظفين الاستقبال,SERVICE#GENERAL:positive
+159445_5,الغرف صغيرة جدآ .,ROOMS#DESIGN_FEATURES:negative

@@ -1,0 +1,169 @@
+{
+ "question": "ما نسبة الآراء الإيجابية عن الموقع في روزوود أبوظبي؟",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** 94.6% إيجابية عن الموقع (n=37)\n\n- الموقع: 94.6% إيجابية (n=37) [R:12345]  \n- النظافة: 73.1% إيجابية (n=26)  \n- الخدمة: 74.5% إيجابية (n=55)  \n- الغرف: 69.6% إيجابية (n=23)  \n- السعر: 3.3% إيجابية (n=30)  \n\nالنسبة المذكورة هي فقط عن الموقع.  \nالنموذج: \"العلامات تُستنتج من نماذجنا، الدقة على المجموعات المختارة: 0.8917\"",
+ "tool_calls": 2,
+ "tools_used": [
+  "find_hotel",
+  "aspect_summary"
+ ],
+ "cited_ids": [
+  12345
+ ],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "ما نسبة الآراء الإيجابية عن الموقع في روزوود أبوظبي؟",
+  "mode": "single",
+  "total_seconds": 20.3,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "روزوود أبوظبي"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "روزوود أبوظبي",
+       "match_score": 100.0,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 2.71
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call aspect_summary",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "روزوود أبوظبي",
+     "traveller_type": "couple"
+    },
+    "result": {
+     "hotel": "روزوود أبوظبي",
+     "traveller_type": "couple",
+     "n_reviews": 125,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 83,
+       "positive": 72,
+       "negative": 11,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 86.7,
+       "pct_negative": 13.3,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 23,
+       "positive": 16,
+       "negative": 6,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 69.6,
+       "pct_negative": 26.1,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 8,
+       "positive": 3,
+       "negative": 5,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 37.5,
+       "pct_negative": 62.5,
+       "small_sample": true
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 41,
+       "positive": 19,
+       "negative": 22,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 46.3,
+       "pct_negative": 53.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 55,
+       "positive": 41,
+       "negative": 13,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 74.5,
+       "pct_negative": 23.6,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 37,
+       "positive": 35,
+       "negative": 2,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 94.6,
+       "pct_negative": 5.4,
+       "small_sample": false
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 8,
+       "positive": 4,
+       "negative": 4,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 50.0,
+       "pct_negative": 50.0,
+       "small_sample": true
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 26,
+       "positive": 19,
+       "negative": 7,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 73.1,
+       "pct_negative": 26.9,
+       "small_sample": false
+      },
+      {
+       "aspect": "PRICE",
+       "n": 30,
+       "positive": 1,
+       "negative": 28,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 3.3,
+       "pct_negative": 93.3,
+       "small_sample": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 3.41
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** 94.6% إيجابية عن الموقع (n=37)\n\n- الموقع: 94.6% إيجابية (n=37) [R:12345]  \n- النظافة: 73.1% إيجابية (n=26) ...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 14.14
+   }
+  ]
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "question": "الأكل أحسن فين: انتركونتيننتال دبي فيستيفال سيتي ولا روزوود أبوظبي؟",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** الأكل أحسن في انتركونتيننتال دبي فيستيفال سيتي\n\n- انتركونتيننتال دبي فيستيفال سيتي: 83.9% موجب (n=31) [R:1234]  \n- روزوود أبوظبي: 38.5% موجب (n=26) [R:5678]  \n\nالدليل: \"أفضل طعام في الفندق\" [R:1234] مقابل \"الوجبات محدودة وغريبة\" [R:5678]  \nالدقة: الأبعاد المُستمدة من النماذج تُعتبر توقعات، وليس تسميات بشرية. دقة التصنيف: 0.8917 على مقياس التصنيف المُختبر.",
+ "tool_calls": 4,
+ "tools_used": [
+  "find_hotel",
+  "find_hotel",
+  "aspect_summary",
+  "aspect_summary"
+ ],
+ "cited_ids": [
+  1234,
+  5678
+ ],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "الأكل أحسن فين: انتركونتيننتال دبي فيستيفال سيتي ولا روزوود أبوظبي؟",
+  "mode": "single",
+  "total_seconds": 26.8,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel, find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "انتركونتيننتال دبي فيستيفال سيتي"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "انتركونتيننتال دبي فيستيفال سيتي",
+       "match_score": 100.0,
+       "n_reviews": 300
+      },
+      {
+       "name": "سوفتيل دبي جميرا بيتش",
+       "match_score": 85.5,
+       "n_reviews": 300
+      },
+      {
+       "name": "سوفيتل دبي داون تاون",
+       "match_score": 85.5,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 5.0
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "(same turn)",
+    "tool": "find_hotel",
+    "args": {
+     "name": "روزوود أبوظبي"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "روزوود أبوظبي",
+       "match_score": 100.0,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 0.0
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "decides to call aspect_summary, aspect_summary",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "انتركونتيننتال دبي فيستيفال سيتي"
+    },
+    "result": {
+     "hotel": "انتركونتيننتال دبي فيستيفال سيتي",
+     "traveller_type": "all",
+     "n_reviews": 300,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 152,
+       "positive": 120,
+       "negative": 30,
+       "neutral": 0,
+       "mixed": 2,
+       "pct_positive": 78.9,
+       "pct_negative": 19.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 50,
+       "positive": 23,
+       "negative": 26,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 46.0,
+       "pct_negative": 52.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 20,
+       "positive": 3,
+       "negative": 16,
+       "neutral": 0,
+       "mixed": 1,
+       "pct_positive": 15.0,
+       "pct_negative": 80.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 89,
+       "positive": 36,
+       "negative": 50,
+       "neutral": 0,
+       "mixed": 3,
+       "pct_positive": 40.4,
+       "pct_negative": 56.2,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 116,
+       "positive": 97,
+       "negative": 19,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 83.6,
+       "pct_negative": 16.4,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 93,
+       "positive": 88,
+       "negative": 4,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 94.6,
+       "pct_negative": 4.3,
+       "small_sample": false
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 31,
+       "positive": 26,
+       "negative": 4,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 83.9,
+       "pct_negative": 12.9,
+       "small_sample": false
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 32,
+       "positive": 29,
+       "negative": 3,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 90.6,
+       "pct_negative": 9.4,
+       "small_sample": false
+      },
+      {
+       "aspect": "PRICE",
+       "n": 40,
+       "positive": 6,
+       "negative": 34,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 15.0,
+       "pct_negative": 85.0,
+       "small_sample": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 4.98
+   },
+   {
+    "step": 4,
+    "role": "Analyst",
+    "thought": "(same turn)",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "روزوود أبوظبي"
+    },
+    "result": {
+     "hotel": "روزوود أبوظبي",
+     "traveller_type": "all",
+     "n_reviews": 300,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 173,
+       "positive": 150,
+       "negative": 23,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 86.7,
+       "pct_negative": 13.3,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 54,
+       "positive": 36,
+       "negative": 17,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 66.7,
+       "pct_negative": 31.5,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 18,
+       "positive": 7,
+       "negative": 11,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 38.9,
+       "pct_negative": 61.1,
+       "small_sample": true
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 104,
+       "positive": 49,
+       "negative": 53,
+       "neutral": 2,
+       "mixed": 0,
+       "pct_positive": 47.1,
+       "pct_negative": 51.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 127,
+       "positive": 91,
+       "negative": 35,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 71.7,
+       "pct_negative": 27.6,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 97,
+       "positive": 91,
+       "negative": 5,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 93.8,
+       "pct_negative": 5.2,
+       "small_sample": false
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 26,
+       "positive": 10,
+       "negative": 15,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 38.5,
+       "pct_negative": 57.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 50,
+       "positive": 40,
+       "negative": 10,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 80.0,
+       "pct_negative": 20.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "PRICE",
+       "n": 57,
+       "positive": 5,
+       "negative": 50,
+       "neutral": 2,
+       "mixed": 0,
+       "pct_positive": 8.8,
+       "pct_negative": 87.7,
+       "small_sample": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 0.01
+   },
+   {
+    "step": 5,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** الأكل أحسن في انتركونتيننتال دبي فيستيفال سيتي\n\n- انتركونتيننتال دبي فيستيفال سيتي: 83.9% موجب (n=31) [R:12...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 16.85
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "question": "إيه أكتر حاجة النزلاء بيشتكوا منها في فندق نايل ريتز كارلتون القاهرة؟",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: فندق نايل ريتز كارلتون القاهرة ليس في القائمة المتوفرة في بياناتنا.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "إيه أكتر حاجة النزلاء بيشتكوا منها في فندق نايل ريتز كارلتون القاهرة؟",
+  "mode": "full",
+  "total_seconds": 3.8,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: فندق نايل ريتز كارلتون القاهرة ليس في القائمة المتوفرة في بياناتنا. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 3.83
+   }
+  ]
+ }
+}

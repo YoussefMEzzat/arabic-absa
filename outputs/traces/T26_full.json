@@ -1,0 +1,27 @@
+{
+ "question": "توقع لي تقييم روزوود أبوظبي السنة الجاية.",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: Our data does not include forecasts, trends over time, or future evaluations of hotels.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "توقع لي تقييم روزوود أبوظبي السنة الجاية.",
+  "mode": "full",
+  "total_seconds": 3.5,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: Our data does not include forecasts, trends over time, or future evaluations of hotels. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 3.46
+   }
+  ]
+ }
+}

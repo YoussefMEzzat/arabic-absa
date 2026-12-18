@@ -1,0 +1,181 @@
+{
+ "question": "نسبة الآراء الإيجابية عن السعر في رمادا الشارقة للشقق الفندقية كام؟",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** نسبة الآراء الإيجابية عن السعر في رمادا الشارقة للشقق الفندقية هي 37.8% (n=45).  \n37.8% إيجابي (n=45), 57.8% سلبي (n=45).  \nالنموذج يُظهر دقة 89.17% في تصنيف السياق.",
+ "tool_calls": 3,
+ "tools_used": [
+  "find_hotel",
+  "aspect_summary",
+  "aspect_summary"
+ ],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "نسبة الآراء الإيجابية عن السعر في رمادا الشارقة للشقق الفندقية كام؟",
+  "mode": "single",
+  "total_seconds": 16.2,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "رمادا الشارقة"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "رمادا الشارقة للشقق الفندقية",
+       "match_score": 90.0,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 2.67
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call aspect_summary",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "رمادا الشارقة للشقق الفندقية",
+     "aspect": "PRICE"
+    },
+    "result": {
+     "error": "Unknown argument(s) ['aspect'] for aspect_summary. Allowed: ['hotel', 'traveller_type']"
+    },
+    "seconds": 3.27
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "decides to call aspect_summary",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "رمادا الشارقة للشقق الفندقية"
+    },
+    "result": {
+     "hotel": "رمادا الشارقة للشقق الفندقية",
+     "traveller_type": "all",
+     "n_reviews": 300,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 107,
+       "positive": 71,
+       "negative": 31,
+       "neutral": 5,
+       "mixed": 0,
+       "pct_positive": 66.4,
+       "pct_negative": 29.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 54,
+       "positive": 21,
+       "negative": 31,
+       "neutral": 2,
+       "mixed": 0,
+       "pct_positive": 38.9,
+       "pct_negative": 57.4,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 38,
+       "positive": 7,
+       "negative": 31,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 18.4,
+       "pct_negative": 81.6,
+       "small_sample": false
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 175,
+       "positive": 40,
+       "negative": 128,
+       "neutral": 3,
+       "mixed": 4,
+       "pct_positive": 22.9,
+       "pct_negative": 73.1,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 141,
+       "positive": 103,
+       "negative": 38,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 73.0,
+       "pct_negative": 27.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 150,
+       "positive": 135,
+       "negative": 13,
+       "neutral": 2,
+       "mixed": 0,
+       "pct_positive": 90.0,
+       "pct_negative": 8.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 7,
+       "positive": 5,
+       "negative": 1,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 71.4,
+       "pct_negative": 14.3,
+       "small_sample": true
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 74,
+       "positive": 39,
+       "negative": 35,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 52.7,
+       "pct_negative": 47.3,
+       "small_sample": false
+      },
+      {
+       "aspect": "PRICE",
+       "n": 45,
+       "positive": 17,
+       "negative": 26,
+       "neutral": 2,
+       "mixed": 0,
+       "pct_positive": 37.8,
+       "pct_negative": 57.8,
+       "small_sample": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 2.95
+   },
+   {
+    "step": 4,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** نسبة الآراء الإيجابية عن السعر في رمادا الشارقة للشقق الفندقية هي 37.8% (n=45).  \n37.8% إيجابي (n=45), 57.8...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 7.3
+   }
+  ]
+ }
+}

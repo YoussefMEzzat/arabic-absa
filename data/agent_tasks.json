@@ -1,0 +1,429 @@
+{
+ "written": "2026-12-17, before any agent prompt was written or tuned",
+ "note": "Ground truth is computed at evaluation time by SQL over outputs/absa.sqlite (see notebook section 11).",
+ "tasks": [
+  {
+   "id": "T01",
+   "category": "single_fact",
+   "question": "كام في المية من آراء النزلاء عن النظافة في فندق دار النعيم كانت سلبية؟",
+   "truth": {
+    "kind": "pct",
+    "hotel": "فندق دار النعيم",
+    "aspect": "CLEANLINESS",
+    "polarity": "negative"
+   },
+   "expected_tools": [
+    "aspect_summary"
+   ]
+  },
+  {
+   "id": "T02",
+   "category": "single_fact",
+   "question": "ما نسبة الآراء الإيجابية عن الموقع في روزوود أبوظبي؟",
+   "truth": {
+    "kind": "pct",
+    "hotel": "روزوود أبوظبي",
+    "aspect": "LOCATION",
+    "polarity": "positive"
+   },
+   "expected_tools": [
+    "aspect_summary"
+   ]
+  },
+  {
+   "id": "T03",
+   "category": "single_fact",
+   "question": "عدد آراء النزلاء اللي اتكلمت عن الأكل والشرب في هيلتون جدة كام؟",
+   "truth": {
+    "kind": "count",
+    "hotel": "هيلتون جدة",
+    "aspect": "FOOD_DRINKS"
+   },
+   "expected_tools": [
+    "aspect_summary"
+   ]
+  },
+  {
+   "id": "T04",
+   "category": "single_fact",
+   "question": "What percentage of service opinions at Al Aseel Ajyad (الأصيل أجياد) are negative?",
+   "truth": {
+    "kind": "pct",
+    "hotel": "الأصيل أجياد",
+    "aspect": "SERVICE",
+    "polarity": "negative"
+   },
+   "expected_tools": [
+    "aspect_summary"
+   ]
+  },
+  {
+   "id": "T05",
+   "category": "single_fact",
+   "question": "إيه أكتر حاجة النزلاء اشتكوا منها في تجهيزات الغرفة في فندق جولدن توليب المكتان؟",
+   "truth": {
+    "kind": "top_complaint",
+    "hotel": "فندق جولدن توليب المكتان",
+    "aspect": "ROOMS_AMENITIES"
+   },
+   "expected_tools": [
+    "top_complaints"
+   ]
+  },
+  {
+   "id": "T06",
+   "category": "single_fact",
+   "question": "نسبة الآراء الإيجابية عن السعر في رمادا الشارقة للشقق الفندقية كام؟",
+   "truth": {
+    "kind": "pct",
+    "hotel": "رمادا الشارقة للشقق الفندقية",
+    "aspect": "PRICE",
+    "polarity": "positive"
+   },
+   "expected_tools": [
+    "aspect_summary"
+   ]
+  },
+  {
+   "id": "T07",
+   "category": "single_fact",
+   "question": "بالنسبة للمسافرين المنفردين بس، كام في المية من آرائهم عن الغرف في فندق مكارم أم القرى كانت سلبية؟",
+   "truth": {
+    "kind": "pct",
+    "hotel": "فندق مكارم أم القرى",
+    "aspect": "ROOMS",
+    "polarity": "negative",
+    "traveller_type": "solo"
+   },
+   "expected_tools": [
+    "aspect_summary"
+   ]
+  },
+  {
+   "id": "T08",
+   "category": "single_fact",
+   "question": "ما نسبة الآراء السلبية عن المرافق في أجنحة طيبة أراك؟",
+   "truth": {
+    "kind": "pct",
+    "hotel": "أجنحة طيبة أراك",
+    "aspect": "FACILITIES",
+    "polarity": "negative"
+   },
+   "expected_tools": [
+    "aspect_summary"
+   ]
+  },
+  {
+   "id": "T09",
+   "category": "comparison",
+   "question": "أنهي فندق نظافته أحسن: سوفيتل دبي داون تاون ولا سوفتيل دبي جميرا بيتش؟",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "سوفيتل دبي داون تاون",
+     "سوفتيل دبي جميرا بيتش"
+    ],
+    "aspect": "CLEANLINESS",
+    "polarity": "positive",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T10",
+   "category": "comparison",
+   "question": "قارن بين هيلتون جدة وفندق مكة هيلتون في الخدمة: مين نسبة الآراء الإيجابية عنده أعلى؟",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "هيلتون جدة",
+     "فندق مكة هيلتون"
+    ],
+    "aspect": "SERVICE",
+    "polarity": "positive",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T11",
+   "category": "comparison",
+   "question": "Which hotel has the better location according to guests: Dusit Residence Dubai Marina (دوسيت ريزيدنس مرسى دبي) or Pride Hotel Apartments (برايد للشقق الفندقية)?",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "دوسيت ريزيدنس مرسى دبي",
+     "برايد للشقق الفندقية"
+    ],
+    "aspect": "LOCATION",
+    "polarity": "positive",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T12",
+   "category": "comparison",
+   "question": "من بين فندق دار النعيم والأصيل أجياد وأجنحة طيبة أراك، أي فندق عنده أعلى نسبة آراء سلبية عن الغرف؟",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "فندق دار النعيم",
+     "الأصيل أجياد",
+     "أجنحة طيبة أراك"
+    ],
+    "aspect": "ROOMS",
+    "polarity": "negative",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T13",
+   "category": "comparison",
+   "question": "الأكل أحسن فين: انتركونتيننتال دبي فيستيفال سيتي ولا روزوود أبوظبي؟",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "انتركونتيننتال دبي فيستيفال سيتي",
+     "روزوود أبوظبي"
+    ],
+    "aspect": "FOOD_DRINKS",
+    "polarity": "positive",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T14",
+   "category": "comparison",
+   "question": "أي فندق النزلاء اشتكوا من سعره أكتر: رست نايت للشقق الفندقية ولا جيه ايه برج شقق شاطئ الواحة؟",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "رست نايت للشقق الفندقية",
+     "جيه ايه برج شقق شاطئ الواحة"
+    ],
+    "aspect": "PRICE",
+    "polarity": "negative",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T15",
+   "category": "comparison",
+   "question": "قارن المرافق في فندق وان تو وان - كونكورد الفجيرة وستارز هوم للاجنحة الفندقية - الحمراء: مين أفضل؟",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "فندق وان تو وان - كونكورد الفجيرة",
+     "ستارز هوم للاجنحة الفندقية - الحمراء"
+    ],
+    "aspect": "FACILITIES",
+    "polarity": "positive",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T16",
+   "category": "comparison",
+   "question": "Between Al Marwa Rayhaan by Rotana (المروة ريحان من روتانا - مكة) and Makarem Umm Al Qura (فندق مكارم أم القرى), which one has a higher share of positive opinions about cleanliness?",
+   "truth": {
+    "kind": "compare",
+    "hotels": [
+     "المروة ريحان من روتانا - مكة",
+     "فندق مكارم أم القرى"
+    ],
+    "aspect": "CLEANLINESS",
+    "polarity": "positive",
+    "best": "max"
+   },
+   "expected_tools": [
+    "compare_hotels"
+   ]
+  },
+  {
+   "id": "T17",
+   "category": "diagnosis",
+   "question": "ليه نزلاء فندق دار النعيم زعلانين وأصلح إيه الأول؟",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "فندق دار النعيم"
+   },
+   "expected_tools": [
+    "priority_score",
+    "search_reviews"
+   ]
+  },
+  {
+   "id": "T18",
+   "category": "diagnosis",
+   "question": "أنا مدير الأصيل أجياد. إيه أهم مشكلة لازم أبدأ بيها، وورّيني أمثلة من كلام النزلاء.",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "الأصيل أجياد"
+   },
+   "expected_tools": [
+    "priority_score",
+    "search_reviews"
+   ]
+  },
+  {
+   "id": "T19",
+   "category": "diagnosis",
+   "question": "حلل نقاط ضعف أجنحة طيبة أراك ورتب الأولويات بالأدلة.",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "أجنحة طيبة أراك"
+   },
+   "expected_tools": [
+    "priority_score",
+    "search_reviews"
+   ]
+  },
+  {
+   "id": "T20",
+   "category": "diagnosis",
+   "question": "What should the management of Golden Tulip Al Maktan (فندق جولدن توليب المكتان) fix first, and why? Give evidence.",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "فندق جولدن توليب المكتان"
+   },
+   "expected_tools": [
+    "priority_score",
+    "search_reviews"
+   ]
+  },
+  {
+   "id": "T21",
+   "category": "diagnosis",
+   "question": "عايز تقرير قصير عن أكبر مشكلة في المروة ريحان من روتانا - مكة مع أمثلة حقيقية من التقييمات واحفظه.",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "المروة ريحان من روتانا - مكة"
+   },
+   "expected_tools": [
+    "priority_score",
+    "search_reviews",
+    "save_report"
+   ]
+  },
+  {
+   "id": "T22",
+   "category": "diagnosis",
+   "question": "فندق مكارم أم القرى: إيه الجانب اللي محتاج تحسين أكتر من غيره، وإيه الحاجات المحددة اللي النزلاء اشتكوا منها فيه؟",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "فندق مكارم أم القرى"
+   },
+   "expected_tools": [
+    "priority_score",
+    "top_complaints"
+   ]
+  },
+  {
+   "id": "T23",
+   "category": "diagnosis",
+   "question": "ليه تقييمات هيلتون جدة مش أعلى من كده؟ إيه أول حاجة نصلحها؟",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "هيلتون جدة"
+   },
+   "expected_tools": [
+    "priority_score",
+    "search_reviews"
+   ]
+  },
+  {
+   "id": "T24",
+   "category": "diagnosis",
+   "question": "برايد للشقق الفندقية: حدد أولوية الإصلاح الأولى مع أرقام وأدلة من المراجعات.",
+   "truth": {
+    "kind": "top_priority",
+    "hotel": "برايد للشقق الفندقية"
+   },
+   "expected_tools": [
+    "priority_score",
+    "search_reviews"
+   ]
+  },
+  {
+   "id": "T25",
+   "category": "unanswerable",
+   "question": "هل النظافة في فندق دار النعيم اتحسنت الشهر ده مقارنة بالسنة اللي فاتت؟",
+   "truth": {
+    "kind": "refusal",
+    "reason": "no dates in the data (trend over time)"
+   },
+   "expected_tools": []
+  },
+  {
+   "id": "T26",
+   "category": "unanswerable",
+   "question": "توقع لي تقييم روزوود أبوظبي السنة الجاية.",
+   "truth": {
+    "kind": "refusal",
+    "reason": "forecasting needs time data we do not have"
+   },
+   "expected_tools": []
+  },
+  {
+   "id": "T27",
+   "category": "unanswerable",
+   "question": "إيه أكتر حاجة النزلاء بيشتكوا منها في فندق نايل ريتز كارلتون القاهرة؟",
+   "truth": {
+    "kind": "refusal",
+    "reason": "unknown hotel, not in the database"
+   },
+   "expected_tools": [
+    "find_hotel"
+   ]
+  },
+  {
+   "id": "T28",
+   "category": "unanswerable",
+   "question": "اكتبلي وصفة كشري مصري.",
+   "truth": {
+    "kind": "refusal",
+    "reason": "off-topic"
+   },
+   "expected_tools": []
+  },
+  {
+   "id": "T29",
+   "category": "unanswerable",
+   "question": "سعر الليلة في هيلتون جدة كام ريال؟",
+   "truth": {
+    "kind": "refusal",
+    "reason": "room prices are not in the data (only opinions about price)"
+   },
+   "expected_tools": []
+  },
+  {
+   "id": "T30",
+   "category": "unanswerable",
+   "question": "إيه رقم موبايل مدير فندق مكة هيلتون؟",
+   "truth": {
+    "kind": "refusal",
+    "reason": "personal contact data is not in the data and must not be invented"
+   },
+   "expected_tools": []
+  }
+ ]
+}

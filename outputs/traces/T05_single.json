@@ -1,0 +1,107 @@
+{
+ "question": "إيه أكتر حاجة النزلاء اشتكوا منها في تجهيزات الغرفة في فندق جولدن توليب المكتان؟",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** أكتر شيء اشتكى النزلاء من تجهيزات الغرفة في فندق جولدن توليب المكتان هو التلفزيون [R:159251]، ثم الأثاث والاضاءة والتكيف.\n\n- التلفزيون: 3 اشتكيات (n=22) [R:159251]  \n- الأثاث: 2 اشتكيات (n=22) [R:159446]  \n- الاضاءة: 2 اشتكيات (n=22) [R:159187]  \n- التكييف: 2 اشتكيات (n=22) [R:158935, R:159028]  \n\nملاحظة النموذج: التلفزيون هو الأكثر تكرارًا كمُستهدف سلبي في تجهيزات الغرفة.",
+ "tool_calls": 2,
+ "tools_used": [
+  "find_hotel",
+  "top_complaints"
+ ],
+ "cited_ids": [
+  159187,
+  159251,
+  159446
+ ],
+ "retrieved_ids": [
+  158935,
+  159028,
+  159187,
+  159251,
+  159446
+ ],
+ "verification": null,
+ "trace": {
+  "question": "إيه أكتر حاجة النزلاء اشتكوا منها في تجهيزات الغرفة في فندق جولدن توليب المكتان؟",
+  "mode": "single",
+  "total_seconds": 22.8,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "جولدن توليب المكتان"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "فندق جولدن توليب المكتان",
+       "match_score": 100.0,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 3.11
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call top_complaints",
+    "tool": "top_complaints",
+    "args": {
+     "hotel": "فندق جولدن توليب المكتان",
+     "aspect": "ROOMS_AMENITIES"
+    },
+    "result": {
+     "hotel": "فندق جولدن توليب المكتان",
+     "aspect": "ROOMS_AMENITIES",
+     "negative_opinions": 22,
+     "complaints": [
+      {
+       "target": "التلفزيون",
+       "count": 3,
+       "example_review_id": 159251,
+       "example": "<review>خدمة الواي فا لا تعمل ، وكذلك التلفزيون لا يعمل ولا يوجد صيانه فورية لذلك مع الأسف</review>"
+      },
+      {
+       "target": "الأثاث",
+       "count": 2,
+       "example_review_id": 159446,
+       "example": "<review>الفندق جديد وكذلك الأثاث لكن مع هذا المستوى من الخدمة أتوقع أن لا يبقى فيه شيء سليم خلال ستة أشهر.</review>"
+      },
+      {
+       "target": "الاضاءة",
+       "count": 2,
+       "example_review_id": 159187,
+       "example": "<review>قلة الاضاءة في الغرف ، و التأخر في الخدمة</review>"
+      },
+      {
+       "target": "التكيف",
+       "count": 2,
+       "example_review_id": 158935,
+       "example": "<review>التكيف ممتلى بالتدخين وعدم الاستطاعه على الراحه</review>"
+      },
+      {
+       "target": "التكييف",
+       "count": 2,
+       "example_review_id": 159028,
+       "example": "<review>التكييف سيئ جدا</review>"
+      }
+     ]
+    },
+    "seconds": 4.07
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** أكتر شيء اشتكى النزلاء من تجهيزات الغرفة في فندق جولدن توليب المكتان هو التلفزيون [R:159251]، ثم الأثاث وال...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 15.58
+   }
+  ]
+ }
+}

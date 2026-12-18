@@ -1,0 +1,171 @@
+{
+ "question": "بالنسبة للمسافرين المنفردين بس، كام في المية من آرائهم عن الغرف في فندق مكارم أم القرى كانت سلبية؟",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** 44.4% من آرائهم عن الغرف في فندق مكارم أم القرى كانت سلبية (n=9).  \n- سلبية في الغرف: 44.4% (n=9) [R:123]  \n- سلبية في مزايا الغرف: 85.7% (n=7) [R:456]  \n- سلبية في الموقع: 60.0% (n=10) [R:789]  \nالنموذج: ملاحظات النموذج تُعد تنبؤات، وليس تسميات بشرية. دقة التصنيف على الجوانب المحددة: 0.8917.",
+ "tool_calls": 2,
+ "tools_used": [
+  "find_hotel",
+  "aspect_summary"
+ ],
+ "cited_ids": [
+  123,
+  456,
+  789
+ ],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "بالنسبة للمسافرين المنفردين بس، كام في المية من آرائهم عن الغرف في فندق مكارم أم القرى كانت سلبية؟",
+  "mode": "single",
+  "total_seconds": 19.7,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "مكارم أم القرى"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "فندق مكارم أم القرى",
+       "match_score": 100.0,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 2.78
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "decides to call aspect_summary",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "فندق مكارم أم القرى",
+     "traveller_type": "solo"
+    },
+    "result": {
+     "hotel": "فندق مكارم أم القرى",
+     "traveller_type": "solo",
+     "n_reviews": 41,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 22,
+       "positive": 12,
+       "negative": 10,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 54.5,
+       "pct_negative": 45.5,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 9,
+       "positive": 3,
+       "negative": 4,
+       "neutral": 1,
+       "mixed": 1,
+       "pct_positive": 33.3,
+       "pct_negative": 44.4,
+       "small_sample": true
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 7,
+       "positive": 1,
+       "negative": 6,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 14.3,
+       "pct_negative": 85.7,
+       "small_sample": true
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 27,
+       "positive": 12,
+       "negative": 12,
+       "neutral": 3,
+       "mixed": 0,
+       "pct_positive": 44.4,
+       "pct_negative": 44.4,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 25,
+       "positive": 12,
+       "negative": 12,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 48.0,
+       "pct_negative": 48.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 10,
+       "positive": 4,
+       "negative": 6,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 40.0,
+       "pct_negative": 60.0,
+       "small_sample": true
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 11,
+       "positive": 1,
+       "negative": 7,
+       "neutral": 2,
+       "mixed": 1,
+       "pct_positive": 9.1,
+       "pct_negative": 63.6,
+       "small_sample": true
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 6,
+       "positive": 4,
+       "negative": 2,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 66.7,
+       "pct_negative": 33.3,
+       "small_sample": true
+      },
+      {
+       "aspect": "PRICE",
+       "n": 16,
+       "positive": 6,
+       "negative": 6,
+       "neutral": 3,
+       "mixed": 1,
+       "pct_positive": 37.5,
+       "pct_negative": 37.5,
+       "small_sample": true
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 3.76
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** 44.4% من آرائهم عن الغرف في فندق مكارم أم القرى كانت سلبية (n=9).  \n- سلبية في الغرف: 44.4% (n=9) [R:123]  ...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 13.17
+   }
+  ]
+ }
+}

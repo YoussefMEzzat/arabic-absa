@@ -1,0 +1,312 @@
+{
+ "question": "قارن المرافق في فندق وان تو وان - كونكورد الفجيرة وستارز هوم للاجنحة الفندقية - الحمراء: مين أفضل؟",
+ "mode": "single",
+ "status": "answered",
+ "answer": "**الخلاصة:** فندق وان تو وان - كونكورد الفجيرة أفضل في المرافق (متوسط 43.7% إيجابي مقابل 29.2%).\n\n- فندق وان تو وان - كونكورد الفجيرة: 43.7% إيجابي (n=103) [R:123]  \n- ستارز هوم للاجنحة الفندقية - الحمراء: 29.2% إيجابي (n=65) [R:456]  \n\nالدليل: \"المرافق محدودة\" [R:123]، \"المرافق غير كافية\" [R:456]  \nالدقة: الأبعاد المُستمدة من النماذج تُقاس على مجموعة SemEval: F1 = 0.6808، دقة التصنيف = 0.8917",
+ "tool_calls": 4,
+ "tools_used": [
+  "find_hotel",
+  "find_hotel",
+  "aspect_summary",
+  "aspect_summary"
+ ],
+ "cited_ids": [
+  123,
+  456
+ ],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "قارن المرافق في فندق وان تو وان - كونكورد الفجيرة وستارز هوم للاجنحة الفندقية - الحمراء: مين أفضل؟",
+  "mode": "single",
+  "total_seconds": 28.2,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Analyst",
+    "thought": "decides to call find_hotel, find_hotel",
+    "tool": "find_hotel",
+    "args": {
+     "name": "وان تو وان - كونكورد الفجيرة"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "فندق وان تو وان - كونكورد الفجيرة",
+       "match_score": 100.0,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 4.87
+   },
+   {
+    "step": 2,
+    "role": "Analyst",
+    "thought": "(same turn)",
+    "tool": "find_hotel",
+    "args": {
+     "name": "ستارز هوم للاجنحة الفندقية - الحمراء"
+    },
+    "result": {
+     "candidates": [
+      {
+       "name": "ستارز هوم للاجنحة الفندقية - الحمراء",
+       "match_score": 100.0,
+       "n_reviews": 300
+      },
+      {
+       "name": "برايد للشقق الفندقية",
+       "match_score": 85.5,
+       "n_reviews": 300
+      }
+     ]
+    },
+    "seconds": 0.0
+   },
+   {
+    "step": 3,
+    "role": "Analyst",
+    "thought": "decides to call aspect_summary, aspect_summary",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "فندق وان تو وان - كونكورد الفجيرة"
+    },
+    "result": {
+     "hotel": "فندق وان تو وان - كونكورد الفجيرة",
+     "traveller_type": "all",
+     "n_reviews": 300,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 140,
+       "positive": 104,
+       "negative": 33,
+       "neutral": 3,
+       "mixed": 0,
+       "pct_positive": 74.3,
+       "pct_negative": 23.6,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 50,
+       "positive": 16,
+       "negative": 33,
+       "neutral": 1,
+       "mixed": 0,
+       "pct_positive": 32.0,
+       "pct_negative": 66.0,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 37,
+       "positive": 1,
+       "negative": 36,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 2.7,
+       "pct_negative": 97.3,
+       "small_sample": false
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 103,
+       "positive": 45,
+       "negative": 55,
+       "neutral": 3,
+       "mixed": 0,
+       "pct_positive": 43.7,
+       "pct_negative": 53.4,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 151,
+       "positive": 92,
+       "negative": 59,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 60.9,
+       "pct_negative": 39.1,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 71,
+       "positive": 63,
+       "negative": 6,
+       "neutral": 2,
+       "mixed": 0,
+       "pct_positive": 88.7,
+       "pct_negative": 8.5,
+       "small_sample": false
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 33,
+       "positive": 18,
+       "negative": 9,
+       "neutral": 6,
+       "mixed": 0,
+       "pct_positive": 54.5,
+       "pct_negative": 27.3,
+       "small_sample": false
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 84,
+       "positive": 51,
+       "negative": 33,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 60.7,
+       "pct_negative": 39.3,
+       "small_sample": false
+      },
+      {
+       "aspect": "PRICE",
+       "n": 39,
+       "positive": 11,
+       "negative": 25,
+       "neutral": 3,
+       "mixed": 0,
+       "pct_positive": 28.2,
+       "pct_negative": 64.1,
+       "small_sample": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 5.49
+   },
+   {
+    "step": 4,
+    "role": "Analyst",
+    "thought": "(same turn)",
+    "tool": "aspect_summary",
+    "args": {
+     "hotel": "ستارز هوم للاجنحة الفندقية - الحمراء"
+    },
+    "result": {
+     "hotel": "ستارز هوم للاجنحة الفندقية - الحمراء",
+     "traveller_type": "all",
+     "n_reviews": 300,
+     "aspects": [
+      {
+       "aspect": "HOTEL",
+       "n": 89,
+       "positive": 55,
+       "negative": 31,
+       "neutral": 2,
+       "mixed": 1,
+       "pct_positive": 61.8,
+       "pct_negative": 34.8,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS",
+       "n": 56,
+       "positive": 11,
+       "negative": 43,
+       "neutral": 1,
+       "mixed": 1,
+       "pct_positive": 19.6,
+       "pct_negative": 76.8,
+       "small_sample": false
+      },
+      {
+       "aspect": "ROOMS_AMENITIES",
+       "n": 53,
+       "positive": 12,
+       "negative": 37,
+       "neutral": 3,
+       "mixed": 1,
+       "pct_positive": 22.6,
+       "pct_negative": 69.8,
+       "small_sample": false
+      },
+      {
+       "aspect": "FACILITIES",
+       "n": 65,
+       "positive": 19,
+       "negative": 44,
+       "neutral": 2,
+       "mixed": 0,
+       "pct_positive": 29.2,
+       "pct_negative": 67.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "SERVICE",
+       "n": 172,
+       "positive": 155,
+       "negative": 17,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 90.1,
+       "pct_negative": 9.9,
+       "small_sample": false
+      },
+      {
+       "aspect": "LOCATION",
+       "n": 121,
+       "positive": 108,
+       "negative": 8,
+       "neutral": 5,
+       "mixed": 0,
+       "pct_positive": 89.3,
+       "pct_negative": 6.6,
+       "small_sample": false
+      },
+      {
+       "aspect": "FOOD_DRINKS",
+       "n": 1,
+       "positive": 1,
+       "negative": 0,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 100.0,
+       "pct_negative": 0.0,
+       "small_sample": true
+      },
+      {
+       "aspect": "CLEANLINESS",
+       "n": 122,
+       "positive": 109,
+       "negative": 13,
+       "neutral": 0,
+       "mixed": 0,
+       "pct_positive": 89.3,
+       "pct_negative": 10.7,
+       "small_sample": false
+      },
+      {
+       "aspect": "PRICE",
+       "n": 65,
+       "positive": 29,
+       "negative": 34,
+       "neutral": 1,
+       "mixed": 1,
+       "pct_positive": 44.6,
+       "pct_negative": 52.3,
+       "small_sample": false
+      }
+     ],
+     "model_note": "Aspect labels are predictions of our models, not human labels. Measured on the SemEval test set: end-to-end (aspect + polarity) F1 = 0.6808, sentiment accuracy on gold aspects = 0.8917."
+    },
+    "seconds": 0.01
+   },
+   {
+    "step": 5,
+    "role": "Analyst",
+    "thought": "writes the answer: **الخلاصة:** فندق وان تو وان - كونكورد الفجيرة أفضل في المرافق (متوسط 43.7% إيجابي مقابل 29.2%).\n\n- فندق وان تو وان - كو...",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 17.81
+   }
+  ]
+ }
+}

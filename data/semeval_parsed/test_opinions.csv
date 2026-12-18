@@ -1,0 +1,2605 @@
+split,rid,sid,target,category,polarity,start,end
+test,287,287:0,الكماليات,ROOMS_AMENITIES#GENERAL,negative,102,111
+test,287,287:1,المنتجع,FACILITIES#GENERAL,positive,84,91
+test,1039,1039:0,الاجهزة الكهربائية,ROOMS_AMENITIES#GENERAL,negative,11,29
+test,1039,1039:0,الشاشات,ROOMS_AMENITIES#GENERAL,negative,40,47
+test,1039,1039:0,الغرفه,LOCATION#GENERAL,positive,68,74
+test,1039,1039:1,الحمام,FACILITIES#GENERAL,negative,0,6
+test,1039,1039:1,الاستقبال,SERVICE#GENERAL,negative,101,110
+test,1039,1039:1,خدمة الغرف,SERVICE#GENERAL,negative,112,122
+test,1039,1039:2,قسم الصيانة,SERVICE#GENERAL,negative,6,17
+test,1039,1039:2,الغرفه,ROOMS#GENERAL,negative,37,43
+test,1039,1039:2,اسلاك الكهرباء,FACILITIES#DESIGN_FEATURES,negative,62,76
+test,1371,1371:0,الغرفة,ROOMS#GENERAL,positive,20,26
+test,1371,1371:0,الحمام,ROOMS#CLEANLINESS,positive,70,76
+test,1371,1371:0,السرير,ROOMS#COMFORT,positive,89,95
+test,1371,1371:0,NULL,ROOMS_AMENITIES#CLEANLINESS,positive,0,0
+test,1371,1371:1,موقع الفندق,LOCATION#GENERAL,positive,1,12
+test,1371,1371:2,الناس,HOTEL#MISCELLANEOUS,positive,1,6
+test,1371,1371:2,موظف لاستقبال,SERVICE#GENERAL,positive,33,46
+test,1371,1371:3,الفندق,HOTEL#GENERAL,positive,50,56
+test,1371,1371:4,سوبر ماركت ومحطة مترو,FACILITIES#GENERAL,positive,8,29
+test,1371,1371:4,الكافيه,LOCATION#GENERAL,positive,51,58
+test,1371,1371:4,NULL,FACILITIES#GENERAL,positive,0,0
+test,1842,1842:0,الطعام,FOOD_DRINKS#QUALITY,negative,0,6
+test,1842,1842:0,فريق العمل,SERVICE#GENERAL,negative,13,23
+test,1842,1842:0,المديرون,HOTEL#MISCELLANEOUS,negative,35,43
+test,1842,1842:1,طعاماً,FOOD_DRINKS#QUALITY,negative,10,16
+test,689,689:0,خدمات,SERVICE#GENERAL,positive,0,5
+test,689,689:0,الفندق,HOTEL#GENERAL,positive,16,22
+test,689,689:0,خدمات,SERVICE#GENERAL,positive,89,94
+test,689,689:0,الفندقه والسياحة,HOTEL#GENERAL,positive,135,151
+test,689,689:1,الفندق,HOTEL#GENERAL,positive,29,35
+test,689,689:1,وجبه الفطور,FOOD_DRINKS#QUALITY,positive,47,58
+test,689,689:1,الوجبات,FOOD_DRINKS#QUALITY,positive,95,102
+test,6,6:0,فندق,HOTEL#GENERAL,positive,0,4
+test,6,6:1,المواقف,FACILITIES#PRICES,negative,5,12
+test,6,6:1,البحر,LOCATION#GENERAL,positive,32,37
+test,2192,2192:0,الفندق,HOTEL#MISCELLANEOUS,negative,40,46
+test,2192,2192:0,NULL,HOTEL#COMFORT,negative,0,0
+test,2192,2192:1,طاقم الترفيه,SERVICE#GENERAL,negative,26,38
+test,2192,2192:1,NULL,HOTEL#COMFORT,negative,0,0
+test,2192,2192:2,طاقم العاملين,SERVICE#GENERAL,positive,0,13
+test,2192,2192:2,متعاوناً,SERVICE#GENERAL,positive,35,43
+test,2192,2192:2,متعاونين,SERVICE#GENERAL,positive,87,95
+test,2192,2192:3,النبيذ,FOOD_DRINKS#QUALITY,positive,0,6
+test,2192,2192:3,الطعام,FOOD_DRINKS#QUALITY,negative,41,47
+test,1812,1812:0,تكييف الهواء,ROOMS_AMENITIES#QUALITY,negative,7,19
+test,1812,1812:1,بأنابيب المياه,FACILITIES#QUALITY,negative,17,31
+test,1812,1812:1,المياه,FACILITIES#QUALITY,negative,54,60
+test,1812,1812:2,بالاسترخاء,HOTEL#COMFORT,positive,5,15
+test,1812,1812:2,للإقامة,HOTEL#GENERAL,neutral,34,41
+test,1812,1812:3,المطعم,FACILITIES#GENERAL,positive,0,6
+test,1812,1812:3,وجبة سريعة,FOOD_DRINKS#MISCELLANEOUS,positive,56,66
+test,1812,1812:4,الخدمة,SERVICE#GENERAL,positive,5,11
+test,1812,1812:4,المكان,LOCATION#GENERAL,positive,31,37
+test,400,400:0,فندق,HOTEL#PRICES,positive,49,53
+test,400,400:0,الموظفون,SERVICE#GENERAL,positive,79,87
+test,400,400:0,المرافق,FACILITIES#GENERAL,positive,116,123
+test,757,757:0,موظفيها,SERVICE#GENERAL,positive,62,69
+test,757,757:0,موقعها,LOCATION#GENERAL,positive,72,78
+test,757,757:0,الاسواق,FACILITIES#GENERAL,positive,93,100
+test,757,757:1,مصلى,FACILITIES#GENERAL,positive,6,10
+test,757,757:1,الفطور,FOOD_DRINKS#STYLE_OPTIONS,positive,26,32
+test,1564,1564:0,فندق,HOTEL#GENERAL,negative,100,104
+test,1564,1564:0,موظفين,SERVICE#GENERAL,negative,184,190
+test,1564,1564:0,الأسرة,ROOMS#DESIGN_FEATURES,negative,212,218
+test,1564,1564:1,جهاز التكييف,ROOMS_AMENITIES#QUALITY,neutral,3,15
+test,1564,1564:1,الأطعمة,FOOD_DRINKS#QUALITY,positive,60,67
+test,1564,1564:1,المنظر,HOTEL#GENERAL,positive,84,90
+test,1564,1564:1,حمام السباحة,FACILITIES#CLEANLINESS,positive,110,122
+test,823,823:0,NULL,HOTEL#GENERAL,negative,0,0
+test,823,823:1,الفندق,HOTEL#CLEANLINESS,negative,55,61
+test,823,823:2,خدمة غرف,SERVICE#GENERAL,negative,13,21
+test,823,823:3,الأثاث,ROOMS_AMENITIES#QUALITY,negative,0,6
+test,823,823:3,الخدمة,SERVICE#GENERAL,negative,18,24
+test,1207,1207:0,خدمة,SERVICE#GENERAL,negative,0,4
+test,1207,1207:0,فندق,HOTEL#GENERAL,positive,10,14
+test,1207,1207:1,الخدمة,SERVICE#GENERAL,negative,5,11
+test,1207,1207:1,المعاملة,SERVICE#GENERAL,negative,152,160
+test,1207,1207:1,المعاملة,SERVICE#GENERAL,negative,260,268
+test,2092,2092:0,فندق,HOTEL#GENERAL,negative,5,9
+test,2092,2092:0,فندق,HOTEL#CLEANLINESS,negative,22,26
+test,2092,2092:0,موظفيه,SERVICE#GENERAL,negative,100,106
+test,2092,2092:0,فندق,HOTEL#GENERAL,negative,140,144
+test,131,131:0,فندق,HOTEL#GENERAL,positive,0,4
+test,131,131:0,غرف,ROOMS#GENERAL,positive,60,63
+test,131,131:0,موقع,LOCATION#GENERAL,positive,65,69
+test,131,131:0,مطعم,FACILITIES#GENERAL,positive,71,75
+test,131,131:0,شاطئ,FACILITIES#GENERAL,positive,77,81
+test,131,131:0,طاقم العمل,SERVICE#GENERAL,positive,83,93
+test,1271,1271:0,منتجع,FACILITIES#QUALITY,positive,0,5
+test,1271,1271:0,للنبيذ,FOOD_DRINKS#QUALITY,positive,48,54
+test,1271,1271:1,المنتجع,LOCATION#GENERAL,positive,33,40
+test,1271,1271:1,الاهتمام,SERVICE#GENERAL,positive,100,108
+test,1271,1271:1,منتجع,FACILITIES#QUALITY,positive,151,156
+test,1027,1027:0,قذارة,HOTEL#CLEANLINESS,negative,0,5
+test,1027,1027:0,فندق,HOTEL#GENERAL,negative,19,23
+test,1027,1027:1,التكييف,ROOMS_AMENITIES#MISCELLANEOUS,negative,6,13
+test,1027,1027:2,أواني الطعام,FOOD_DRINKS#MISCELLANEOUS,negative,6,18
+test,1027,1027:3,الموظيفين,SERVICE#GENERAL,negative,6,15
+test,2227,2227:0,خدمة طاقم العمل,HOTEL#GENERAL,negative,62,77
+test,2227,2227:0,NULL,SERVICE#GENERAL,negative,0,0
+test,2227,2227:1,الشباشب,ROOMS_AMENITIES#PRICES,negative,66,73
+test,2227,2227:2,طاقم عمل,SERVICE#GENERAL,negative,8,16
+test,2227,2227:2,بمكتب الاستقبال,FACILITIES#GENERAL,negative,76,91
+test,2227,2227:2,الفندق,HOTEL#GENERAL,negative,187,193
+test,494,494:0,موقع,LOCATION#GENERAL,positive,0,4
+test,494,494:0,مارك,SERVICE#GENERAL,positive,13,17
+test,494,494:0,موقع,LOCATION#GENERAL,positive,70,74
+test,494,494:1,طعام,FOOD_DRINKS#QUALITY,neutral,17,21
+test,494,494:1,خدمة,SERVICE#GENERAL,negative,75,79
+test,494,494:2,المطاعم,FACILITIES#GENERAL,positive,84,91
+test,1580,1580:1,مكيف الهواء,ROOMS_AMENITIES#GENERAL,neutral,52,63
+test,1580,1580:1,الاكل,FOOD_DRINKS#QUALITY,positive,88,93
+test,51,51:0,فندق,HOTEL#GENERAL,positive,0,4
+test,51,51:0,خدمات,SERVICE#GENERAL,positive,66,71
+test,51,51:0,الاستقبال,SERVICE#GENERAL,neutral,81,90
+test,51,51:0,طبخ,FOOD_DRINKS#QUALITY,positive,112,115
+test,51,51:0,الخدمات,SERVICE#GENERAL,neutral,122,129
+test,51,51:0,الشاطئ,LOCATION#GENERAL,positive,151,157
+test,920,920:0,NULL,SERVICE#GENERAL,negative,0,0
+test,920,920:1,الفندق,LOCATION#GENERAL,positive,7,13
+test,920,920:2,الغرف,ROOMS#DESIGN_FEATURES,negative,5,10
+test,920,920:3,NULL,HOTEL#COMFORT,negative,0,0
+test,920,920:4,الغرف,ROOMS#CLEANLINESS,negative,11,16
+test,920,920:4,الحمامات,ROOMS#CLEANLINESS,negative,81,89
+test,1099,1099:0,اجازة,HOTEL#GENERAL,positive,0,5
+test,1099,1099:0,مكان,LOCATION#GENERAL,positive,24,28
+test,1099,1099:0,حمامات السباحة,FACILITIES#QUALITY,positive,81,95
+test,1099,1099:0,الغرف,ROOMS#GENERAL,neutral,115,120
+test,1099,1099:1,القائمين على العمالة,SERVICE#GENERAL,positive,1,21
+test,1099,1099:1,المطعم,FACILITIES#GENERAL,neutral,54,60
+test,1978,1978:0,الفندق,HOTEL#GENERAL,negative,16,22
+test,1978,1978:0,NULL,HOTEL#GENERAL,negative,0,0
+test,1978,1978:0,NULL,HOTEL#COMFORT,negative,0,0
+test,1978,1978:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,1978,1978:1,مكيفات,ROOMS_AMENITIES#GENERAL,negative,5,11
+test,1978,1978:1,تلفاز,ROOMS_AMENITIES#GENERAL,negative,21,26
+test,1978,1978:1,خدمة انترنت,FACILITIES#GENERAL,negative,45,56
+test,1978,1978:1,ماء,ROOMS_AMENITIES#GENERAL,negative,67,70
+test,1978,1978:2,حمام,ROOMS_AMENITIES#CLEANLINESS,negative,0,4
+test,1978,1978:3,النوافذ,ROOMS_AMENITIES#GENERAL,negative,13,20
+test,1978,1978:3,إضاءة,ROOMS_AMENITIES#GENERAL,negative,21,26
+test,1978,1978:4,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,184,184:0,مطعم,FACILITIES#GENERAL,positive,48,52
+test,340,340:0,الفندق,HOTEL#GENERAL,neutral,16,22
+test,340,340:0,فندقً,HOTEL#PRICES,neutral,42,47
+test,340,340:1,الفندق,HOTEL#CLEANLINESS,positive,4,10
+test,340,340:1,فريق العمل,SERVICE#GENERAL,positive,19,29
+test,340,340:1,حمام السباحة,FACILITIES#GENERAL,positive,70,82
+test,340,340:1,الغرف,ROOMS#CLEANLINESS,positive,101,106
+test,340,340:1,الحمام,ROOMS#DESIGN_FEATURES,positive,142,148
+test,340,340:1,الشرفة,ROOMS_AMENITIES#GENERAL,positive,155,161
+test,1823,1823:0,منتجع,HOTEL#QUALITY,positive,0,5
+test,1823,1823:0,المنتجع,HOTEL#QUALITY,positive,164,171
+test,1823,1823:0,النظافة,HOTEL#CLEANLINESS,positive,187,194
+test,1823,1823:1,حفاوة,SERVICE#GENERAL,positive,42,47
+test,1823,1823:2,النظافة,ROOMS#CLEANLINESS,positive,32,39
+test,1823,1823:2,الفخامة,ROOMS#QUALITY,positive,41,48
+test,1823,1823:2,حوض سباحة,FACILITIES#GENERAL,positive,59,68
+test,1823,1823:2,المنتجع,HOTEL#QUALITY,positive,92,99
+test,950,950:0,NULL,HOTEL#GENERAL,positive,0,0
+test,950,950:1,فريق العمل,SERVICE#GENERAL,positive,4,14
+test,950,950:1,المكان,HOTEL#CLEANLINESS,positive,31,37
+test,950,950:1,الإفطار,FOOD_DRINKS#QUALITY,positive,66,73
+test,1343,1343:0,فندق,HOTEL#PRICES,positive,0,4
+test,1343,1343:1,طريق غران فيا,LOCATION#GENERAL,positive,23,36
+test,1343,1343:2,متاجرُ,FACILITIES#MISCELLANEOUS,positive,6,12
+test,1343,1343:3,كفندقٍ,HOTEL#COMFORT,positive,29,35
+test,1343,1343:4,الإفطارُ,FOOD_DRINKS#QUALITY,positive,5,13
+test,1343,1343:5,NULL,LOCATION#GENERAL,negative,0,0
+test,1451,1451:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1451,1451:1,المنتجع,LOCATION#GENERAL,positive,4,11
+test,1451,1451:1,المسبح,FACILITIES#DESIGN_FEATURES,positive,67,73
+test,1308,1308:0,الفندق,HOTEL#GENERAL,neutral,9,15
+test,1308,1308:0,الخدمة,SERVICE#GENERAL,negative,30,36
+test,1308,1308:1,الغرفة,ROOMS#COMFORT,negative,5,11
+test,1308,1308:1,الموقع,ROOMS#QUALITY,negative,26,32
+test,1308,1308:1,NULL,HOTEL#GENERAL,negative,0,0
+test,1308,1308:2,المراحيض,ROOMS#MISCELLANEOUS,negative,7,15
+test,1308,1308:2,NULL,ROOMS_AMENITIES#CLEANLINESS,negative,0,0
+test,1308,1308:3,حمام السباحة,FACILITIES#CLEANLINESS,negative,4,16
+test,1308,1308:3,المياه,FACILITIES#MISCELLANEOUS,negative,31,37
+test,1308,1308:4,الموقع,LOCATION#GENERAL,positive,4,10
+test,1308,1308:4,ومكتب السفر,FACILITIES#GENERAL,positive,11,22
+test,1308,1308:5,الطعام,HOTEL#GENERAL,negative,32,38
+test,1308,1308:5,NULL,FOOD_DRINKS#QUALITY,neutral,0,0
+test,1308,1308:5,NULL,FOOD_DRINKS#STYLE_OPTIONS,negative,0,0
+test,1844,1844:0,NULL,HOTEL#QUALITY,negative,0,0
+test,1844,1844:1,مكان,HOTEL#QUALITY,negative,0,4
+test,1844,1844:1,خدمة,SERVICE#GENERAL,negative,11,15
+test,1844,1844:1,الغرفة,ROOMS#CLEANLINESS,negative,36,42
+test,1844,1844:2,أضواء,ROOMS_AMENITIES#GENERAL,negative,8,13
+test,1844,1844:2,مناشف,ROOMS_AMENITIES#MISCELLANEOUS,negative,18,23
+test,1844,1844:3,عمال التنظيف,SERVICE#GENERAL,negative,0,12
+test,1844,1844:4,الفندق,HOTEL#QUALITY,negative,13,19
+test,1523,1523:0,موقع,LOCATION#GENERAL,positive,14,18
+test,1523,1523:0,حمام السباحة,FACILITIES#COMFORT,positive,169,181
+test,1523,1523:1,الغرف,ROOMS#CLEANLINESS,positive,0,5
+test,1523,1523:1,شرفات,ROOMS_AMENITIES#DESIGN_FEATURES,neutral,30,35
+test,1523,1523:1,وجبة إفطار,FOOD_DRINKS#PRICES,positive,60,70
+test,1523,1523:1,فريق عمل,SERVICE#GENERAL,positive,100,108
+test,649,649:0,فريق عمل,SERVICE#GENERAL,positive,72,80
+test,649,649:0,المطبخ,FACILITIES#GENERAL,neutral,119,125
+test,649,649:0,الواي فاي,FACILITIES#QUALITY,neutral,150,159
+test,649,649:0,غرف,ROOMS#GENERAL,neutral,224,227
+test,649,649:0,الإفطار,FOOD_DRINKS#QUALITY,negative,266,273
+test,1609,1609:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1609,1609:0,خدمة,SERVICE#GENERAL,positive,11,15
+test,1609,1609:0,قرية,FACILITIES#GENERAL,positive,42,46
+test,1609,1609:1,الفندق,HOTEL#GENERAL,positive,4,10
+test,1609,1609:1,تصميمه,HOTEL#DESIGN_FEATURES,positive,24,30
+test,1609,1609:1,غرفة,ROOMS#CLEANLINESS,neutral,41,45
+test,1609,1609:1,الوجبات,FOOD_DRINKS#QUALITY,positive,66,73
+test,1609,1609:1,الخدمة,SERVICE#GENERAL,positive,84,90
+test,478,478:0,فندق,HOTEL#GENERAL,positive,18,22
+test,478,478:0,المعاملة,SERVICE#GENERAL,positive,101,109
+test,478,478:1,الطعام,FOOD_DRINKS#QUALITY,positive,0,6
+test,478,478:1,المطاعم,FACILITIES#GENERAL,positive,13,20
+test,736,736:0,موقف للسيارات,FACILITIES#GENERAL,negative,8,21
+test,736,736:1,غرفة,ROOMS#GENERAL,negative,22,26
+test,736,736:2,اسعار الطعام,FOOD_DRINKS#PRICES,negative,0,12
+test,1531,1531:0,مكان,LOCATION#GENERAL,positive,0,4
+test,1531,1531:0,الخدمه,SERVICE#GENERAL,positive,247,253
+test,1531,1531:1,الفندق,HOTEL#DESIGN_FEATURES,positive,28,34
+test,1531,1531:1,الاداره,SERVICE#GENERAL,positive,108,115
+test,978,978:0,مكان,LOCATION#GENERAL,positive,0,4
+test,1862,1862:0,البطانية,ROOMS_AMENITIES#GENERAL,negative,56,64
+test,1862,1862:0,NULL,HOTEL#QUALITY,negative,0,0
+test,1862,1862:1,موظف الاستقبال,SERVICE#GENERAL,negative,6,20
+test,1862,1862:1,المكان,HOTEL#GENERAL,negative,57,63
+test,282,282:0,فندق,HOTEL#GENERAL,positive,0,4
+test,282,282:1,الستاف,SERVICE#GENERAL,positive,1,7
+test,282,282:1,الحمام,FACILITIES#CLEANLINESS,positive,50,56
+test,282,282:1,الاغطيه,ROOMS_AMENITIES#CLEANLINESS,positive,72,79
+test,1981,1981:0,مكان,HOTEL#GENERAL,negative,12,16
+test,1981,1981:1,الموظفين,SERVICE#GENERAL,negative,0,8
+test,1981,1981:1,المعامله,SERVICE#GENERAL,negative,66,74
+test,1981,1981:2,ابراص,HOTEL#MISCELLANEOUS,negative,15,20
+test,1981,1981:2,NULL,ROOMS#MISCELLANEOUS,negative,0,0
+test,1981,1981:3,الفطار و السناك,FOOD_DRINKS#QUALITY,positive,14,29
+test,1981,1981:3,الغداء,FOOD_DRINKS#QUALITY,negative,37,43
+test,1981,1981:4,NULL,HOTEL#DESIGN_FEATURES,negative,0,0
+test,147,147:0,موقع,LOCATION#GENERAL,positive,0,4
+test,147,147:0,موظفين الاستقبال,SERVICE#GENERAL,positive,111,127
+test,147,147:0,الإفطار,FOOD_DRINKS#QUALITY,neutral,146,153
+test,1455,1455:0,النزل,HOTEL#CLEANLINESS,positive,119,124
+test,1455,1455:0,سعر,HOTEL#PRICES,positive,136,139
+test,1455,1455:0,موقعه,LOCATION#GENERAL,positive,148,153
+test,1455,1455:0,الموظفون,SERVICE#GENERAL,positive,177,185
+test,844,844:0,NULL,HOTEL#COMFORT,positive,0,0
+test,844,844:1,اكل,FOOD_DRINKS#QUALITY,positive,0,3
+test,844,844:1,تعامل,SERVICE#GENERAL,positive,9,14
+test,844,844:1,خدمات,SERVICE#GENERAL,positive,20,25
+test,844,844:1,موقع,LOCATION#GENERAL,positive,32,36
+test,844,844:2,بوابة مصلى النساء,LOCATION#GENERAL,positive,34,51
+test,844,844:3,خدمات توصيل,SERVICE#GENERAL,positive,18,29
+test,1592,1592:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1592,1592:0,طاقم مكتب استقبال,SERVICE#GENERAL,positive,11,28
+test,1592,1592:0,الفندق,LOCATION#GENERAL,neutral,56,62
+test,1592,1592:1,الغرف,ROOMS#CLEANLINESS,neutral,0,5
+test,1592,1592:1,مكتب الاستقبال,SERVICE#GENERAL,positive,66,80
+test,1592,1592:1,الفندق,HOTEL#GENERAL,positive,109,115
+test,2132,2132:0,الفندق,HOTEL#CLEANLINESS,negative,23,29
+test,2132,2132:0,الإفطار,FOOD_DRINKS#QUALITY,negative,83,90
+test,2132,2132:0,الموظفون,SERVICE#GENERAL,negative,124,132
+test,1947,1947:0,شقة,HOTEL#COMFORT,negative,0,3
+test,1947,1947:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,1947,1947:1,الموظفين,SERVICE#GENERAL,negative,6,14
+test,1947,1947:1,الغرفة,ROOMS#CLEANLINESS,negative,41,47
+test,1947,1947:2,قسم الحجوزات,FACILITIES#GENERAL,negative,55,67
+test,1947,1947:2,المناشف,ROOMS_AMENITIES#GENERAL,negative,105,112
+test,1947,1947:2,NULL,SERVICE#GENERAL,neutral,0,0
+test,20,20:0,العاملين,SERVICE#GENERAL,positive,114,122
+test,20,20:0,المكان,LOCATION#GENERAL,positive,136,142
+test,20,20:0,خدمة المطعم,SERVICE#GENERAL,positive,150,161
+test,567,567:0,فندق,HOTEL#GENERAL,positive,0,4
+test,567,567:0,الفندق,HOTEL#GENERAL,neutral,74,80
+test,567,567:0,الصالة واللوبي,FACILITIES#GENERAL,positive,137,151
+test,567,567:1,المطاعم,FACILITIES#GENERAL,positive,0,7
+test,567,567:1,سلطة ومعكرونة إيطالية,FOOD_DRINKS#QUALITY,positive,55,76
+test,567,567:2,بوفيه الإفطار,FOOD_DRINKS#QUALITY,positive,0,13
+test,567,567:2,الخدمة,SERVICE#GENERAL,positive,39,45
+test,1380,1380:0,فندق,HOTEL#GENERAL,positive,24,28
+test,1380,1380:0,NULL,HOTEL#DESIGN_FEATURES,positive,0,0
+test,1380,1380:0,NULL,LOCATION#GENERAL,positive,0,0
+test,1380,1380:1,بالبهو والغرف,ROOMS#COMFORT,positive,23,36
+test,1380,1380:1,الخدمات,ROOMS#MISCELLANEOUS,positive,41,48
+test,1380,1380:1,الغرفه,ROOMS#GENERAL,positive,57,63
+test,1380,1380:2,العاملين,SERVICE#GENERAL,positive,25,33
+test,1380,1380:3,الانترنت,FACILITIES#MISCELLANEOUS,positive,6,14
+test,1621,1621:0,غرف,ROOMS#DESIGN_FEATURES,positive,35,38
+test,1621,1621:0,الغرفة,ROOMS#DESIGN_FEATURES,positive,53,59
+test,1621,1621:1,حمام سباحة,FACILITIES#GENERAL,positive,82,92
+test,1676,1676:0,غرف,ROOMS#DESIGN_FEATURES,negative,0,3
+test,1676,1676:0,حرم,LOCATION#GENERAL,neutral,68,71
+test,1676,1676:0,الفندق,HOTEL#DESIGN_FEATURES,neutral,28,34
+test,1676,1676:0,الفندق,HOTEL#DESIGN_FEATURES,neutral,111,117
+test,1676,1676:1,الغرف,ROOMS#QUALITY,neutral,31,36
+test,1676,1676:1,الفندق,HOTEL#CLEANLINESS,neutral,93,99
+test,1905,1905:0,فندق,HOTEL#GENERAL,negative,5,9
+test,1905,1905:0,المكان,LOCATION#GENERAL,negative,35,41
+test,1905,1905:1,فندق,HOTEL#CLEANLINESS,negative,5,9
+test,1905,1905:2,الغرفة,ROOMS#GENERAL,negative,8,14
+test,1905,1905:3,المعاملة,SERVICE#GENERAL,negative,8,16
+test,1905,1905:4,شاطئ,FACILITIES#CLEANLINESS,negative,13,17
+test,1905,1905:5,NULL,FACILITIES#GENERAL,negative,0,0
+test,2164,2164:0,إدارته,HOTEL#GENERAL,negative,9,15
+test,2164,2164:0,NULL,HOTEL#PRICES,negative,0,0
+test,2164,2164:1,الفندق,HOTEL#QUALITY,neutral,78,84
+test,2164,2164:2,السرير,ROOMS#DESIGN_FEATURES,negative,20,26
+test,2164,2164:2,الجدران,ROOMS#DESIGN_FEATURES,negative,117,124
+test,2164,2164:3,الإفطار,FOOD_DRINKS#QUALITY,neutral,1,8
+test,2164,2164:3,فندق,HOTEL#PRICES,negative,35,39
+test,2164,2164:3,NULL,SERVICE#GENERAL,negative,0,0
+test,2164,2164:4,فندق,HOTEL#QUALITY,negative,22,26
+test,99,99:0,إقامة,SERVICE#GENERAL,positive,0,5
+test,99,99:0,الغرف,ROOMS#GENERAL,positive,125,130
+test,99,99:1,وجبة الفطور,FOOD_DRINKS#QUALITY,positive,8,19
+test,99,99:1,الفندق,HOTEL#GENERAL,positive,76,82
+test,155,155:0,الخدمة,SERVICE#GENERAL,positive,7,13
+test,155,155:0,اقامتي,HOTEL#GENERAL,positive,25,31
+test,155,155:0,الفندق,HOTEL#GENERAL,positive,69,75
+test,155,155:1,القائمون على الخدمة,SERVICE#GENERAL,positive,7,26
+test,155,155:1,الفندق,HOTEL#CLEANLINESS,positive,79,85
+test,155,155:1,الغرف,ROOMS#DESIGN_FEATURES,positive,92,97
+test,155,155:1,الأفطار,FOOD_DRINKS#STYLE_OPTIONS,positive,107,114
+test,155,155:1,بركة السباحة,FACILITIES#CLEANLINESS,positive,121,133
+test,1540,1540:0,فندق,HOTEL#GENERAL,negative,0,4
+test,1540,1540:0,الغرف,ROOMS#DESIGN_FEATURES,negative,51,56
+test,1540,1540:0,الحمام,FACILITIES#DESIGN_FEATURES,negative,63,69
+test,1540,1540:1,الخدمات,SERVICE#GENERAL,negative,0,7
+test,1540,1540:1,البوفيه المفتوح,FOOD_DRINKS#STYLE_OPTIONS,negative,15,30
+test,1540,1540:1,الماكولات,FOOD_DRINKS#QUALITY,negative,57,66
+test,1540,1540:2,الفندق,LOCATION#GENERAL,negative,0,6
+test,972,972:0,المكان,LOCATION#GENERAL,positive,240,246
+test,972,972:1,الغرف,ROOMS#CLEANLINESS,positive,0,5
+test,972,972:1,العاملين,SERVICE#GENERAL,positive,20,28
+test,585,585:0,قيمة,HOTEL#PRICES,positive,68,72
+test,585,585:0,خدمات,SERVICE#GENERAL,positive,90,95
+test,585,585:0,الموظفين,LOCATION#GENERAL,positive,111,119
+test,585,585:1,المواقف,FACILITIES#DESIGN_FEATURES,negative,28,35
+test,1781,1781:0,فندق,HOTEL#QUALITY,positive,0,4
+test,1781,1781:0,موقع,LOCATION#GENERAL,positive,14,18
+test,1781,1781:0,فندق,HOTEL#QUALITY,positive,35,39
+test,1781,1781:0,موقع,LOCATION#GENERAL,positive,49,53
+test,1781,1781:1,غرفة,ROOMS#DESIGN_FEATURES,positive,10,14
+test,1781,1781:1,العاملين,SERVICE#GENERAL,positive,42,50
+test,1781,1781:2,بوفيه,FOOD_DRINKS#QUALITY,positive,8,13
+test,1781,1781:2,العرض,HOTEL#QUALITY,positive,32,37
+test,1781,1781:3,مطاعم,FACILITIES#MISCELLANEOUS,neutral,7,12
+test,1781,1781:3,فندق,HOTEL#DESIGN_FEATURES,positive,113,117
+test,1588,1588:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1588,1588:0,فندق,HOTEL#GENERAL,positive,11,15
+test,1588,1588:0,خدمة الغرف,SERVICE#GENERAL,positive,22,32
+test,1588,1588:1,الإستقبال,SERVICE#GENERAL,positive,37,46
+test,1588,1588:1,الخدمات,SERVICE#GENERAL,positive,48,55
+test,1588,1588:1,مأكولات,FOOD_DRINKS#QUALITY,neutral,143,150
+test,1588,1588:1,للفندق,HOTEL#GENERAL,positive,178,184
+test,1960,1960:0,الفندق,HOTEL#GENERAL,negative,51,57
+test,1960,1960:1,تعامل,SERVICE#GENERAL,negative,47,52
+test,1960,1960:1,ايصال الخدمه,SERVICE#GENERAL,negative,69,81
+test,1960,1960:2,ايصال الخدمه,SERVICE#GENERAL,negative,16,28
+test,1960,1960:2,ارضاء العميل,SERVICE#GENERAL,negative,30,42
+test,44,44:0,الفندق,LOCATION#GENERAL,positive,24,30
+test,44,44:0,الغرف,ROOMS#DESIGN_FEATURES,positive,55,60
+test,44,44:0,الخدمة,SERVICE#GENERAL,positive,68,74
+test,44,44:0,خدمة صف السيارات,SERVICE#GENERAL,positive,82,98
+test,44,44:0,مطاعم,FACILITIES#GENERAL,positive,156,161
+test,44,44:0,NULL,HOTEL#GENERAL,positive,0,0
+test,665,665:0,شاطئ,FACILITIES#GENERAL,positive,71,75
+test,665,665:0,المسبح,FACILITIES#GENERAL,neutral,81,87
+test,665,665:0,موظفو الاستقبال,SERVICE#GENERAL,positive,109,124
+test,665,665:0,الأسرّْة,ROOMS_AMENITIES#COMFORT,positive,160,168
+test,665,665:0,الغرف,ROOMS#CLEANLINESS,positive,176,181
+test,665,665:1,السعر,HOTEL#PRICES,neutral,29,34
+test,665,665:1,الطعام,FOOD_DRINKS#QUALITY,neutral,48,54
+test,459,459:0,الموقع,LOCATION#GENERAL,positive,72,78
+test,459,459:0,الغرفة,ROOMS#GENERAL,positive,119,125
+test,459,459:0,الحمام,ROOMS#GENERAL,positive,142,148
+test,459,459:0,فطائر,FOOD_DRINKS#QUALITY,positive,230,235
+test,1886,1886:0,الفندق,HOTEL#DESIGN_FEATURES,negative,0,6
+test,1886,1886:0,حمامات,ROOMS#DESIGN_FEATURES,negative,8,14
+test,1886,1886:0,غرف,ROOMS#DESIGN_FEATURES,negative,24,27
+test,1886,1886:1,خدمة,SERVICE#GENERAL,negative,8,12
+test,1886,1886:1,نادل,SERVICE#GENERAL,negative,34,38
+test,1886,1886:1,الخبز,FOOD_DRINKS#QUALITY,negative,60,65
+test,1886,1886:2,الاكسفود,LOCATION#GENERAL,negative,15,23
+test,1886,1886:2,الدور الاول,HOTEL#DESIGN_FEATURES,negative,104,115
+test,1971,1971:0,المكان,HOTEL#GENERAL,negative,41,47
+test,1971,1971:1,الغرف,ROOMS#DESIGN_FEATURES,negative,0,5
+test,1971,1971:1,تركيبات المجاري,ROOMS_AMENITIES#GENERAL,negative,36,51
+test,1971,1971:2,المرافق,FACILITIES#PRICES,negative,16,23
+test,1971,1971:3,تصرفات الاجتماعية,HOTEL#MISCELLANEOUS,negative,30,47
+test,1971,1971:3,طريقة اللبس,HOTEL#MISCELLANEOUS,negative,55,66
+test,945,945:0,فندق,HOTEL#GENERAL,negative,0,4
+test,945,945:0,الخدمة,SERVICE#GENERAL,negative,15,21
+test,945,945:0,الموقع,LOCATION#GENERAL,neutral,53,59
+test,945,945:1,السعر,HOTEL#PRICES,negative,0,5
+test,945,945:1,فندق,HOTEL#QUALITY,negative,27,31
+test,945,945:2,بوفيه,FACILITIES#GENERAL,neutral,0,5
+test,945,945:3,الفندق,HOTEL#GENERAL,negative,0,6
+test,945,945:4,الكهرباء,SERVICE#GENERAL,negative,0,8
+test,945,945:5,مقهى الكوستا,LOCATION#GENERAL,positive,46,58
+test,600,600:0,موقعً,LOCATION#GENERAL,positive,32,37
+test,600,600:0,مخبز,FACILITIES#GENERAL,positive,133,137
+test,600,600:1,الغرف,ROOMS#CLEANLINESS,positive,0,5
+test,600,600:1,الحمامات والمراحيض,ROOMS#CLEANLINESS,positive,46,64
+test,600,600:2,خدمة الإنترنت,FACILITIES#PRICES,positive,10,23
+test,1965,1965:0,الاستقبال,SERVICE#GENERAL,negative,0,9
+test,1965,1965:1,موظفة الاستقبال,SERVICE#GENERAL,negative,0,15
+test,1965,1965:1,المدير,SERVICE#GENERAL,negative,49,55
+test,1965,1965:2,الضيافة والترحيب,SERVICE#GENERAL,negative,18,34
+test,1965,1965:2,المياه او عصير,FOOD_DRINKS#MISCELLANEOUS,negative,39,53
+test,996,996:0,إقامة,HOTEL#GENERAL,neutral,5,10
+test,996,996:1,الشاطئ,FACILITIES#MISCELLANEOUS,positive,2,8
+test,996,996:1,المترو,FACILITIES#MISCELLANEOUS,positive,10,16
+test,996,996:1,مكتب الإستقبال,LOCATION#GENERAL,positive,87,101
+test,996,996:1,NULL,FACILITIES#MISCELLANEOUS,positive,0,0
+test,996,996:2,شقة,ROOMS#DESIGN_FEATURES,positive,24,27
+test,996,996:2,تكلفة,ROOMS#PRICES,positive,106,111
+test,996,996:3,الاستقبال,SERVICE#GENERAL,positive,17,26
+test,996,996:3,NULL,FACILITIES#DESIGN_FEATURES,positive,0,0
+test,996,996:3,NULL,HOTEL#COMFORT,positive,0,0
+test,1373,1373:0,الفندق,HOTEL#GENERAL,positive,0,6
+test,1373,1373:0,NULL,HOTEL#QUALITY,positive,0,0
+test,1373,1373:1,الطعام,FOOD_DRINKS#QUALITY,neutral,33,39
+test,1373,1373:2,خادمة,SERVICE#GENERAL,positive,6,11
+test,1373,1373:2,مكتب الاستقبال,SERVICE#GENERAL,positive,29,43
+test,1373,1373:3,الغرفة,ROOMS#GENERAL,positive,1,7
+test,1683,1683:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1683,1683:1,الفندق,HOTEL#GENERAL,positive,43,49
+test,1683,1683:1,الخدمات,SERVICE#GENERAL,positive,109,116
+test,1683,1683:1,مناخ,HOTEL#COMFORT,positive,129,133
+test,1683,1683:2,الشاطئ,FACILITIES#GENERAL,positive,0,6
+test,1683,1683:2,الأنشطة البحرية,FACILITIES#GENERAL,positive,13,28
+test,1683,1683:2,أسعارها,FACILITIES#PRICES,negative,52,59
+test,1683,1683:2,الإفطار,FOOD_DRINKS#STYLE_OPTIONS,positive,73,80
+test,2057,2057:0,غرف,ROOMS#COMFORT,negative,19,22
+test,2057,2057:0,الغرفة,ROOMS#DESIGN_FEATURES,negative,41,47
+test,616,616:0,فندق,HOTEL#GENERAL,positive,0,4
+test,616,616:0,فندق,HOTEL#GENERAL,positive,10,14
+test,616,616:0,الاستقبال والخدمة,SERVICE#GENERAL,positive,43,60
+test,616,616:0,مستوى الطعام,FOOD_DRINKS#QUALITY,positive,105,117
+test,616,616:1,العاملين,SERVICE#GENERAL,positive,10,18
+test,616,616:1,خدمة الغرف,SERVICE#GENERAL,positive,27,37
+test,616,616:1,الفندق,HOTEL#GENERAL,positive,107,113
+test,1197,1197:0,المنتجع,FACILITIES#COMFORT,positive,0,7
+test,1197,1197:0,المنتجع,FACILITIES#COMFORT,positive,23,30
+test,1197,1197:0,المكان,LOCATION#GENERAL,positive,40,46
+test,1197,1197:1,الحدائق,FACILITIES#GENERAL,positive,8,15
+test,1197,1197:2,المنتجع,LOCATION#GENERAL,positive,14,21
+test,661,661:0,مكان,LOCATION#GENERAL,positive,24,28
+test,661,661:0,الفندق,SERVICE#GENERAL,positive,55,61
+test,661,661:0,خدمة الغرف,SERVICE#GENERAL,negative,76,86
+test,661,661:0,الاكل,FOOD_DRINKS#STYLE_OPTIONS,negative,131,136
+test,661,661:0,الفندق,HOTEL#GENERAL,positive,186,192
+test,661,661:0,الشاطئ,FACILITIES#GENERAL,positive,325,331
+test,2255,2255:0,المكان,HOTEL#MISCELLANEOUS,negative,37,43
+test,2255,2255:1,NULL,HOTEL#MISCELLANEOUS,negative,0,0
+test,2255,2255:2,مكتب الاستقبال,SERVICE#GENERAL,negative,6,20
+test,2255,2255:3,الشقق,HOTEL#GENERAL,negative,101,106
+test,295,295:0,فندق,HOTEL#GENERAL,positive,0,4
+test,295,295:0,فندق,HOTEL#GENERAL,positive,28,32
+test,295,295:0,مدير الفندق,SERVICE#GENERAL,positive,74,85
+test,295,295:0,العاملين,SERVICE#GENERAL,positive,103,111
+test,295,295:0,الغرف,ROOMS#CLEANLINESS,positive,145,150
+test,295,295:0,الحرم,LOCATION#GENERAL,positive,159,164
+test,21,21:0,مواقف سيارات,FACILITIES#GENERAL,negative,35,47
+test,21,21:0,تكلفة الإقامة,HOTEL#PRICES,negative,55,68
+test,21,21:0,الخدمات,SERVICE#GENERAL,negative,148,155
+test,21,21:0,الإفطار,FOOD_DRINKS#MISCELLANEOUS,negative,199,206
+test,924,924:0,غرفة,ROOMS#GENERAL,neutral,0,4
+test,924,924:1,موقع,LOCATION#GENERAL,positive,0,4
+test,924,924:1,مدريد إكسبو,LOCATION#GENERAL,positive,28,39
+test,924,924:1,محطة المترو,LOCATION#GENERAL,positive,80,91
+test,924,924:2,فريق العمل,SERVICE#GENERAL,positive,0,10
+test,2009,2009:0,المعاملة,SERVICE#GENERAL,negative,0,8
+test,2009,2009:1,الفندق,HOTEL#GENERAL,negative,14,20
+test,2009,2009:1,العاملين,SERVICE#GENERAL,negative,60,68
+test,2009,2009:2,مستوى الطعام,FOOD_DRINKS#QUALITY,negative,3,15
+test,2009,2009:3,سلالم,HOTEL#MISCELLANEOUS,negative,26,31
+test,2009,2009:3,NULL,HOTEL#COMFORT,negative,0,0
+test,2193,2193:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2193,2193:1,المبنى,HOTEL#GENERAL,positive,0,6
+test,2193,2193:1,الغرف,ROOMS#GENERAL,neutral,13,18
+test,2193,2193:1,التلفزيون,ROOMS_AMENITIES#DESIGN_FEATURES,negative,35,44
+test,2193,2193:1,الدوش,FACILITIES#GENERAL,negative,56,61
+test,2193,2193:1,مياه,FACILITIES#GENERAL,negative,85,89
+test,2193,2193:2,النادل,SERVICE#GENERAL,negative,35,41
+test,2193,2193:2,الطعام,FOOD_DRINKS#QUALITY,negative,92,98
+test,2193,2193:2,سعره,HOTEL#PRICES,negative,145,149
+test,2193,2193:2,NULL,HOTEL#QUALITY,negative,0,0
+test,2193,2193:3,الخدمة,SERVICE#GENERAL,positive,0,6
+test,2193,2193:3,النبيذ,FOOD_DRINKS#QUALITY,negative,34,40
+test,1127,1127:0,المقابله,SERVICE#GENERAL,neutral,0,8
+test,1127,1127:0,السعر,HOTEL#PRICES,negative,180,185
+test,1127,1127:0,معامله,SERVICE#GENERAL,neutral,199,205
+test,1831,1831:0,الخدمة,SERVICE#GENERAL,negative,0,6
+test,1831,1831:0,الغرفة,ROOMS#CLEANLINESS,negative,17,23
+test,1831,1831:1,الغرفة,ROOMS#CLEANLINESS,negative,0,6
+test,1831,1831:1,ملاية للسرير,ROOMS_AMENITIES#MISCELLANEOUS,negative,26,38
+test,1831,1831:1,المخدات,ROOMS_AMENITIES#MISCELLANEOUS,negative,56,63
+test,1831,1831:2,اكل الفندق,FOOD_DRINKS#QUALITY,negative,1,11
+test,1831,1831:2,الخدمة,SERVICE#GENERAL,negative,21,27
+test,1831,1831:3,التليفون,ROOMS_AMENITIES#QUALITY,negative,31,39
+test,1831,1831:3,مليات السرير,ROOMS_AMENITIES#QUALITY,negative,77,89
+test,514,514:0,إطلالة,LOCATION#GENERAL,positive,0,6
+test,514,514:0,الموقع والإطلالة,LOCATION#GENERAL,positive,37,53
+test,514,514:0,فريق العمل,SERVICE#GENERAL,positive,55,65
+test,514,514:0,المأكولات والمشروبات,FOOD_DRINKS#QUALITY,positive,67,87
+test,514,514:1,غرفة,HOTEL#GENERAL,positive,9,13
+test,753,753:0,فندق,HOTEL#GENERAL,positive,0,4
+test,753,753:0,الكعبه,LOCATION#GENERAL,positive,29,35
+test,753,753:1,الخدمات والمرافق,SERVICE#GENERAL,positive,5,21
+test,753,753:1,الخدمات الملكيه,SERVICE#GENERAL,positive,24,39
+test,753,753:1,الجناح,ROOMS#COMFORT,positive,98,104
+test,116,116:0,خدمة,SERVICE#GENERAL,positive,9,13
+test,116,116:0,موظفون,SERVICE#GENERAL,positive,20,26
+test,116,116:0,سعر,HOTEL#PRICES,neutral,36,39
+test,116,116:0,خدمة الصباح,SERVICE#GENERAL,positive,89,100
+test,1134,1134:0,استقبال,SERVICE#GENERAL,positive,83,90
+test,1134,1134:0,أقامه,LOCATION#GENERAL,positive,120,125
+test,1134,1134:0,البحر,LOCATION#GENERAL,positive,153,158
+test,1134,1134:0,وجبه الإفطار والعشاء,FOOD_DRINKS#QUALITY,positive,212,232
+test,1134,1134:1,الاصطاف,SERVICE#GENERAL,positive,0,7
+test,1134,1134:1,حمامات السباحة,FACILITIES#CLEANLINESS,positive,38,52
+test,1134,1134:1,مياهها الباردة,FACILITIES#QUALITY,positive,74,88
+test,1414,1414:0,NULL,SERVICE#GENERAL,positive,0,0
+test,388,388:0,المكان,HOTEL#GENERAL,neutral,0,6
+test,388,388:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,388,388:1,الطعام,FOOD_DRINKS#QUALITY,negative,79,85
+test,388,388:1,NULL,HOTEL#GENERAL,negative,0,0
+test,1545,1545:0,المكيف,ROOMS_AMENITIES#COMFORT,negative,111,117
+test,1545,1545:1,الافطار,FOOD_DRINKS#QUALITY,negative,0,7
+test,1545,1545:1,الاكل,FOOD_DRINKS#STYLE_OPTIONS,negative,43,48
+test,1545,1545:2,خدمة الغرف,SERVICE#GENERAL,negative,0,10
+test,1545,1545:2,موقع الفندق,LOCATION#GENERAL,negative,54,65
+test,219,219:0,فندق,HOTEL#GENERAL,neutral,0,4
+test,219,219:0,الجودة,HOTEL#QUALITY,positive,9,15
+test,219,219:0,السعر,HOTEL#PRICES,positive,17,22
+test,219,219:0,الفندق,LOCATION#GENERAL,positive,39,45
+test,219,219:0,طاقم الفندق,SERVICE#GENERAL,positive,120,131
+test,219,219:1,الطعام,FOOD_DRINKS#QUALITY,neutral,7,13
+test,219,219:1,منتجع,FACILITIES#GENERAL,neutral,24,29
+test,219,219:1,خدمة,SERVICE#GENERAL,positive,119,123
+test,141,141:0,منتجع,FACILITIES#GENERAL,positive,0,5
+test,141,141:0,الطاقم,SERVICE#GENERAL,positive,62,68
+test,141,141:0,الطعام,FOOD_DRINKS#STYLE_OPTIONS,positive,79,85
+test,141,141:0,الغرف,ROOMS#GENERAL,neutral,111,116
+test,141,141:0,خدمه باصات,SERVICE#GENERAL,neutral,178,188
+test,1402,1402:0,طاقم الموظفين,SERVICE#GENERAL,positive,71,84
+test,1402,1402:0,الجناح,HOTEL#DESIGN_FEATURES,positive,139,145
+test,1402,1402:0,الفندق,HOTEL#CLEANLINESS,positive,190,196
+test,1402,1402:0,الطعام,FOOD_DRINKS#QUALITY,positive,218,224
+test,1402,1402:1,فندق,HOTEL#GENERAL,positive,4,8
+test,397,397:0,اوتيل,HOTEL#CLEANLINESS,positive,5,10
+test,397,397:0,موقع,LOCATION#GENERAL,positive,34,38
+test,397,397:1,طاقم العمل,SERVICE#GENERAL,positive,0,10
+test,397,397:1,جبال بورصة,LOCATION#GENERAL,positive,149,159
+test,397,397:2,الإفطار,FOOD_DRINKS#QUALITY,positive,3,10
+test,397,397:2,طاقم العمل,SERVICE#GENERAL,positive,26,36
+test,35,35:0,فريق عمل,SERVICE#GENERAL,positive,11,19
+test,35,35:0,وجبات,FOOD_DRINKS#QUALITY,positive,94,99
+test,35,35:1,مشاكل الصيانة,SERVICE#GENERAL,negative,24,37
+test,808,808:0,لإقامة,HOTEL#GENERAL,positive,9,15
+test,808,808:0,التعامل,SERVICE#GENERAL,positive,37,44
+test,808,808:1,الطعام,FOOD_DRINKS#QUALITY,positive,6,12
+test,808,808:1,الموقع,LOCATION#GENERAL,positive,18,24
+test,808,808:1,الحرم,LOCATION#GENERAL,positive,34,39
+test,808,808:2,مواقف سيارات,FACILITIES#GENERAL,negative,30,42
+test,657,657:0,فندق,HOTEL#GENERAL,positive,4,8
+test,657,657:0,موقع,LOCATION#GENERAL,positive,83,87
+test,657,657:1,الغرف,ROOMS#GENERAL,neutral,187,192
+test,657,657:1,الراحة,ROOMS_AMENITIES#COMFORT,positive,212,218
+test,738,738:0,المدينة,LOCATION#GENERAL,positive,22,29
+test,738,738:0,الحرم,LOCATION#GENERAL,positive,50,55
+test,738,738:0,الخدمات,ROOMS#GENERAL,positive,91,98
+test,738,738:0,الراحة,ROOMS#COMFORT,positive,101,107
+test,738,738:0,الاتساع,ROOMS#DESIGN_FEATURES,positive,110,117
+test,738,738:1,الأثاث,ROOMS_AMENITIES#QUALITY,negative,23,29
+test,738,738:2,الإفطار,FOOD_DRINKS#QUALITY,negative,2,9
+test,738,738:2,البوفيه,FOOD_DRINKS#QUALITY,negative,59,66
+test,2185,2185:0,مكان,HOTEL#GENERAL,negative,0,4
+test,2185,2185:1,الفندق,HOTEL#QUALITY,negative,43,49
+test,2185,2185:1,كتيب,FACILITIES#QUALITY,negative,232,236
+test,2185,2185:2,NULL,HOTEL#GENERAL,negative,0,0
+test,162,162:0,فندق,HOTEL#GENERAL,neutral,12,16
+test,162,162:0,خدمة الغرف,SERVICE#GENERAL,positive,55,65
+test,162,162:0,خدمة الاستقبال,SERVICE#GENERAL,neutral,75,89
+test,162,162:0,الحرم,LOCATION#GENERAL,positive,109,114
+test,162,162:1,المطعم,FACILITIES#CLEANLINESS,positive,0,6
+test,1989,1989:0,الغرفة,ROOMS#PRICES,negative,39,45
+test,1989,1989:1,الغرفة,ROOMS#GENERAL,negative,1,7
+test,1989,1989:1,الثلاجة,ROOMS_AMENITIES#GENERAL,negative,19,26
+test,700,700:0,الفندق,HOTEL#GENERAL,positive,0,6
+test,700,700:0,موظفي الاستقبال,SERVICE#GENERAL,positive,56,71
+test,700,700:1,موظفين اثنين للاستقبال,SERVICE#GENERAL,negative,80,102
+test,700,700:2,الحرم,LOCATION#GENERAL,positive,19,24
+test,1747,1747:0,الموقع,LOCATION#GENERAL,positive,0,6
+test,1747,1747:0,موقع,LOCATION#GENERAL,positive,19,23
+test,1747,1747:0,المحطة,FACILITIES#GENERAL,positive,80,86
+test,1747,1747:0,الحديقة,FACILITIES#GENERAL,positive,88,95
+test,1747,1747:1,الموظفين,SERVICE#GENERAL,positive,8,16
+test,1747,1747:1,مسئول الاستقبال,SERVICE#GENERAL,positive,60,75
+test,1747,1747:1,الغرف,ROOMS#CLEANLINESS,positive,82,87
+test,1747,1747:1,NULL,ROOMS#DESIGN_FEATURES,negative,0,0
+test,1747,1747:2,الواي فاي,FACILITIES#QUALITY,neutral,1,10
+test,1747,1747:2,فالمكان,LOCATION#GENERAL,positive,71,78
+test,1828,1828:0,NULL,HOTEL#GENERAL,negative,0,0
+test,1828,1828:1,منطقة قذرة,LOCATION#GENERAL,negative,56,66
+test,1828,1828:1,غرفتي,ROOMS#CLEANLINESS,negative,68,73
+test,1828,1828:2,غطاء,ROOMS_AMENITIES#GENERAL,negative,12,16
+test,1828,1828:2,المفارش,ROOMS_AMENITIES#QUALITY,negative,28,35
+test,1828,1828:2,رائحة السرير,ROOMS#CLEANLINESS,negative,53,65
+test,1828,1828:3,NULL,HOTEL#GENERAL,negative,0,0
+test,1828,1828:4,الطعام,FOOD_DRINKS#STYLE_OPTIONS,negative,0,6
+test,1828,1828:4,المطبخ,ROOMS_AMENITIES#CLEANLINESS,negative,22,28
+test,187,187:0,فندق,HOTEL#GENERAL,positive,110,114
+test,187,187:0,فندق,HOTEL#GENERAL,positive,143,147
+test,2084,2084:0,الفندق,HOTEL#QUALITY,negative,8,14
+test,2084,2084:0,الغرف,ROOMS#CLEANLINESS,negative,89,94
+test,2084,2084:0,الفطور,FOOD_DRINKS#QUALITY,neutral,123,129
+test,2084,2084:1,NULL,LOCATION#GENERAL,negative,0,0
+test,349,349:0,المخيم,FACILITIES#CLEANLINESS,positive,10,16
+test,349,349:0,الحمامات,ROOMS#CLEANLINESS,positive,32,40
+test,349,349:0,آكل,FOOD_DRINKS#QUALITY,positive,179,182
+test,349,349:0,الخدمة,SERVICE#GENERAL,positive,192,198
+test,129,129:0,فندق,HOTEL#GENERAL,positive,29,33
+test,249,249:0,شطاف للحمامات,ROOMS_AMENITIES#GENERAL,negative,22,35
+test,249,249:0,فندق,HOTEL#QUALITY,negative,57,61
+test,249,249:0,سعر الاقامه,HOTEL#PRICES,negative,126,137
+test,1858,1858:0,منتجع,FACILITIES#GENERAL,negative,5,10
+test,1858,1858:0,منتجع,FACILITIES#GENERAL,negative,16,21
+test,1858,1858:0,النظافة,FACILITIES#CLEANLINESS,negative,29,36
+test,1858,1858:0,الحمامات,ROOMS#QUALITY,negative,39,47
+test,1858,1858:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,1858,1858:1,المعامله,SERVICE#GENERAL,negative,6,14
+test,1858,1858:2,الطعام,FOOD_DRINKS#QUALITY,negative,27,33
+test,1858,1858:2,الطعام,FOOD_DRINKS#QUALITY,negative,43,49
+test,1858,1858:2,NULL,HOTEL#QUALITY,negative,0,0
+test,1070,1070:0,الموظفون,SERVICE#GENERAL,positive,42,50
+test,1070,1070:0,الإفطار,FOOD_DRINKS#QUALITY,positive,62,69
+test,1070,1070:1,الغرف,ROOMS#CLEANLINESS,positive,0,5
+test,1070,1070:1,أجهزة المطبخ,ROOMS_AMENITIES#QUALITY,negative,15,27
+test,1070,1070:1,الموظفون,SERVICE#GENERAL,positive,61,69
+test,1070,1070:2,المحلات,FACILITIES#GENERAL,positive,0,7
+test,1070,1070:3,واي فاي,FACILITIES#GENERAL,negative,0,7
+test,1070,1070:4,NULL,HOTEL#COMFORT,negative,0,0
+test,538,538:0,مكان,HOTEL#GENERAL,positive,0,4
+test,538,538:0,المكان,HOTEL#GENERAL,positive,10,16
+test,538,538:0,الخدمة,SERVICE#GENERAL,positive,118,124
+test,538,538:1,NULL,HOTEL#COMFORT,positive,0,0
+test,1411,1411:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1411,1411:0,غرفة,ROOMS#GENERAL,positive,38,42
+test,1411,1411:0,موقع,LOCATION#GENERAL,positive,50,54
+test,1411,1411:0,سعر,HOTEL#PRICES,positive,61,64
+test,1411,1411:0,خدمة,SERVICE#GENERAL,positive,71,75
+test,1411,1411:1,الفندق,HOTEL#COMFORT,positive,13,19
+test,1411,1411:1,مكتب استقبال,SERVICE#GENERAL,positive,174,186
+test,1411,1411:2,الإقامة,HOTEL#GENERAL,positive,31,38
+test,986,986:0,موقع,LOCATION#GENERAL,positive,0,4
+test,986,986:0,موقع,LOCATION#GENERAL,positive,39,43
+test,986,986:0,غرف,ROOMS#MISCELLANEOUS,positive,136,139
+test,986,986:1,الحمامات,ROOMS#CLEANLINESS,negative,39,47
+test,986,986:1,مكان,LOCATION#GENERAL,positive,188,192
+test,2165,2165:0,شركة الطيران,FACILITIES#GENERAL,positive,38,50
+test,2165,2165:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2165,2165:1,أماكن الإقامة,HOTEL#QUALITY,negative,5,18
+test,2165,2165:1,أسرة,ROOMS#MISCELLANEOUS,negative,33,37
+test,2165,2165:1,الغرفة,ROOMS#CLEANLINESS,negative,124,130
+test,2165,2165:1,الحوائط,ROOMS#CLEANLINESS,negative,138,145
+test,2165,2165:2,الحمام,FACILITIES#CLEANLINESS,negative,12,18
+test,2165,2165:2,شركة الطيران,FACILITIES#GENERAL,negative,112,124
+test,2165,2165:2,NULL,HOTEL#GENERAL,negative,0,0
+test,947,947:0,ثلاجة,ROOMS_AMENITIES#MISCELLANEOUS,negative,12,17
+test,947,947:0,الإفطار,FOOD_DRINKS#QUALITY,negative,38,45
+test,947,947:1,إقامة,HOTEL#GENERAL,positive,24,29
+test,947,947:1,الغرف,ROOMS#DESIGN_FEATURES,positive,57,62
+test,947,947:2,ديكور,ROOMS_AMENITIES#DESIGN_FEATURES,positive,0,5
+test,947,947:2,طاقم,SERVICE#GENERAL,positive,81,85
+test,1280,1280:0,فندق,HOTEL#PRICES,positive,0,4
+test,1280,1280:1,ثلاجات,HOTEL#GENERAL,positive,169,175
+test,1280,1280:1,NULL,ROOMS_AMENITIES#GENERAL,negative,0,0
+test,1280,1280:2,فريق العمل,SERVICE#GENERAL,positive,5,15
+test,1280,1280:2,محترمين,SERVICE#GENERAL,positive,47,54
+test,904,904:0,الغرفة,ROOMS#DESIGN_FEATURES,negative,35,41
+test,904,904:0,اطلالة,ROOMS#DESIGN_FEATURES,negative,63,69
+test,904,904:1,فرش النوم,ROOMS_AMENITIES#QUALITY,negative,4,13
+test,904,904:2,الغرفة,ROOMS#DESIGN_FEATURES,negative,29,35
+test,904,904:2,مصعد,FACILITIES#DESIGN_FEATURES,negative,50,54
+test,1383,1383:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1383,1383:0,المطار,LOCATION#GENERAL,positive,24,30
+test,1383,1383:1,فندق,HOTEL#GENERAL,positive,4,8
+test,1383,1383:1,خدمة,SERVICE#GENERAL,positive,16,20
+test,1383,1383:1,موظفو المكتب الأمامي,SERVICE#GENERAL,positive,39,59
+test,1383,1383:2,برج الساعة,LOCATION#GENERAL,positive,15,25
+test,1383,1383:3,الأماكن,HOTEL#GENERAL,positive,0,7
+test,1383,1383:3,الغرف,ROOMS#DESIGN_FEATURES,negative,14,19
+test,1383,1383:3,NULL,ROOMS#CLEANLINESS,positive,0,0
+test,1383,1383:4,الإفطار,FOOD_DRINKS#QUALITY,positive,0,7
+test,1383,1383:4,NULL,FOOD_DRINKS#STYLE_OPTIONS,positive,0,0
+test,1817,1817:0,المكان,HOTEL#QUALITY,positive,28,34
+test,1817,1817:0,أمن,HOTEL#PRICES,positive,65,68
+test,1817,1817:0,مطمئن,HOTEL#COMFORT,positive,70,75
+test,1817,1817:0,NULL,HOTEL#COMFORT,positive,0,0
+test,1817,1817:1,موقعاً,LOCATION#GENERAL,positive,5,11
+test,1817,1817:1,المحال,FACILITIES#GENERAL,positive,52,58
+test,1817,1817:1,مناطق التسوق,FACILITIES#GENERAL,positive,60,72
+test,1817,1817:2,الإنترنت,SERVICE#GENERAL,positive,0,8
+test,1817,1817:2,الخدمة,SERVICE#GENERAL,positive,21,27
+test,1817,1817:3,العاملين,SERVICE#GENERAL,positive,3,11
+test,1817,1817:4,إقامة,HOTEL#QUALITY,positive,36,41
+test,1817,1817:4,خدمة,SERVICE#GENERAL,positive,52,56
+test,1817,1817:4,بأسعار,HOTEL#PRICES,positive,64,70
+test,1817,1817:4,NULL,HOTEL#COMFORT,positive,0,0
+test,1425,1425:0,الفندق,HOTEL#GENERAL,positive,50,56
+test,1425,1425:0,الغرف,ROOMS#CLEANLINESS,positive,65,70
+test,1425,1425:0,عامل التنظيفات,SERVICE#GENERAL,positive,105,119
+test,1425,1425:0,موظفو,SERVICE#GENERAL,positive,204,209
+test,1425,1425:1,الطعام,FOOD_DRINKS#QUALITY,positive,0,6
+test,1274,1274:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1274,1274:0,موقعه,LOCATION#GENERAL,positive,39,44
+test,1274,1274:1,الموظفون,SERVICE#GENERAL,positive,5,13
+test,1274,1274:2,الغرف,ROOMS#GENERAL,neutral,1,6
+test,1274,1274:2,الإفطار,FOOD_DRINKS#QUALITY,neutral,45,52
+test,78,78:0,الاقامه,HOTEL#COMFORT,positive,8,15
+test,78,78:0,خدمه الغرف,SERVICE#GENERAL,positive,42,52
+test,78,78:0,طاقم الاستقبال,SERVICE#GENERAL,positive,80,94
+test,78,78:1,موقع,LOCATION#GENERAL,positive,0,4
+test,78,78:1,الغرفة,ROOMS#CLEANLINESS,positive,59,65
+test,1536,1536:0,الفندق,LOCATION#GENERAL,neutral,35,41
+test,1536,1536:0,المكان,LOCATION#GENERAL,positive,104,110
+test,1536,1536:0,حمامات السباحة,ROOMS_AMENITIES#GENERAL,positive,142,156
+test,1536,1536:1,العاملين,SERVICE#GENERAL,negative,28,36
+test,1536,1536:1,الاكل,FOOD_DRINKS#QUALITY,negative,62,67
+test,1536,1536:1,الغرف,ROOMS#DESIGN_FEATURES,negative,70,75
+test,1536,1536:1,السرير,ROOMS#COMFORT,negative,82,88
+test,2208,2208:0,مكان,HOTEL#GENERAL,negative,0,4
+test,2208,2208:1,أسرّة,ROOMS#QUALITY,negative,22,27
+test,2208,2208:1,مصابيح,FACILITIES#QUALITY,negative,42,48
+test,2208,2208:1,غرف,ROOMS#QUALITY,negative,58,61
+test,2208,2208:2,الحمامات,ROOMS#QUALITY,negative,0,8
+test,2208,2208:3,موقف السيارات,FACILITIES#QUALITY,negative,1,14
+test,2208,2208:3,العمال,SERVICE#GENERAL,negative,46,52
+test,2208,2208:3,السائقين,SERVICE#GENERAL,negative,54,62
+test,2208,2208:3,NULL,HOTEL#GENERAL,negative,0,0
+test,1289,1289:0,الفنادق,HOTEL#GENERAL,positive,8,15
+test,1289,1289:0,الخدمه,SERVICE#GENERAL,positive,29,35
+test,1289,1289:1,العشاء,FOOD_DRINKS#QUALITY,positive,10,16
+test,1289,1289:1,الاستقبال,SERVICE#GENERAL,positive,27,36
+test,1289,1289:1,عمال الفندق,SERVICE#GENERAL,positive,64,75
+test,1289,1289:2,خدمات,SERVICE#GENERAL,positive,0,5
+test,1289,1289:2,الشاطئ,FACILITIES#GENERAL,positive,13,19
+test,1289,1289:2,وسيله مواصلات,SERVICE#GENERAL,positive,55,68
+test,1289,1289:2,فندق,HOTEL#GENERAL,positive,84,88
+test,1439,1439:0,الفندق,HOTEL#GENERAL,positive,33,39
+test,1439,1439:0,الموظفون,SERVICE#GENERAL,positive,126,134
+test,1439,1439:0,الغرف,ROOMS#GENERAL,positive,156,161
+test,1439,1439:1,NULL,HOTEL#GENERAL,positive,0,0
+test,2030,2030:0,الغرف,ROOMS#MISCELLANEOUS,negative,22,27
+test,2030,2030:1,خليج نعمه,LOCATION#GENERAL,positive,21,30
+test,2030,2030:1,موقع,LOCATION#GENERAL,positive,0,4
+test,2030,2030:2,كليوا بارك,FACILITIES#GENERAL,positive,4,14
+test,2030,2030:3,الطعام,FOOD_DRINKS#QUALITY,positive,0,6
+test,2030,2030:4,خدمه الغرف,SERVICE#GENERAL,neutral,0,10
+test,2030,2030:4,نظافه الغرف,ROOMS#CLEANLINESS,negative,19,30
+test,1615,1615:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1615,1615:0,تصميم,HOTEL#DESIGN_FEATURES,positive,18,23
+test,1615,1615:1,البحر,LOCATION#GENERAL,positive,16,21
+test,2063,2063:0,مكان,HOTEL#CLEANLINESS,negative,5,9
+test,2063,2063:0,فنادق,HOTEL#QUALITY,negative,56,61
+test,2063,2063:0,طاقم,SERVICE#GENERAL,negative,119,123
+test,2063,2063:0,غرف,ROOMS#DESIGN_FEATURES,negative,131,134
+test,2063,2063:1,NULL,ROOMS_AMENITIES#GENERAL,negative,0,0
+test,1740,1740:0,المكان,LOCATION#GENERAL,positive,6,12
+test,1740,1740:1,الاستقبال,SERVICE#GENERAL,positive,44,53
+test,1740,1740:1,معاملة,SERVICE#GENERAL,positive,86,92
+test,1740,1740:2,الغرفة,ROOMS#DESIGN_FEATURES,positive,0,6
+test,1740,1740:2,اطلالة,LOCATION#GENERAL,positive,16,22
+test,1740,1740:3,بوفيه,FOOD_DRINKS#STYLE_OPTIONS,positive,0,5
+test,1740,1740:3,سعر,FOOD_DRINKS#PRICES,positive,28,31
+test,1740,1740:3,الفطور,FOOD_DRINKS#QUALITY,positive,43,49
+test,1740,1740:3,الخدمة,SERVICE#GENERAL,positive,65,71
+test,1740,1740:4,فندق,HOTEL#GENERAL,positive,9,13
+test,1740,1740:4,الإقامة,HOTEL#GENERAL,positive,35,42
+test,279,279:0,فندق,HOTEL#GENERAL,positive,0,4
+test,279,279:1,أكلات بحرية,FOOD_DRINKS#QUALITY,positive,16,27
+test,279,279:2,مالك الفندق,SERVICE#GENERAL,positive,0,11
+test,279,279:2,الفندق,HOTEL#GENERAL,positive,94,100
+test,946,946:0,مكان,LOCATION#GENERAL,positive,0,4
+test,946,946:1,NULL,HOTEL#COMFORT,positive,0,0
+test,946,946:2,الإقامة,HOTEL#GENERAL,neutral,5,12
+test,946,946:3,الطعام,FOOD_DRINKS#QUALITY,positive,40,46
+test,946,946:3,طاقم,SERVICE#GENERAL,positive,69,73
+test,2267,2267:0,NULL,HOTEL#QUALITY,negative,0,0
+test,2267,2267:1,فندق,HOTEL#GENERAL,negative,42,46
+test,2267,2267:1,NULL,LOCATION#GENERAL,positive,0,0
+test,2267,2267:2,مدير المكاتب الامامية,SERVICE#GENERAL,negative,18,39
+test,2267,2267:3,مستوى الطعام و المشروبات,FOOD_DRINKS#QUALITY,negative,7,31
+test,2267,2267:4,مدير الاغذية و المشوبات,SERVICE#GENERAL,negative,12,35
+test,2267,2267:5,ادارة الفندق,SERVICE#GENERAL,negative,20,32
+test,2267,2267:5,الفندق,HOTEL#QUALITY,negative,104,110
+test,2267,2267:5,NULL,HOTEL#GENERAL,negative,0,0
+test,2267,2267:6,الغرف,ROOMS#CLEANLINESS,negative,16,21
+test,2267,2267:6,البشاكير,ROOMS_AMENITIES#CLEANLINESS,negative,24,32
+test,1316,1316:0,NULL,HOTEL#GENERAL,positive,0,0
+test,1316,1316:0,NULL,LOCATION#GENERAL,positive,0,0
+test,1316,1316:1,غرفتنا,ROOMS#GENERAL,positive,0,6
+test,1316,1316:2,الغرفة,ROOMS#DESIGN_FEATURES,positive,0,6
+test,1316,1316:2,NULL,ROOMS#GENERAL,positive,0,0
+test,1984,1984:0,عاملين,SERVICE#GENERAL,negative,0,6
+test,1984,1984:1,شخص,SERVICE#GENERAL,negative,22,25
+test,1984,1984:2,NULL,HOTEL#GENERAL,negative,0,0
+test,1984,1984:2,NULL,HOTEL#PRICES,positive,0,0
+test,1745,1745:0,فندق,HOTEL#GENERAL,positive,15,19
+test,1745,1745:0,فندق,HOTEL#GENERAL,positive,38,42
+test,1745,1745:0,سرير,ROOMS#PRICES,positive,59,63
+test,1745,1745:1,خدمه,SERVICE#GENERAL,positive,0,4
+test,1745,1745:1,طلب,SERVICE#GENERAL,positive,12,15
+test,1745,1745:2,لمركز التسوق,FACILITIES#DESIGN_FEATURES,positive,13,25
+test,1745,1745:3,فطور,FOOD_DRINKS#STYLE_OPTIONS,negative,5,9
+test,1745,1745:3,مطاعم,FACILITIES#GENERAL,positive,73,78
+test,1745,1745:3,NULL,FACILITIES#QUALITY,positive,0,0
+test,1276,1276:0,NULL,HOTEL#GENERAL,neutral,0,0
+test,1276,1276:1,المكان,LOCATION#GENERAL,positive,0,6
+test,1276,1276:2,وجبة الإفطار,FOOD_DRINKS#QUALITY,positive,0,12
+test,1276,1276:2,الخدمة,SERVICE#GENERAL,positive,50,56
+test,1276,1276:3,الانترنت,FACILITIES#PRICES,negative,26,34
+test,360,360:0,موقع,LOCATION#GENERAL,positive,0,4
+test,360,360:0,موقع,LOCATION#GENERAL,positive,19,23
+test,360,360:1,الغرف,ROOMS#GENERAL,negative,154,159
+test,360,360:1,الموقع,LOCATION#GENERAL,positive,176,182
+test,942,942:0,خدمة,SERVICE#GENERAL,positive,0,4
+test,942,942:0,خدمة,SERVICE#GENERAL,positive,99,103
+test,942,942:1,المكان,LOCATION#GENERAL,positive,28,34
+test,1153,1153:0,إقامة,HOTEL#GENERAL,positive,0,5
+test,1153,1153:0,الإقامة,HOTEL#GENERAL,positive,68,75
+test,1153,1153:0,الغرف,ROOMS#CLEANLINESS,positive,98,103
+test,1153,1153:0,الموظفين,SERVICE#GENERAL,positive,118,126
+test,1153,1153:1,المكان,LOCATION#GENERAL,neutral,0,6
+test,1153,1153:1,وجبة الإفطار,FOOD_DRINKS#QUALITY,neutral,100,112
+test,1238,1238:0,اقامه,HOTEL#GENERAL,positive,0,5
+test,1238,1238:1,بالراحة,HOTEL#COMFORT,positive,25,32
+test,1238,1238:1,الاستجمام,HOTEL#COMFORT,positive,34,43
+test,1238,1238:1,النظافة,HOTEL#CLEANLINESS,positive,45,52
+test,1238,1238:2,حسن خلق,SERVICE#GENERAL,positive,1,8
+test,1238,1238:2,تعامل العاملين,SERVICE#GENERAL,positive,10,24
+test,1238,1238:2,موظفي استقبال,SERVICE#GENERAL,positive,32,45
+test,1238,1238:2,موظفة العلاقات العامة,SERVICE#GENERAL,positive,57,78
+test,1238,1238:2,وموظفي الكوفي,SERVICE#GENERAL,positive,89,102
+test,1238,1238:2,موظفي المطاعم,SERVICE#GENERAL,positive,138,151
+test,1238,1238:2,موظفي النظافة,SERVICE#GENERAL,positive,153,166
+test,1238,1238:2,خدمة الغرف,SERVICE#GENERAL,positive,168,178
+test,1238,1238:3,بموقعه,LOCATION#GENERAL,positive,10,16
+test,1238,1238:3,NULL,HOTEL#GENERAL,positive,0,0
+test,290,290:0,الفندق,HOTEL#COMFORT,positive,12,18
+test,290,290:0,الخدمات,SERVICE#GENERAL,positive,157,164
+test,290,290:0,الغرف,ROOMS#DESIGN_FEATURES,positive,172,177
+test,290,290:0,الفرش,ROOMS_AMENITIES#GENERAL,positive,185,190
+test,290,290:0,الموظفين,SERVICE#GENERAL,positive,214,222
+test,527,527:0,NULL,HOTEL#GENERAL,positive,0,0
+test,527,527:1,الفندق,HOTEL#CLEANLINESS,positive,0,6
+test,527,527:1,الخدمة,SERVICE#GENERAL,positive,15,21
+test,527,527:1,الاستقبال,SERVICE#GENERAL,positive,41,50
+test,527,527:1,الافطار,FOOD_DRINKS#STYLE_OPTIONS,positive,61,68
+test,527,527:1,الحرم,LOCATION#GENERAL,positive,97,102
+test,527,527:1,مغسلة الحمام,ROOMS_AMENITIES#QUALITY,negative,152,164
+test,909,909:0,الفنادق,HOTEL#CLEANLINESS,positive,5,12
+test,909,909:0,الكعبة,LOCATION#GENERAL,positive,86,92
+test,1795,1795:0,المياه الساخنة,FACILITIES#GENERAL,negative,36,50
+test,1795,1795:1,فندق,HOTEL#GENERAL,neutral,8,12
+test,1795,1795:1,الغرفة,ROOMS#GENERAL,positive,69,75
+test,1795,1795:1,الفراش,ROOMS#COMFORT,positive,82,88
+test,1795,1795:2,الماء,FACILITIES#QUALITY,negative,37,42
+test,1795,1795:2,الضوضاء,HOTEL#COMFORT,negative,51,58
+test,1795,1795:2,الغرف,LOCATION#GENERAL,positive,87,92
+test,1795,1795:2,النوافذ,ROOMS#DESIGN_FEATURES,negative,156,163
+test,1795,1795:2,ضوضاء,HOTEL#COMFORT,negative,189,194
+test,2201,2201:0,للإقامة,HOTEL#GENERAL,negative,8,15
+test,2201,2201:1,الخدمه,SERVICE#GENERAL,negative,0,6
+test,2201,2201:1,ارضية الحمام,FACILITIES#CLEANLINESS,positive,30,42
+test,2201,2201:1,الغرفه,ROOMS#CLEANLINESS,negative,56,62
+test,2201,2201:2,موقعه,LOCATION#GENERAL,negative,0,5
+test,2201,2201:3,التكييف,ROOMS_AMENITIES#GENERAL,negative,0,7
+test,2201,2201:3,النت,FACILITIES#GENERAL,negative,35,39
+test,2201,2201:4,فندق,HOTEL#QUALITY,negative,0,4
+test,2201,2201:5,العمال,SERVICE#GENERAL,negative,0,6
+test,2201,2201:6,الفندق,HOTEL#COMFORT,negative,15,21
+test,1659,1659:0,الخدمة,SERVICE#GENERAL,neutral,13,19
+test,1659,1659:0,الموقع,LOCATION#GENERAL,positive,110,116
+test,1659,1659:0,الخدمة,SERVICE#GENERAL,neutral,187,193
+test,1659,1659:0,الطعام,FOOD_DRINKS#QUALITY,positive,211,217
+test,891,891:0,الفندق,HOTEL#GENERAL,positive,0,6
+test,891,891:0,الموقع,LOCATION#GENERAL,positive,29,35
+test,891,891:0,الجودة,HOTEL#QUALITY,positive,37,43
+test,891,891:0,السعر,HOTEL#PRICES,positive,45,50
+test,891,891:1,اضاءة الغرفة,ROOMS#DESIGN_FEATURES,negative,45,57
+test,891,891:2,الحمام,FACILITIES#DESIGN_FEATURES,negative,3,9
+test,891,891:3,بوفيه الغذاء,FOOD_DRINKS#QUALITY,negative,3,15
+test,891,891:3,بوفيه الافطار,FOOD_DRINKS#QUALITY,positive,29,42
+test,891,891:4,خدمة الانترنت,FACILITIES#PRICES,negative,23,36
+test,874,874:0,فندق,HOTEL#GENERAL,positive,0,4
+test,874,874:0,حرم,LOCATION#GENERAL,positive,26,29
+test,874,874:0,الأسواق,LOCATION#GENERAL,positive,70,77
+test,874,874:0,المطاعم,LOCATION#GENERAL,positive,80,87
+test,874,874:1,غرفه,LOCATION#GENERAL,positive,5,9
+test,874,874:1,الحرم,LOCATION#GENERAL,positive,19,24
+test,874,874:2,NULL,HOTEL#GENERAL,positive,0,0
+test,1037,1037:0,الفندق,HOTEL#MISCELLANEOUS,positive,28,34
+test,1037,1037:0,الاثاث,ROOMS#GENERAL,positive,47,53
+test,1037,1037:0,الغرف,HOTEL#CLEANLINESS,positive,55,60
+test,1037,1037:1,المطعم,FACILITIES#QUALITY,negative,0,6
+test,1037,1037:2,موظفي الاستقبال,SERVICE#GENERAL,negative,7,22
+test,1037,1037:3,حمام السباحة,FACILITIES#MISCELLANEOUS,positive,0,12
+test,1037,1037:4,الشاطئ,FACILITIES#MISCELLANEOUS,negative,0,6
+test,1037,1037:4,الحمام,ROOMS#CLEANLINESS,positive,45,51
+test,1037,1037:4,شامبو,ROOMS_AMENITIES#MISCELLANEOUS,negative,84,89
+test,1037,1037:4,لوشن,ROOMS_AMENITIES#MISCELLANEOUS,negative,94,98
+test,1037,1037:4,والمياة السخنة,ROOMS_AMENITIES#MISCELLANEOUS,negative,99,113
+test,1037,1037:5,قنوات التلفزيون,ROOMS_AMENITIES#MISCELLANEOUS,negative,0,15
+test,1037,1037:5,الميني بار,ROOMS_AMENITIES#MISCELLANEOUS,negative,30,40
+test,1875,1875:0,فندق,HOTEL#GENERAL,negative,0,4
+test,1875,1875:0,مكان,LOCATION#GENERAL,positive,12,16
+test,1875,1875:0,موقعه,LOCATION#GENERAL,positive,83,88
+test,1875,1875:1,الغرف,ROOMS#GENERAL,positive,0,5
+test,1875,1875:1,الخدمة,SERVICE#GENERAL,negative,15,21
+test,1875,1875:1,الإفطار,FOOD_DRINKS#QUALITY,neutral,34,41
+test,254,254:0,مكان,HOTEL#GENERAL,positive,0,4
+test,254,254:0,الأكل,FOOD_DRINKS#QUALITY,positive,34,39
+test,254,254:0,حسن الاستقبال,SERVICE#GENERAL,positive,129,142
+test,254,254:0,كرم الضيافة,SERVICE#GENERAL,positive,144,155
+test,2041,2041:0,فندق,HOTEL#GENERAL,negative,0,4
+test,2041,2041:1,معاملة الادارة,SERVICE#GENERAL,negative,0,14
+test,2041,2041:1,الاستقبال,SERVICE#GENERAL,negative,55,64
+test,2041,2041:1,عامل النظافة,SERVICE#GENERAL,negative,69,81
+test,2041,2041:2,خدمة الغرف,SERVICE#GENERAL,negative,0,10
+test,2041,2041:3,الاكل,FOOD_DRINKS#QUALITY,negative,0,5
+test,2041,2041:3,الاكل,FOOD_DRINKS#MISCELLANEOUS,negative,10,15
+test,2041,2041:4,البحر,LOCATION#GENERAL,positive,28,33
+test,1895,1895:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1895,1895:0,وسائل ترفيه,ROOMS_AMENITIES#GENERAL,positive,16,27
+test,1895,1895:0,غرف,ROOMS#GENERAL,negative,37,40
+test,1895,1895:1,موقع,LOCATION#GENERAL,positive,0,4
+test,1895,1895:1,المطاعم,FACILITIES#GENERAL,positive,14,21
+test,1895,1895:1,الكافيات,FACILITIES#GENERAL,positive,23,31
+test,1895,1895:1,السوبر ماركت,FACILITIES#GENERAL,positive,34,46
+test,1895,1895:1,الطعام,FOOD_DRINKS#QUALITY,positive,49,55
+test,1895,1895:1,NULL,HOTEL#QUALITY,negative,0,0
+test,1895,1895:2,الغرفة,ROOMS#QUALITY,negative,0,6
+test,1895,1895:2,دورات المياه,ROOMS#QUALITY,negative,21,33
+test,1895,1895:2,NULL,FACILITIES#CLEANLINESS,negative,0,0
+test,2218,2218:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2218,2218:1,التلفزيون,ROOMS_AMENITIES#GENERAL,negative,2,11
+test,2218,2218:1,NULL,SERVICE#GENERAL,negative,0,0
+test,2218,2218:2,موظفو الاستقبال,SERVICE#GENERAL,negative,2,17
+test,2218,2218:2,محطة مترو,LOCATION#GENERAL,positive,73,82
+test,2218,2218:2,محطة الحافلات,LOCATION#GENERAL,positive,111,124
+test,2218,2218:3,الوجبات,FOOD_DRINKS#STYLE_OPTIONS,negative,2,9
+test,2018,2018:0,المكان,HOTEL#GENERAL,negative,9,15
+test,2018,2018:1,مناشف,ROOMS_AMENITIES#GENERAL,negative,13,18
+test,2018,2018:2,شامبو,ROOMS_AMENITIES#GENERAL,positive,14,19
+test,2018,2018:2,سائل الاستحمام,ROOMS_AMENITIES#GENERAL,positive,26,40
+test,2018,2018:2,المرطب,ROOMS_AMENITIES#GENERAL,positive,42,48
+test,2018,2018:3,ماء,ROOMS_AMENITIES#GENERAL,negative,13,16
+test,2018,2018:4,مكيف الهواء,ROOMS_AMENITIES#GENERAL,negative,6,17
+test,636,636:0,فندق,HOTEL#GENERAL,positive,0,4
+test,636,636:1,فندق,HOTEL#GENERAL,positive,0,4
+test,636,636:1,الادارة,SERVICE#GENERAL,positive,34,41
+test,2144,2144:0,الخدمه,SERVICE#GENERAL,negative,114,120
+test,2144,2144:0,العفش,ROOMS_AMENITIES#QUALITY,negative,150,155
+test,1760,1760:0,فندق,HOTEL#QUALITY,negative,0,4
+test,1760,1760:1,نظافة الغرف,ROOMS#CLEANLINESS,positive,0,11
+test,1760,1760:1,الطعام,FOOD_DRINKS#QUALITY,neutral,17,23
+test,1760,1760:1,حمامات السباحة,FACILITIES#CLEANLINESS,neutral,47,61
+test,1760,1760:1,حمام سباحة,FACILITIES#COMFORT,negative,114,124
+test,1760,1760:2,الخدمة,SERVICE#GENERAL,negative,19,25
+test,1760,1760:2,حفاوة,SERVICE#GENERAL,negative,38,43
+test,1760,1760:2,موظفي الاستقبال,SERVICE#GENERAL,negative,91,106
+test,2245,2245:0,موقع,LOCATION#GENERAL,negative,0,4
+test,2245,2245:0,موقع,LOCATION#GENERAL,negative,22,26
+test,2245,2245:1,منطقة,LOCATION#GENERAL,negative,69,74
+test,2245,2245:2,الإفطار,FOOD_DRINKS#QUALITY,negative,0,7
+test,2245,2245:3,الغرفة,ROOMS#GENERAL,positive,22,28
+test,2245,2245:3,مسبح المغطس,FACILITIES#CLEANLINESS,negative,44,55
+test,2245,2245:4,موقع,LOCATION#GENERAL,negative,9,13
+test,2245,2245:4,NULL,HOTEL#COMFORT,negative,0,0
+test,2245,2245:5,منطقة المعيشة,FACILITIES#GENERAL,positive,4,17
+test,2245,2245:5,المرافق,FACILITIES#GENERAL,positive,92,99
+test,2245,2245:5,NULL,HOTEL#GENERAL,negative,0,0
+test,1176,1176:0,NULL,HOTEL#QUALITY,positive,0,0
+test,2080,2080:0,إقامة,HOTEL#GENERAL,negative,0,5
+test,2080,2080:1,NULL,SERVICE#GENERAL,negative,0,0
+test,768,768:0,فندق,HOTEL#GENERAL,positive,0,4
+test,768,768:0,الحرم,LOCATION#GENERAL,positive,43,48
+test,768,768:0,غرف,ROOMS#DESIGN_FEATURES,neutral,60,63
+test,768,768:1,الموقف للسيارات,FACILITIES#GENERAL,negative,0,15
+test,768,768:1,الامن,SERVICE#GENERAL,negative,33,38
+test,768,768:2,الليبي,FACILITIES#GENERAL,negative,0,6
+test,768,768:2,صاله الطعام,FACILITIES#GENERAL,negative,23,34
+test,768,768:2,الفندق,HOTEL#GENERAL,neutral,49,55
+test,257,257:0,فندق,HOTEL#CLEANLINESS,positive,0,4
+test,257,257:0,المطعم,FACILITIES#GENERAL,negative,15,21
+test,257,257:0,البحر,LOCATION#GENERAL,positive,55,60
+test,257,257:0,الفندق,HOTEL#CLEANLINESS,positive,78,84
+test,257,257:0,موقع,LOCATION#GENERAL,positive,96,100
+test,257,257:1,مستوى الطعام,FOOD_DRINKS#QUALITY,negative,5,17
+test,257,257:1,خدمة البرامج السياحية,SERVICE#GENERAL,neutral,28,49
+test,257,257:1,أسعار,HOTEL#PRICES,neutral,69,74
+test,2213,2213:0,خدمة,SERVICE#GENERAL,negative,46,50
+test,2213,2213:0,التعامل,SERVICE#GENERAL,negative,59,66
+test,2213,2213:1,الاهتمام,SERVICE#GENERAL,negative,0,8
+test,2213,2213:1,معاملة,SERVICE#GENERAL,negative,90,96
+test,2213,2213:2,المسبح,FACILITIES#GENERAL,negative,0,6
+test,2213,2213:3,الأكل,FOOD_DRINKS#STYLE_OPTIONS,negative,17,22
+test,88,88:0,موقع,LOCATION#GENERAL,positive,0,4
+test,88,88:0,الطعام,FOOD_DRINKS#QUALITY,positive,57,63
+test,88,88:1,الإفطار,FOOD_DRINKS#QUALITY,neutral,0,7
+test,88,88:1,حمام السباحة,FACILITIES#GENERAL,positive,14,26
+test,88,88:1,الغرفة,ROOMS#DESIGN_FEATURES,positive,33,39
+test,1716,1716:0,منتجع,FACILITIES#GENERAL,positive,0,5
+test,1716,1716:0,المنتجع,FACILITIES#GENERAL,positive,34,41
+test,1716,1716:0,وسائل الراحة,ROOMS_AMENITIES#GENERAL,positive,74,86
+test,1716,1716:1,شاطئ,FACILITIES#GENERAL,positive,0,4
+test,1716,1716:1,حمامات سباحة,FACILITIES#GENERAL,positive,20,32
+test,1716,1716:1,فناء,FACILITIES#GENERAL,positive,40,44
+test,1716,1716:2,نوادي للاطفال,FACILITIES#GENERAL,positive,0,13
+test,1716,1716:2,جيم,FACILITIES#GENERAL,positive,15,18
+test,1716,1716:2,بلياردو,FACILITIES#GENERAL,positive,20,27
+test,1716,1716:2,ديسكو,FACILITIES#GENERAL,positive,29,34
+test,1716,1716:3,الأكل,FOOD_DRINKS#QUALITY,positive,1,6
+test,1716,1716:3,الشيفات,FOOD_DRINKS#STYLE_OPTIONS,positive,145,152
+test,1716,1716:3,الموظفين,HOTEL#GENERAL,positive,159,167
+test,1716,1716:3,NULL,SERVICE#GENERAL,positive,0,0
+test,1853,1853:0,النظافه,HOTEL#CLEANLINESS,negative,10,17
+test,1853,1853:1,الحمام,ROOMS#QUALITY,negative,10,16
+test,1853,1853:1,المطعم,FOOD_DRINKS#QUALITY,negative,33,39
+test,1853,1853:2,موقعه,LOCATION#GENERAL,positive,0,5
+test,1853,1853:2,تجديد,HOTEL#DESIGN_FEATURES,negative,79,84
+test,589,589:0,فندق,HOTEL#GENERAL,positive,0,4
+test,589,589:0,فندق,HOTEL#GENERAL,neutral,60,64
+test,589,589:1,أسعار,HOTEL#PRICES,neutral,17,22
+test,589,589:1,البار,FACILITIES#GENERAL,neutral,72,77
+test,589,589:1,الإفطار,FOOD_DRINKS#QUALITY,neutral,83,90
+test,589,589:1,الأنترنت,FACILITIES#QUALITY,negative,106,114
+test,1809,1809:0,المكان,LOCATION#GENERAL,positive,19,25
+test,1809,1809:1,الغرف,ROOMS#GENERAL,positive,0,5
+test,1809,1809:1,الوجبات,HOTEL#GENERAL,positive,28,35
+test,1809,1809:1,NULL,FOOD_DRINKS#QUALITY,positive,0,0
+test,1809,1809:2,الموقع,LOCATION#GENERAL,positive,0,6
+test,1809,1809:2,المكان,LOCATION#GENERAL,positive,31,37
+test,1809,1809:3,لغرفة,ROOMS#CLEANLINESS,positive,1,6
+test,1809,1809:3,ثلاجة,ROOMS_AMENITIES#GENERAL,positive,21,26
+test,1809,1809:3,تكييف الهواء,ROOMS_AMENITIES#COMFORT,neutral,30,42
+test,1809,1809:3,تلفاز,ROOMS_AMENITIES#QUALITY,positive,60,65
+test,1809,1809:4,دش,ROOMS_AMENITIES#DESIGN_FEATURES,positive,1,3
+test,1809,1809:4,سرير,ROOMS#COMFORT,positive,19,23
+test,1809,1809:4,دش,ROOMS_AMENITIES#GENERAL,positive,31,33
+test,1809,1809:4,مرحاض,FACILITIES#DESIGN_FEATURES,positive,35,40
+test,2001,2001:0,فندق,HOTEL#GENERAL,negative,5,9
+test,2001,2001:0,الفندق,HOTEL#QUALITY,negative,21,27
+test,2001,2001:1,امكانيات للتسلية,HOTEL#MISCELLANEOUS,negative,14,30
+test,2001,2001:2,حمام سباحة,FACILITIES#GENERAL,negative,8,18
+test,2001,2001:3,حديقة واحدة,FACILITIES#GENERAL,negative,8,19
+test,2001,2001:4,مستوى الاكل,FOOD_DRINKS#QUALITY,negative,0,11
+test,2001,2001:5,البحر,HOTEL#DESIGN_FEATURES,negative,11,16
+test,2001,2001:5,الشاطئ,FACILITIES#DESIGN_FEATURES,negative,24,30
+test,2001,2001:5,NULL,FACILITIES#CLEANLINESS,negative,0,0
+test,2001,2001:5,NULL,HOTEL#MISCELLANEOUS,negative,0,0
+test,2039,2039:0,NULL,HOTEL#QUALITY,negative,0,0
+test,2039,2039:1,الرسوم,HOTEL#PRICES,negative,0,6
+test,2039,2039:1,NULL,HOTEL#QUALITY,negative,0,0
+test,2039,2039:2,العقار,HOTEL#GENERAL,positive,0,6
+test,2039,2039:2,التدبير المنزلي,HOTEL#MISCELLANEOUS,negative,48,63
+test,2039,2039:2,المأكولات والمشروبات,FOOD_DRINKS#QUALITY,negative,68,88
+test,2039,2039:2,المرافق,FACILITIES#GENERAL,negative,92,99
+test,2039,2039:3,الإفطار,FOOD_DRINKS#QUALITY,negative,4,11
+test,2228,2228:0,NULL,FACILITIES#GENERAL,negative,0,0
+test,2228,2228:1,المنطقة,HOTEL#CLEANLINESS,negative,0,7
+test,2228,2228:1,طاقم العاملين,SERVICE#GENERAL,negative,29,42
+test,2228,2228:2,الموقع,FACILITIES#GENERAL,negative,121,127
+test,2228,2228:2,NULL,HOTEL#PRICES,negative,0,0
+test,2228,2228:2,NULL,HOTEL#QUALITY,negative,0,0
+test,1328,1328:0,NULL,HOTEL#MISCELLANEOUS,negative,0,0
+test,1328,1328:1,الفندق,LOCATION#GENERAL,negative,59,65
+test,1328,1328:1,NULL,HOTEL#PRICES,negative,0,0
+test,1328,1328:2,الغرفة,ROOMS#DESIGN_FEATURES,positive,5,11
+test,1328,1328:2,سرير,ROOMS#COMFORT,positive,19,23
+test,1328,1328:2,تلفاز,ROOMS_AMENITIES#MISCELLANEOUS,negative,30,35
+test,1328,1328:2,الحمام,ROOMS#QUALITY,negative,56,62
+test,1328,1328:2,الحائط,ROOMS_AMENITIES#QUALITY,negative,72,78
+test,1328,1328:2,الحمام,ROOMS_AMENITIES#CLEANLINESS,negative,90,96
+test,1328,1328:2,الفندق,HOTEL#MISCELLANEOUS,negative,144,150
+test,1406,1406:0,NULL,LOCATION#GENERAL,negative,0,0
+test,1406,1406:1,موظفو,SERVICE#GENERAL,negative,160,165
+test,943,943:0,الفندق,HOTEL#GENERAL,positive,10,16
+test,943,943:1,مطعم,FACILITIES#GENERAL,positive,16,20
+test,943,943:2,الغرفة,ROOMS#DESIGN_FEATURES,positive,0,6
+test,943,943:2,إطلالة,LOCATION#GENERAL,positive,25,31
+test,943,943:3,الفندق,LOCATION#GENERAL,negative,18,24
+test,943,943:4,أسعار,FACILITIES#PRICES,negative,0,5
+test,16,16:0,فندق,HOTEL#QUALITY,positive,0,4
+test,16,16:0,القائمين بالاستقبال,SERVICE#GENERAL,positive,116,135
+test,1128,1128:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1128,1128:0,الخدمة,SERVICE#GENERAL,positive,31,37
+test,1128,1128:0,موظفى الاستقبال,SERVICE#GENERAL,positive,113,128
+test,1128,1128:0,القائمين,SERVICE#GENERAL,positive,205,213
+test,1128,1128:1,العاملين فى الاستقبال,SERVICE#GENERAL,positive,84,105
+test,1652,1652:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1652,1652:0,استقبال,SERVICE#GENERAL,positive,57,64
+test,1652,1652:0,حمام السباحة,FACILITIES#GENERAL,positive,90,102
+test,1652,1652:0,فريق العمل,SERVICE#GENERAL,positive,184,194
+test,1652,1652:0,المطاعم,FACILITIES#GENERAL,positive,235,242
+test,2120,2120:0,فراش,ROOMS_AMENITIES#QUALITY,negative,18,22
+test,2120,2120:0,لوسائد,ROOMS_AMENITIES#QUALITY,negative,34,40
+test,2120,2120:0,بالإنترنت,FACILITIES#PRICES,negative,87,96
+test,815,815:0,ارشاد النزلاء,SERVICE#GENERAL,negative,15,28
+test,815,815:1,نظافة الحمامات,FACILITIES#CLEANLINESS,negative,24,38
+test,815,815:2,طاقم الفندق,SERVICE#GENERAL,negative,6,17
+test,815,815:2,عمال الفندق,SERVICE#GENERAL,negative,29,40
+test,22,22:0,إقامة,HOTEL#GENERAL,positive,19,24
+test,22,22:0,الحرم,LOCATION#GENERAL,positive,121,126
+test,22,22:1,المرافق,FACILITIES#MISCELLANEOUS,positive,11,18
+test,22,22:2,موظفي الفندق,SERVICE#GENERAL,positive,23,35
+test,22,22:2,المطاعم,FACILITIES#GENERAL,positive,48,55
+test,22,22:2,المراكز التجارية,FACILITIES#GENERAL,positive,57,73
+test,2052,2052:0,الغرف,ROOMS#GENERAL,positive,0,5
+test,2052,2052:0,الخدمة والاستقبال,SERVICE#GENERAL,negative,15,32
+test,2052,2052:1,الغرفة,ROOMS#GENERAL,positive,2,8
+test,2052,2052:2,الاستقبال,SERVICE#GENERAL,negative,43,52
+test,2052,2052:2,خدمة الغرف,SERVICE#GENERAL,negative,56,66
+test,2052,2052:2,تدبير الغرف,SERVICE#GENERAL,negative,70,81
+test,2052,2052:3,عدد الموظفين,SERVICE#GENERAL,negative,12,24
+test,2052,2052:4,موظف واحد,SERVICE#GENERAL,negative,51,60
+test,676,676:0,فندق,HOTEL#GENERAL,positive,0,4
+test,676,676:0,فندق,HOTEL#GENERAL,positive,10,14
+test,676,676:0,ديكور,FACILITIES#GENERAL,positive,20,25
+test,676,676:0,الإفطار,FOOD_DRINKS#QUALITY,positive,42,49
+test,676,676:0,الأكل,FOOD_DRINKS#QUALITY,positive,58,63
+test,676,676:0,الغرف,ROOMS#COMFORT,positive,79,84
+test,676,676:0,الحمام,ROOMS#GENERAL,positive,93,99
+test,676,676:0,أسعار,FOOD_DRINKS#PRICES,positive,162,167
+test,676,676:0,الفندق,HOTEL#GENERAL,positive,227,233
+test,788,788:0,فندق دار الغفران,HOTEL#GENERAL,positive,0,16
+test,788,788:1,الغرف,ROOMS#GENERAL,positive,1,6
+test,788,788:1,الخدمة,SERVICE#GENERAL,positive,14,20
+test,788,788:1,العاملين بالفندق,HOTEL#MISCELLANEOUS,positive,41,57
+test,788,788:1,الخدمة,SERVICE#GENERAL,positive,66,72
+test,788,788:2,الوجبات,FOOD_DRINKS#QUALITY,positive,1,8
+test,868,868:0,الغرفة,ROOMS#QUALITY,negative,0,6
+test,868,868:0,التكييف,ROOMS_AMENITIES#QUALITY,negative,40,47
+test,868,868:1,الحرم,LOCATION#GENERAL,positive,23,28
+test,868,868:2,بوفيه الافطار,FOOD_DRINKS#QUALITY,positive,6,19
+test,868,868:3,الاستقبال,SERVICE#GENERAL,positive,0,9
+test,868,868:4,NULL,FACILITIES#MISCELLANEOUS,negative,0,0
+test,212,212:0,فندق,HOTEL#CLEANLINESS,negative,0,4
+test,212,212:0,فندق,HOTEL#DESIGN_FEATURES,negative,93,97
+test,212,212:1,موقع,LOCATION#GENERAL,neutral,27,31
+test,212,212:1,فندق,SERVICE#GENERAL,negative,34,38
+test,2272,2272:0,الاقامه,HOTEL#GENERAL,negative,15,22
+test,2272,2272:0,المكان,HOTEL#COMFORT,negative,30,36
+test,2272,2272:0,المكان,HOTEL#COMFORT,negative,94,100
+test,2272,2272:1,اداره الفندق,SERVICE#GENERAL,negative,23,35
+test,2272,2272:2,غرفه,ROOMS#MISCELLANEOUS,negative,26,30
+test,2272,2272:3,مياه,HOTEL#CLEANLINESS,negative,12,16
+test,2272,2272:3,بلاعات,ROOMS_AMENITIES#GENERAL,negative,30,36
+test,2272,2272:3,NULL,ROOMS_AMENITIES#CLEANLINESS,negative,0,0
+test,2272,2272:4,معامله,SERVICE#GENERAL,negative,2,8
+test,2272,2272:4,NULL,HOTEL#COMFORT,negative,0,0
+test,640,640:0,المكان,LOCATION#GENERAL,positive,25,31
+test,640,640:0,غرف,ROOMS#GENERAL,positive,81,84
+test,640,640:0,فريق العمل,SERVICE#GENERAL,positive,144,154
+test,640,640:1,المطاعم,FACILITIES#GENERAL,positive,40,47
+test,640,640:1,المقاهي,FACILITIES#GENERAL,positive,50,57
+test,640,640:1,غرفة السبا,FACILITIES#GENERAL,positive,77,87
+test,504,504:0,فندق,HOTEL#GENERAL,positive,0,4
+test,504,504:0,العاملين,SERVICE#GENERAL,positive,132,140
+test,504,504:0,السعر,HOTEL#PRICES,negative,216,221
+test,430,430:0,فندق,HOTEL#GENERAL,positive,0,4
+test,430,430:0,فندق,HOTEL#GENERAL,positive,27,31
+test,430,430:1,استقبال,SERVICE#GENERAL,positive,0,7
+test,430,430:1,فطور,FOOD_DRINKS#QUALITY,positive,21,25
+test,430,430:2,الطاقم الإداري,SERVICE#GENERAL,positive,2,16
+test,1711,1711:0,المكان,LOCATION#GENERAL,positive,26,32
+test,1711,1711:0,فالطاقم,SERVICE#GENERAL,positive,53,60
+test,1711,1711:0,علاقات العملاء,SERVICE#GENERAL,positive,73,87
+test,1711,1711:1,العاملون,SERVICE#GENERAL,positive,5,13
+test,1711,1711:1,NULL,FACILITIES#CLEANLINESS,positive,0,0
+test,1601,1601:0,المكان,LOCATION#GENERAL,neutral,0,6
+test,1601,1601:0,فندق,HOTEL#GENERAL,positive,66,70
+test,2129,2129:0,الغرف,ROOMS_AMENITIES#GENERAL,negative,0,5
+test,1287,1287:0,المكان,HOTEL#GENERAL,positive,39,45
+test,1287,1287:0,الحفلة,HOTEL#MISCELLANEOUS,positive,59,65
+test,1287,1287:1,المكان,HOTEL#DESIGN_FEATURES,positive,0,6
+test,1287,1287:1,حدائق,FACILITIES#DESIGN_FEATURES,positive,17,22
+test,1287,1287:1,حمام سباحة,FACILITIES#DESIGN_FEATURES,positive,31,41
+test,1287,1287:2,الطاقم,SERVICE#GENERAL,positive,9,15
+test,1437,1437:0,غرف,ROOMS#GENERAL,positive,0,3
+test,1437,1437:0,فريق عمل,SERVICE#GENERAL,negative,13,21
+test,1437,1437:0,الغرف,ROOMS#GENERAL,neutral,35,40
+test,1437,1437:0,فريق العمل,SERVICE#GENERAL,negative,56,66
+test,1437,1437:1,NULL,FOOD_DRINKS#STYLE_OPTIONS,negative,0,0
+test,1437,1437:2,المدير,SERVICE#GENERAL,negative,35,41
+test,1437,1437:2,المغسلة,FACILITIES#QUALITY,negative,100,107
+test,1437,1437:2,سعر,ROOMS#PRICES,negative,161,164
+test,1565,1565:0,فندق,HOTEL#GENERAL,positive,5,9
+test,1565,1565:0,المكان,LOCATION#GENERAL,positive,21,27
+test,1565,1565:0,طقم الاستقبال,SERVICE#GENERAL,positive,58,71
+test,1565,1565:0,خدمة الغرفة,SERVICE#GENERAL,negative,102,113
+test,1565,1565:0,الغرفة,ROOMS#QUALITY,negative,181,187
+test,966,966:0,فندق,HOTEL#GENERAL,neutral,0,4
+test,966,966:1,الفندق,HOTEL#GENERAL,neutral,6,12
+test,966,966:2,موظفي,SERVICE#GENERAL,positive,23,28
+test,966,966:2,فندق,HOTEL#QUALITY,positive,31,35
+test,966,966:2,حجرة,ROOMS#DESIGN_FEATURES,positive,162,166
+test,493,493:0,NULL,HOTEL#GENERAL,positive,0,0
+test,764,764:0,فندق,HOTEL#GENERAL,positive,0,4
+test,764,764:0,NULL,LOCATION#GENERAL,positive,0,0
+test,764,764:1,السوق التجاري,ROOMS_AMENITIES#GENERAL,positive,0,13
+test,764,764:1,المطاعم,FACILITIES#GENERAL,positive,21,28
+test,764,764:2,موقف السيارات,FACILITIES#GENERAL,positive,5,18
+test,1546,1546:0,إقامة,HOTEL#GENERAL,positive,55,60
+test,1546,1546:0,الطعام,FOOD_DRINKS#QUALITY,positive,73,79
+test,238,238:0,الفندق,HOTEL#GENERAL,positive,48,54
+test,238,238:0,موقع,LOCATION#GENERAL,positive,99,103
+test,111,111:0,فندق,HOTEL#GENERAL,neutral,0,4
+test,111,111:0,الفندق,HOTEL#GENERAL,neutral,24,30
+test,111,111:0,اصناف الطعام,FOOD_DRINKS#STYLE_OPTIONS,negative,68,80
+test,111,111:1,الموقع,HOTEL#PRICES,negative,1,7
+test,701,701:0,الخدمات,SERVICE#GENERAL,negative,0,7
+test,701,701:0,تعامل الموظفين,SERVICE#GENERAL,negative,14,28
+test,701,701:1,الحمامات,ROOMS#CLEANLINESS,negative,10,18
+test,701,701:1,شامبو,FACILITIES#MISCELLANEOUS,negative,20,25
+test,701,701:1,صابون,FACILITIES#MISCELLANEOUS,negative,27,32
+test,701,701:1,الغرف,ROOMS#PRICES,negative,42,47
+test,701,701:1,نظام الفندق,HOTEL#GENERAL,negative,98,109
+test,877,877:0,فنادق,HOTEL#GENERAL,negative,13,18
+test,877,877:0,المكيف,ROOMS_AMENITIES#QUALITY,negative,58,64
+test,877,877:1,مفتاح الغرفه,ROOMS#MISCELLANEOUS,negative,47,59
+test,877,877:1,الغرفه,ROOMS#COMFORT,negative,78,84
+test,2032,2032:0,غرفة,ROOMS_AMENITIES#GENERAL,negative,0,4
+test,2032,2032:0,نوافذ,ROOMS#CLEANLINESS,negative,9,14
+test,2032,2032:1,نافذة,ROOMS_AMENITIES#DESIGN_FEATURES,negative,11,16
+test,2032,2032:1,الغرفة,ROOMS#CLEANLINESS,negative,84,90
+test,2032,2032:2,الموظفين,SERVICE#GENERAL,negative,20,28
+test,867,867:0,الحجز,HOTEL#MISCELLANEOUS,positive,8,13
+test,867,867:1,المدير المناوب,SERVICE#GENERAL,positive,8,22
+test,867,867:2,خدمة الغرف,SERVICE#GENERAL,positive,51,61
+test,42,42:0,فندق,HOTEL#GENERAL,positive,0,4
+test,42,42:0,مرافق الفندق,FACILITIES#GENERAL,positive,10,22
+test,42,42:0,مطاعم الفندق,FACILITIES#MISCELLANEOUS,negative,56,68
+test,42,42:1,السكن,FACILITIES#GENERAL,positive,0,5
+test,42,42:1,البحر,LOCATION#GENERAL,positive,146,151
+test,607,607:0,خدمة الغرف,SERVICE#GENERAL,negative,193,203
+test,607,607:1,إدارة,SERVICE#GENERAL,negative,3,8
+test,607,607:1,الفندق,HOTEL#GENERAL,positive,13,19
+test,607,607:1,الإدارة,SERVICE#GENERAL,negative,64,71
+test,1275,1275:0,موقع,LOCATION#GENERAL,positive,34,38
+test,1275,1275:0,NULL,LOCATION#GENERAL,positive,0,0
+test,1275,1275:1,الجودة,HOTEL#QUALITY,positive,37,43
+test,1275,1275:1,بسعر,HOTEL#PRICES,positive,54,58
+test,1275,1275:2,النفق,LOCATION#GENERAL,positive,13,18
+test,1275,1275:2,الخور,LOCATION#GENERAL,positive,20,25
+test,1275,1275:2,الموقع,LOCATION#GENERAL,positive,31,37
+test,1275,1275:2,المطاعم,FACILITIES#GENERAL,positive,57,64
+test,1275,1275:2,المتاجر,FACILITIES#GENERAL,positive,66,73
+test,1275,1275:3,مطعم,FACILITIES#GENERAL,positive,32,36
+test,1628,1628:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1628,1628:0,الفندق,HOTEL#CLEANLINESS,positive,69,75
+test,1628,1628:0,العاملين,SERVICE#GENERAL,positive,95,103
+test,1628,1628:0,موقعه,LOCATION#GENERAL,positive,178,183
+test,1628,1628:0,فندق,HOTEL#GENERAL,positive,275,279
+test,671,671:0,نظام شقق,FACILITIES#GENERAL,positive,0,8
+test,671,671:1,النظافة والحراسة,HOTEL#MISCELLANEOUS,positive,0,16
+test,671,671:1,نهر النيل,LOCATION#GENERAL,positive,53,62
+test,671,671:1,الفندق,HOTEL#GENERAL,positive,119,125
+test,995,995:0,اقامه,HOTEL#GENERAL,positive,0,5
+test,995,995:0,اقامه,HOTEL#GENERAL,positive,28,33
+test,995,995:0,الفندق,LOCATION#GENERAL,positive,65,71
+test,995,995:0,الغرف,HOTEL#DESIGN_FEATURES,positive,108,113
+test,995,995:0,NULL,ROOMS#DESIGN_FEATURES,positive,0,0
+test,995,995:1,الموظفون,SERVICE#GENERAL,positive,25,33
+test,995,995:2,المكان,HOTEL#COMFORT,positive,16,22
+test,1007,1007:0,الفندق,HOTEL#GENERAL,positive,90,96
+test,1007,1007:1,خدمة,SERVICE#GENERAL,positive,22,26
+test,1007,1007:1,غرف,ROOMS#COMFORT,positive,54,57
+test,1007,1007:1,طعام,FOOD_DRINKS#QUALITY,positive,66,70
+test,1007,1007:1,مرافق,FACILITIES#GENERAL,positive,116,121
+test,1007,1007:1,خدمات,SERVICE#GENERAL,positive,131,136
+test,1007,1007:2,الفنادق,HOTEL#GENERAL,positive,8,15
+test,1602,1602:0,الخدمة,SERVICE#GENERAL,positive,75,81
+test,1602,1602:0,موظفين والمشرفين,SERVICE#GENERAL,positive,139,155
+test,1602,1602:0,البرك,FACILITIES#GENERAL,positive,244,249
+test,1602,1602:0,المطعم,FACILITIES#GENERAL,positive,252,258
+test,1602,1602:0,غرف الالعاب,FACILITIES#GENERAL,positive,261,272
+test,1586,1586:0,المكان,ROOMS_AMENITIES#GENERAL,positive,92,98
+test,1586,1586:0,طراز,HOTEL#DESIGN_FEATURES,positive,156,160
+test,1051,1051:0,مكان,LOCATION#GENERAL,positive,0,4
+test,1051,1051:1,حمام سباحة,FACILITIES#GENERAL,positive,0,10
+test,1051,1051:1,صالة طعام,FACILITIES#GENERAL,positive,14,23
+test,1051,1051:2,موظفون,SERVICE#GENERAL,positive,0,6
+test,1051,1051:3,غرف,ROOMS#CLEANLINESS,positive,13,16
+test,1051,1051:3,شرفات,ROOMS_AMENITIES#GENERAL,positive,27,32
+test,730,730:0,ساحات الحرم,LOCATION#GENERAL,positive,24,35
+test,730,730:1,المواقف,FACILITIES#GENERAL,negative,15,22
+test,730,730:2,الساحه وبرج الساعه,LOCATION#GENERAL,positive,43,61
+test,730,730:2,المطاعم,FACILITIES#QUALITY,positive,70,77
+test,730,730:2,الاسواق,FACILITIES#QUALITY,positive,79,86
+test,730,730:2,المحلات التجاريه,FACILITIES#QUALITY,positive,88,104
+test,1364,1364:0,فندق,HOTEL#QUALITY,negative,0,4
+test,1364,1364:1,الغرفة,ROOMS#DESIGN_FEATURES,negative,0,6
+test,1364,1364:2,الفندق,HOTEL#DESIGN_FEATURES,negative,19,25
+test,1364,1364:3,ارضية الغرف,ROOMS#DESIGN_FEATURES,negative,0,11
+test,1364,1364:4,اللوبي,FACILITIES#DESIGN_FEATURES,negative,0,6
+test,1364,1364:5,المواقف,FACILITIES#PRICES,negative,0,7
+test,1364,1364:5,NULL,FACILITIES#MISCELLANEOUS,negative,0,0
+test,849,849:0,الفندق,HOTEL#MISCELLANEOUS,negative,0,6
+test,849,849:1,ادارة الفندق,SERVICE#GENERAL,negative,74,86
+test,849,849:1,NULL,HOTEL#COMFORT,negative,0,0
+test,849,849:2,NULL,HOTEL#COMFORT,negative,0,0
+test,177,177:0,فندق,HOTEL#GENERAL,positive,14,18
+test,177,177:0,مشهد البحر,LOCATION#GENERAL,positive,193,203
+test,373,373:0,موقع,LOCATION#GENERAL,positive,16,20
+test,373,373:0,الغرف,ROOMS#CLEANLINESS,positive,58,63
+test,373,373:0,الخدمة,SERVICE#GENERAL,positive,94,100
+test,373,373:0,طقم الريسيبشن,SERVICE#GENERAL,positive,134,147
+test,373,373:0,الفطار,FOOD_DRINKS#QUALITY,neutral,157,163
+test,373,373:0,الفندق,LOCATION#GENERAL,positive,21,27
+test,1115,1115:0,فندق,HOTEL#GENERAL,negative,0,4
+test,1115,1115:0,موظف,SERVICE#GENERAL,negative,57,61
+test,1115,1115:1,الموظفين,SERVICE#GENERAL,negative,81,89
+test,1567,1567:0,قصر,HOTEL#GENERAL,positive,0,3
+test,1567,1567:0,الفندق,HOTEL#GENERAL,neutral,111,117
+test,1567,1567:0,الغرف,ROOMS#MISCELLANEOUS,positive,123,128
+test,1567,1567:0,التكييف,ROOMS_AMENITIES#GENERAL,neutral,144,151
+test,1567,1567:0,الإفطار,FOOD_DRINKS#QUALITY,neutral,159,166
+test,1567,1567:1,منتجع,HOTEL#GENERAL,positive,8,13
+test,1567,1567:1,مكان,LOCATION#GENERAL,positive,88,92
+test,1347,1347:0,NULL,HOTEL#GENERAL,neutral,0,0
+test,1347,1347:1,الغرفة,ROOMS#PRICES,positive,9,15
+test,1347,1347:1,NULL,ROOMS#DESIGN_FEATURES,positive,0,0
+test,1347,1347:2,حمام السباحة,FACILITIES#GENERAL,neutral,7,19
+test,1347,1347:2,الإفطار,FOOD_DRINKS#QUALITY,neutral,21,28
+test,1347,1347:3,الخدمة,SERVICE#GENERAL,negative,0,6
+test,1514,1514:0,غرف,ROOMS#GENERAL,neutral,187,190
+test,1514,1514:0,الطعام,FOOD_DRINKS#QUALITY,neutral,192,198
+test,1514,1514:0,الخدمة,SERVICE#GENERAL,neutral,206,212
+test,703,703:0,فندق سويس هوتيل,LOCATION#GENERAL,positive,16,31
+test,703,703:1,الغرف,ROOMS#DESIGN_FEATURES,positive,15,20
+test,703,703:1,خدمات الاستقبال,SERVICE#GENERAL,positive,65,80
+test,703,703:1,فريق الاستقبال,SERVICE#GENERAL,positive,84,98
+test,1355,1355:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1355,1355:0,غرفة,ROOMS#DESIGN_FEATURES,positive,11,15
+test,1355,1355:1,الغرف,ROOMS#DESIGN_FEATURES,positive,12,17
+test,1355,1355:1,الحمام,ROOMS_AMENITIES#DESIGN_FEATURES,positive,46,52
+test,1355,1355:2,الطاقم,SERVICE#GENERAL,positive,0,6
+test,1355,1355:3,مركز المدينة,LOCATION#GENERAL,positive,10,22
+test,1355,1355:4,منطقة البهو و الاستقبال,FACILITIES#DESIGN_FEATURES,negative,16,39
+test,1355,1355:5,القنوات التلفزيونية,ROOMS_AMENITIES#MISCELLANEOUS,negative,20,39
+test,1046,1046:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1046,1046:0,فندق,HOTEL#COMFORT,positive,10,14
+test,1046,1046:1,الفندق,HOTEL#COMFORT,positive,4,10
+test,1046,1046:1,المسجد النبوي الشريف,LOCATION#GENERAL,positive,41,61
+test,1046,1046:2,الطعام,FOOD_DRINKS#QUALITY,positive,4,10
+test,1046,1046:2,الموظفون,SERVICE#GENERAL,positive,23,31
+test,1046,1046:3,NULL,ROOMS_AMENITIES#GENERAL,negative,0,0
+test,1046,1046:4,خدمة الواي فاي,FACILITIES#MISCELLANEOUS,positive,43,57
+test,774,774:0,الفنادق,HOTEL#GENERAL,positive,18,25
+test,774,774:0,الخدمة,SERVICE#GENERAL,positive,88,94
+test,774,774:0,نادي للأطفال,FACILITIES#GENERAL,positive,115,127
+test,774,774:1,الموظفين,SERVICE#GENERAL,positive,8,16
+test,203,203:0,الموقع,LOCATION#GENERAL,positive,0,6
+test,203,203:0,موقع,LOCATION#GENERAL,positive,41,45
+test,203,203:1,التراس,ROOMS_AMENITIES#GENERAL,positive,0,6
+test,203,203:1,الطاقم,SERVICE#GENERAL,positive,18,24
+test,203,203:1,الفندق,LOCATION#GENERAL,positive,51,57
+test,1223,1223:0,مكان,LOCATION#GENERAL,positive,5,9
+test,1223,1223:0,النظافة,HOTEL#CLEANLINESS,positive,39,46
+test,1223,1223:0,النظام,HOTEL#COMFORT,positive,48,54
+test,1223,1223:0,الطعام,FOOD_DRINKS#QUALITY,positive,56,62
+test,1223,1223:0,التعامل,SERVICE#GENERAL,positive,70,77
+test,1223,1223:1,بشاطئ,FACILITIES#GENERAL,positive,10,15
+test,1223,1223:1,النظافة,FACILITIES#CLEANLINESS,positive,32,39
+test,1223,1223:1,NULL,FACILITIES#COMFORT,positive,0,0
+test,1223,1223:2,غرف,ROOMS#GENERAL,positive,17,20
+test,1223,1223:2,NULL,FOOD_DRINKS#MISCELLANEOUS,positive,0,0
+test,1223,1223:3,موقع,LOCATION#GENERAL,positive,7,11
+test,1931,1931:0,فندق,HOTEL#GENERAL,negative,0,4
+test,1931,1931:1,فندق,HOTEL#GENERAL,negative,0,4
+test,1931,1931:1,اثاث,ROOMS#QUALITY,negative,15,19
+test,1931,1931:1,مرافق,FACILITIES#DESIGN_FEATURES,negative,43,48
+test,1931,1931:2,الأكل,FOOD_DRINKS#QUALITY,negative,1,6
+test,1931,1931:2,معاملة,SERVICE#GENERAL,positive,12,18
+test,1931,1931:2,مرافقه,FACILITIES#DESIGN_FEATURES,negative,58,64
+test,1931,1931:3,الاثاث,ROOMS#QUALITY,negative,0,6
+test,1931,1931:3,لفندق,HOTEL#QUALITY,negative,27,32
+test,1931,1931:3,الطعام,FOOD_DRINKS#QUALITY,negative,43,49
+test,1118,1118:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1118,1118:0,موقع,LOCATION#GENERAL,positive,64,68
+test,1118,1118:0,خدمة,SERVICE#GENERAL,positive,14,18
+test,1118,1118:1,استقبال,SERVICE#GENERAL,positive,0,7
+test,1118,1118:2,غرف,ROOMS#GENERAL,positive,0,3
+test,1118,1118:2,بوفيه إفطار,FOOD_DRINKS#QUALITY,positive,54,65
+test,886,886:0,الفندق,HOTEL#CLEANLINESS,positive,24,30
+test,886,886:0,موقع,LOCATION#GENERAL,positive,37,41
+test,886,886:1,الفطور,FOOD_DRINKS#STYLE_OPTIONS,positive,1,7
+test,886,886:2,المصاعد,FACILITIES#DESIGN_FEATURES,negative,44,51
+test,886,886:3,السعر,HOTEL#PRICES,neutral,0,5
+test,1509,1509:0,الموظف,SERVICE#GENERAL,positive,0,6
+test,1432,1432:0,السعر,HOTEL#PRICES,negative,6,11
+test,1432,1432:0,الموقع,LOCATION#GENERAL,neutral,130,136
+test,2017,2017:0,طاقم العمل,SERVICE#GENERAL,negative,96,106
+test,2017,2017:1,الغرفة,ROOMS#CLEANLINESS,negative,7,13
+test,2017,2017:2,الشرفة,ROOMS_AMENITIES#GENERAL,negative,27,33
+test,2017,2017:3,الفندق,HOTEL#COMFORT,negative,19,25
+test,1714,1714:0,فندق,HOTEL#QUALITY,positive,6,10
+test,1714,1714:0,الحديقة,FACILITIES#GENERAL,positive,86,93
+test,1714,1714:1,غرفتي,ROOMS#DESIGN_FEATURES,positive,35,40
+test,1714,1714:1,الشاطىء,FACILITIES#MISCELLANEOUS,positive,103,110
+test,1714,1714:2,العاملين,SERVICE#GENERAL,positive,21,29
+test,1714,1714:2,الفندق,HOTEL#GENERAL,positive,76,82
+test,583,583:0,فندق,HOTEL#GENERAL,positive,0,4
+test,583,583:1,الاقامه,HOTEL#GENERAL,positive,0,7
+test,583,583:1,خدمه الغرف,SERVICE#GENERAL,positive,51,61
+test,914,914:0,الطاقم,SERVICE#GENERAL,negative,27,33
+test,914,914:1,الحمام,FACILITIES#CLEANLINESS,negative,0,6
+test,914,914:1,الدش,FACILITIES#MISCELLANEOUS,negative,23,27
+test,914,914:2,الطاقم,SERVICE#GENERAL,negative,0,6
+test,914,914:2,الإفطار,FOOD_DRINKS#QUALITY,negative,43,50
+test,914,914:2,الغرفة,ROOMS#QUALITY,negative,101,107
+test,914,914:3,NULL,HOTEL#GENERAL,negative,0,0
+test,1005,1005:0,الخدمه,SERVICE#GENERAL,positive,106,112
+test,1005,1005:1,حمام السباحه,FACILITIES#MISCELLANEOUS,positive,6,18
+test,1005,1005:1,الشاطى,FACILITIES#MISCELLANEOUS,positive,20,26
+test,1005,1005:1,الغرف,ROOMS#GENERAL,positive,28,33
+test,1005,1005:1,موظفين,SERVICE#GENERAL,positive,43,49
+test,1639,1639:0,الموقع,LOCATION#GENERAL,positive,27,33
+test,1639,1639:0,الغرف,ROOMS#CLEANLINESS,positive,135,140
+test,1639,1639:0,البحر,LOCATION#GENERAL,positive,198,203
+test,1639,1639:0,الاستقبال,SERVICE#GENERAL,positive,205,214
+test,780,780:1,الفندق,HOTEL#GENERAL,positive,2,8
+test,780,780:2,مطعم,FACILITIES#GENERAL,positive,6,10
+test,780,780:3,الخدمات,SERVICE#GENERAL,positive,5,12
+test,780,780:3,انترنت,FACILITIES#GENERAL,positive,37,43
+test,780,780:3,الكعبة,LOCATION#GENERAL,positive,57,63
+test,780,780:3,مواقف سيارات,FACILITIES#GENERAL,positive,66,78
+test,1689,1689:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1689,1689:0,NULL,HOTEL#GENERAL,positive,0,0
+test,1689,1689:1,مسابح,FACILITIES#GENERAL,positive,23,28
+test,1689,1689:1,المطاعم,FACILITIES#MISCELLANEOUS,positive,53,60
+test,1689,1689:1,المأكولات,FOOD_DRINKS#STYLE_OPTIONS,positive,62,71
+test,1689,1689:1,الفنادق,HOTEL#QUALITY,positive,84,91
+test,1689,1689:2,حسن الضيافة,SERVICE#GENERAL,positive,22,33
+test,1689,1689:2,الاستقبال,SERVICE#GENERAL,positive,35,44
+test,1689,1689:2,طاقم الاستقبال,SERVICE#GENERAL,positive,48,62
+test,1583,1583:0,غرف,ROOMS#GENERAL,negative,28,31
+test,1583,1583:0,بوفيه الطعام,FOOD_DRINKS#QUALITY,negative,93,105
+test,1583,1583:0,طاقم عمل,SERVICE#GENERAL,negative,149,157
+test,1593,1593:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1593,1593:0,الطعام والمشروبات,FOOD_DRINKS#QUALITY,positive,11,28
+test,1593,1593:0,مكان,LOCATION#GENERAL,positive,57,61
+test,1593,1593:0,الموظفون,SERVICE#GENERAL,positive,96,104
+test,1593,1593:0,النادلة,SERVICE#GENERAL,positive,30,37
+test,1593,1593:0,السعر,HOTEL#PRICES,neutral,183,188
+test,1518,1518:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1518,1518:0,طاقم ,SERVICE#GENERAL,positive,19,24
+test,1518,1518:0,فندق,HOTEL#GENERAL,positive,39,43
+test,1518,1518:0,الاكل,FOOD_DRINKS#STYLE_OPTIONS,positive,71,76
+test,1518,1518:1,الموظفين,SERVICE#GENERAL,positive,110,118
+test,837,837:0,الفندق,HOTEL#COMFORT,positive,0,6
+test,837,837:0,العاملين,SERVICE#GENERAL,positive,27,35
+test,837,837:0,النظافة,HOTEL#CLEANLINESS,positive,47,54
+test,837,837:1,الافطار,FOOD_DRINKS#STYLE_OPTIONS,positive,13,20
+test,837,837:2,المطعم,FACILITIES#DESIGN_FEATURES,positive,5,11
+test,837,837:2,الخدمة,SERVICE#GENERAL,positive,51,57
+test,837,837:2,البوفيه,FOOD_DRINKS#QUALITY,positive,72,79
+test,837,837:3,الفندق,HOTEL#GENERAL,positive,70,76
+test,1777,1777:0,المطعم,FACILITIES#DESIGN_FEATURES,positive,54,60
+test,1777,1777:0,وجبة,FOOD_DRINKS#QUALITY,positive,82,86
+test,1777,1777:0,رؤية,LOCATION#GENERAL,positive,94,98
+test,1777,1777:1,الموظفين,SERVICE#GENERAL,positive,1,9
+test,1777,1777:2,موقع,LOCATION#GENERAL,positive,0,4
+test,1777,1777:2,اقامتى,HOTEL#GENERAL,positive,105,111
+test,1777,1777:2,حمامات,ROOMS#GENERAL,positive,135,141
+test,2275,2275:0,فندق,HOTEL#GENERAL,negative,0,4
+test,2275,2275:1,فندق,HOTEL#GENERAL,negative,31,35
+test,2275,2275:2,منظر الفندق,HOTEL#DESIGN_FEATURES,negative,71,82
+test,2275,2275:3,الاستقبال,FACILITIES#DESIGN_FEATURES,negative,0,9
+test,2275,2275:3,الأرض,HOTEL#CLEANLINESS,negative,26,31
+test,2275,2275:3,السجاجيد,HOTEL#CLEANLINESS,negative,46,54
+test,2275,2275:3,الاستقبال,SERVICE#GENERAL,negative,77,86
+test,2275,2275:4,فندق,HOTEL#QUALITY,negative,72,76
+test,2275,2275:4,الفندق,HOTEL#GENERAL,negative,144,150
+test,75,75:0,الفندق,HOTEL#GENERAL,positive,48,54
+test,75,75:0,الطاقم,SERVICE#GENERAL,positive,85,91
+test,92,92:0,الفندق,HOTEL#DESIGN_FEATURES,positive,67,73
+test,92,92:0,الشاطئ,LOCATION#GENERAL,positive,129,135
+test,678,678:0,فندق,HOTEL#GENERAL,neutral,0,4
+test,678,678:0,الفندق,HOTEL#GENERAL,neutral,13,19
+test,678,678:0,خدمات,SERVICE#GENERAL,neutral,25,30
+test,678,678:0,طاقم العاملين,SERVICE#GENERAL,positive,37,50
+test,500,500:0,مكان,HOTEL#CLEANLINESS,positive,16,20
+test,500,500:0,موقع,LOCATION#GENERAL,positive,55,59
+test,500,500:1,الغرف,ROOMS#DESIGN_FEATURES,neutral,0,5
+test,500,500:2,الخدمة,SERVICE#GENERAL,positive,0,6
+test,1969,1969:0,احترام للنزيل,SERVICE#GENERAL,negative,20,33
+test,1969,1969:1,النظافه,HOTEL#CLEANLINESS,negative,0,7
+test,1969,1969:2,NULL,HOTEL#GENERAL,negative,0,0
+test,1969,1969:2,NULL,HOTEL#PRICES,negative,0,0
+test,1969,1969:3,الاداره,SERVICE#GENERAL,negative,0,7
+test,1969,1969:4,المنشأه,HOTEL#QUALITY,negative,90,97
+test,1413,1413:0,NULL,LOCATION#GENERAL,positive,0,0
+test,1413,1413:1,NULL,SERVICE#GENERAL,positive,0,0
+test,235,235:0,موقع,LOCATION#GENERAL,positive,0,4
+test,235,235:0,طاقم عمل,SERVICE#GENERAL,neutral,116,124
+test,235,235:0,مطاعم,FACILITIES#DESIGN_FEATURES,positive,131,136
+test,235,235:1,غرف,ROOMS#DESIGN_FEATURES,positive,1,4
+test,235,235:1,حمام سباحة,FACILITIES#GENERAL,positive,32,42
+test,235,235:2,الاستقبال,SERVICE#GENERAL,positive,13,22
+test,819,819:0,مرافق الفندق,FACILITIES#GENERAL,positive,0,12
+test,819,819:0,مفارش السرير,ROOMS_AMENITIES#QUALITY,negative,73,85
+test,819,819:0,الخدمه,SERVICE#GENERAL,negative,91,97
+test,819,819:1,الطعام,FOOD_DRINKS#QUALITY,negative,9,15
+test,819,819:2,الحمام,ROOMS#QUALITY,negative,30,36
+test,819,819:3,NULL,HOTEL#QUALITY,negative,0,0
+test,1388,1388:0,مدير,SERVICE#GENERAL,negative,30,34
+test,1388,1388:0,تكييف,ROOMS_AMENITIES#QUALITY,negative,130,135
+test,1388,1388:1,مشروبات,FOOD_DRINKS#QUALITY,positive,0,7
+test,1388,1388:1,المدي,SERVICE#GENERAL,negative,14,19
+test,1388,1388:1,الخدم,SERVICE#GENERAL,positive,118,123
+test,416,416:0,الفندق,HOTEL#GENERAL,negative,15,21
+test,416,416:0,المكيف,ROOMS_AMENITIES#QUALITY,negative,93,99
+test,416,416:0,قفل باب الحمام,ROOMS_AMENITIES#QUALITY,negative,111,125
+test,416,416:0,شباك النافذه,ROOMS_AMENITIES#QUALITY,negative,153,165
+test,416,416:1,الاسواق,LOCATION#GENERAL,positive,37,44
+test,416,416:1,سيارات الاجره,SERVICE#GENERAL,neutral,45,58
+test,416,416:1,موظفي الاستقبال,SERVICE#GENERAL,neutral,99,114
+test,1626,1626:0,الطعام,FOOD_DRINKS#QUALITY,negative,36,42
+test,1626,1626:0,الغرفة,ROOMS#CLEANLINESS,negative,63,69
+test,1626,1626:0,الخدمة,SERVICE#GENERAL,negative,71,77
+test,1626,1626:1,المديرون,SERVICE#GENERAL,negative,0,8
+test,1626,1626:2,البحر,FACILITIES#GENERAL,neutral,25,30
+test,1626,1626:2,الحديقة,FACILITIES#GENERAL,neutral,46,53
+test,1227,1227:0,مكان,LOCATION#GENERAL,positive,0,4
+test,1227,1227:1,معبد الأقصر,LOCATION#GENERAL,positive,63,74
+test,1227,1227:1,المطار,LOCATION#GENERAL,positive,90,96
+test,1227,1227:1,محطة القطار,LOCATION#GENERAL,positive,98,109
+test,1227,1227:1,NULL,LOCATION#GENERAL,positive,0,0
+test,1227,1227:2,الموظفين,SERVICE#GENERAL,positive,6,14
+test,1227,1227:3,NULL,FOOD_DRINKS#QUALITY,positive,0,0
+test,1227,1227:3,NULL,FOOD_DRINKS#PRICES,positive,0,0
+test,1227,1227:4,للإقامة,HOTEL#PRICES,positive,18,25
+test,2286,2286:0,غرف,ROOMS#GENERAL,negative,0,3
+test,2286,2286:0,خدمة,SERVICE#GENERAL,negative,10,14
+test,2286,2286:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2286,2286:1,شاطئ كوباكابانا,LOCATION#GENERAL,positive,51,66
+test,2286,2286:2,الفندق,HOTEL#GENERAL,negative,26,32
+test,2286,2286:3,الموظفون,SERVICE#GENERAL,negative,0,8
+test,2286,2286:4,سريراً,ROOMS_AMENITIES#DESIGN_FEATURES,negative,16,22
+test,2286,2286:4,ملاءات السرير,ROOMS_AMENITIES#GENERAL,negative,101,114
+test,2286,2286:5,الإنترنت,FACILITIES#GENERAL,negative,0,8
+test,2286,2286:6,منطقة تناول الطعام,FACILITIES#MISCELLANEOUS,negative,0,18
+test,693,693:0,فندق,HOTEL#GENERAL,positive,0,4
+test,693,693:0,فندق,HOTEL#GENERAL,neutral,39,43
+test,693,693:0,الموقع,LOCATION#GENERAL,positive,84,90
+test,693,693:0,المسبح,FACILITIES#GENERAL,positive,145,151
+test,693,693:1,غرف,ROOMS#DESIGN_FEATURES,positive,10,13
+test,693,693:1,الطعام,FOOD_DRINKS#QUALITY,neutral,43,49
+test,693,693:1,خدمة الغرف,SERVICE#GENERAL,neutral,63,73
+test,2119,2119:0,غرفة,ROOMS#CLEANLINESS,positive,17,21
+test,2119,2119:0,فطورهم,FOOD_DRINKS#QUALITY,negative,67,73
+test,2119,2119:0,النت,FACILITIES#QUALITY,negative,100,104
+test,2246,2246:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2246,2246:1,ضجيج السيارات,HOTEL#COMFORT,negative,10,23
+test,2246,2246:2,الفندق,HOTEL#GENERAL,negative,4,10
+test,2246,2246:3,الغرفة,ROOMS#CLEANLINESS,negative,1,7
+test,2246,2246:4,الشرفة,FACILITIES#CLEANLINESS,negative,1,7
+test,2246,2246:5,حمام السباحة,FACILITIES#DESIGN_FEATURES,negative,0,12
+test,2246,2246:5,NULL,FACILITIES#CLEANLINESS,negative,0,0
+test,2246,2246:6,الديسكو,FACILITIES#COMFORT,negative,1,8
+test,2246,2246:7,العاملون,SERVICE#GENERAL,positive,0,8
+test,2246,2246:8,الطعام,FOOD_DRINKS#QUALITY,neutral,1,7
+test,2246,2246:9,الأهرامات,LOCATION#GENERAL,positive,52,61
+test,2246,2246:9,NULL,HOTEL#GENERAL,negative,0,0
+test,1623,1623:0,الموظفون,SERVICE#GENERAL,positive,61,69
+test,1623,1623:1,NULL,HOTEL#CLEANLINESS,positive,0,0
+test,1762,1762:0,ضيافة,SERVICE#GENERAL,positive,0,5
+test,1762,1762:0,غرف,ROOMS#PRICES,positive,13,16
+test,1762,1762:1,مكان,LOCATION#GENERAL,positive,0,4
+test,1762,1762:1,الغرف,ROOMS#GENERAL,positive,42,47
+test,1762,1762:1,أسعارها,ROOMS#PRICES,positive,62,69
+test,1762,1762:1,الطاقم,SERVICE#GENERAL,positive,81,87
+test,1762,1762:2,غرف,ROOMS#GENERAL,positive,36,39
+test,1762,1762:2,مكان,LOCATION#GENERAL,positive,126,130
+test,1743,1743:0,فندقاً,HOTEL#QUALITY,positive,8,14
+test,1743,1743:0,الحرم,LOCATION#GENERAL,positive,46,51
+test,1743,1743:0,غرفة,ROOMS#DESIGN_FEATURES,positive,54,58
+test,1743,1743:0,طعامٌ,FOOD_DRINKS#QUALITY,positive,66,71
+test,1743,1743:1,كفندق,HOTEL#QUALITY,positive,10,15
+test,1743,1743:1,الحرم,LOCATION#GENERAL,positive,36,41
+test,1743,1743:1,الغرفة,ROOMS#DESIGN_FEATURES,positive,54,60
+test,1743,1743:1,موقفٌ للسيارات,FACILITIES#GENERAL,positive,86,100
+test,1743,1743:2,طعامُ,FOOD_DRINKS#QUALITY,positive,0,5
+test,1743,1743:2,السعر,FOOD_DRINKS#PRICES,positive,18,23
+test,1743,1743:2,طعامٌ,FOOD_DRINKS#STYLE_OPTIONS,positive,87,92
+test,1288,1288:0,الفندق,HOTEL#GENERAL,positive,9,15
+test,1288,1288:0,الطعام,FOOD_DRINKS#QUALITY,positive,28,34
+test,1288,1288:0,الموظفون,SERVICE#GENERAL,positive,43,51
+test,1288,1288:1,المكيف,ROOMS_AMENITIES#MISCELLANEOUS,positive,27,33
+test,1288,1288:1,المناشف,ROOMS_AMENITIES#MISCELLANEOUS,positive,51,58
+test,1136,1136:0,المكان,LOCATION#GENERAL,positive,62,68
+test,1136,1136:0,الغرف,ROOMS#GENERAL,positive,214,219
+test,1136,1136:0,التعامل,SERVICE#GENERAL,positive,236,243
+test,2232,2232:0,NULL,HOTEL#PRICES,negative,0,0
+test,2232,2232:1,النادل,SERVICE#GENERAL,negative,8,14
+test,2232,2232:1,NULL,HOTEL#PRICES,negative,0,0
+test,2232,2232:2,مسبح الفندق,FACILITIES#CLEANLINESS,negative,7,18
+test,2232,2232:3,ماء,SERVICE#GENERAL,negative,65,68
+test,2232,2232:3,NULL,FACILITIES#QUALITY,negative,0,0
+test,410,410:0,خدمات,SERVICE#GENERAL,positive,5,10
+test,410,410:1,فندق,HOTEL#GENERAL,positive,0,4
+test,410,410:1,حمام سباحة,FACILITIES#GENERAL,positive,17,27
+test,410,410:1,فريق العمل,SERVICE#GENERAL,positive,37,47
+test,410,410:2,الفندق,HOTEL#GENERAL,positive,77,83
+test,1435,1435:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1435,1435:0,مطعم البوفيه,FACILITIES#DESIGN_FEATURES,positive,55,67
+test,1435,1435:0,المسابح,FACILITIES#DESIGN_FEATURES,positive,121,128
+test,1435,1435:0,الغرف,ROOMS#GENERAL,neutral,267,272
+test,2184,2184:0,نزل,HOTEL#GENERAL,negative,5,8
+test,2184,2184:0,غرفة,ROOMS#PRICES,negative,98,102
+test,2184,2184:1,الواي فاي,FACILITIES#GENERAL,positive,23,32
+test,2184,2184:1,NULL,SERVICE#GENERAL,negative,0,0
+test,2184,2184:2,الكمبيوتر,ROOMS_AMENITIES#QUALITY,negative,23,32
+test,2184,2184:3,الغرفة,ROOMS#DESIGN_FEATURES,negative,0,6
+test,2184,2184:4,المطبخ,FACILITIES#DESIGN_FEATURES,negative,4,10
+test,2184,2184:4,طباخ,SERVICE#GENERAL,negative,47,51
+test,2184,2184:4,موقد,FACILITIES#GENERAL,negative,55,59
+test,2184,2184:4,كؤوس,FACILITIES#MISCELLANEOUS,negative,75,79
+test,2184,2184:4,أدوات,FACILITIES#GENERAL,negative,90,95
+test,2184,2184:4,الحوض,FACILITIES#GENERAL,positive,97,102
+test,853,853:0,مواقف,FACILITIES#QUALITY,negative,9,14
+test,853,853:0,الغرفة,ROOMS#QUALITY,negative,68,74
+test,853,853:1,NULL,FACILITIES#QUALITY,negative,0,0
+test,853,853:2,الحمام,FACILITIES#QUALITY,negative,0,6
+test,853,853:3,موظف النظافه,SERVICE#GENERAL,negative,0,12
+test,2163,2163:0,فندق,HOTEL#PRICES,negative,41,45
+test,2163,2163:0,NULL,HOTEL#QUALITY,negative,0,0
+test,2163,2163:1,الفندق,HOTEL#QUALITY,negative,0,6
+test,2163,2163:1,الحمامات,ROOMS#CLEANLINESS,negative,62,70
+test,2163,2163:1,الملاءات,ROOMS_AMENITIES#CLEANLINESS,negative,79,87
+test,2163,2163:1,المكان,ROOMS_AMENITIES#CLEANLINESS,negative,116,122
+test,2163,2163:1,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,2163,2163:2,ردهة,FACILITIES#GENERAL,negative,18,22
+test,2163,2163:2,الغرفة,ROOMS#GENERAL,negative,45,51
+test,2163,2163:2,NULL,HOTEL#GENERAL,negative,0,0
+test,2163,2163:3,المنتجع,FACILITIES#PRICES,negative,28,35
+test,2163,2163:3,بطاقة الائتمان,ROOMS_AMENITIES#PRICES,negative,53,67
+test,1157,1157:0,مكان,LOCATION#GENERAL,positive,13,17
+test,1157,1157:0,ديكور,FACILITIES#DESIGN_FEATURES,positive,44,49
+test,1061,1061:0,NULL,HOTEL#GENERAL,positive,0,0
+test,1061,1061:1,فندق,HOTEL#GENERAL,positive,7,11
+test,1061,1061:2,المياه,FACILITIES#GENERAL,negative,8,14
+test,1061,1061:3,NULL,HOTEL#GENERAL,positive,0,0
+test,1061,1061:4,مدرسة أوركا,LOCATION#GENERAL,positive,5,16
+test,905,905:0,المكان,LOCATION#GENERAL,positive,0,6
+test,905,905:0,اثاثه,ROOMS_AMENITIES#QUALITY,positive,13,18
+test,905,905:0,قيمته,HOTEL#PRICES,negative,46,51
+test,905,905:1,الاطلالة,LOCATION#GENERAL,negative,5,13
+test,905,905:1,الحمام,FACILITIES#QUALITY,negative,42,48
+test,905,905:2,المشروبات المجانية,FOOD_DRINKS#QUALITY,negative,0,18
+test,2108,2108:0,خدمة,SERVICE#GENERAL,negative,0,4
+test,2108,2108:0,الفندق,HOTEL#CLEANLINESS,negative,44,50
+test,2108,2108:0,طاقم العاملين,SERVICE#GENERAL,negative,149,162
+test,1442,1442:0,الفندق,HOTEL#GENERAL,positive,52,58
+test,1442,1442:0,الفندق,LOCATION#GENERAL,positive,76,82
+test,1442,1442:0,الغرف,ROOMS#DESIGN_FEATURES,positive,134,139
+test,1442,1442:1,NULL,LOCATION#GENERAL,positive,0,0
+test,1186,1186:0,إقامة,HOTEL#GENERAL,positive,0,5
+test,1186,1186:0,الفندق,HOTEL#GENERAL,positive,47,53
+test,1186,1186:0,العاملين,SERVICE#GENERAL,positive,182,190
+test,2045,2045:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2045,2045:1,الفندق,HOTEL#QUALITY,negative,4,10
+test,2045,2045:1,NULL,HOTEL#PRICES,negative,0,0
+test,2045,2045:2,موقع,LOCATION#GENERAL,positive,3,7
+test,2045,2045:3,NULL,HOTEL#GENERAL,negative,0,0
+test,1691,1691:0,الفندق,HOTEL#GENERAL,positive,16,22
+test,1691,1691:0,NULL,HOTEL#COMFORT,positive,0,0
+test,1691,1691:1,موظفو الاستقبال,SERVICE#GENERAL,positive,0,15
+test,1691,1691:1,الأدب,SERVICE#GENERAL,positive,31,36
+test,1691,1691:1,التعاون,SERVICE#GENERAL,positive,38,45
+test,1691,1691:1,خدمة الدور الثالث,SERVICE#GENERAL,positive,92,109
+test,1691,1691:2,الطعام,FOOD_DRINKS#QUALITY,positive,0,6
+test,2199,2199:0,الاستقبال,SERVICE#GENERAL,negative,6,15
+test,2199,2199:1,الغرفة,ROOMS#GENERAL,negative,56,62
+test,2199,2199:1,غرفه,ROOMS#GENERAL,negative,98,102
+test,2199,2199:2,تعامل,SERVICE#GENERAL,negative,0,5
+test,1966,1966:0,ناد,FACILITIES#COMFORT,negative,0,3
+test,1966,1966:1,الفندق,HOTEL#GENERAL,neutral,8,14
+test,1966,1966:2,النادي الليلي,FACILITIES#COMFORT,negative,5,18
+test,1233,1233:0,NULL,HOTEL#GENERAL,positive,0,0
+test,1233,1233:1,الضيافة,SERVICE#GENERAL,positive,9,16
+test,1233,1233:1,الفندق,HOTEL#QUALITY,positive,22,28
+test,1233,1233:2,المرافق,FACILITIES#GENERAL,positive,30,37
+test,1233,1233:2,الضيافة,SERVICE#GENERAL,positive,39,46
+test,1233,1233:2,التسهيلات,SERVICE#GENERAL,positive,48,57
+test,1233,1233:2,المطاعم,FACILITIES#GENERAL,positive,59,66
+test,1233,1233:2,النظافة,HOTEL#CLEANLINESS,positive,68,75
+test,1233,1233:2,المعاملة,SERVICE#GENERAL,positive,77,85
+test,1233,1233:2,الخدمة,SERVICE#GENERAL,positive,92,98
+test,1233,1233:3,المطل,LOCATION#GENERAL,positive,37,42
+test,1233,1233:3,المأكولات,FOOD_DRINKS#QUALITY,positive,65,74
+test,1233,1233:3,المشروبات,FOOD_DRINKS#QUALITY,positive,76,85
+test,1233,1233:4,الاستضافة,SERVICE#GENERAL,positive,24,33
+test,85,85:0,الإقامة,HOTEL#GENERAL,positive,0,7
+test,85,85:0,الموظفين,SERVICE#GENERAL,positive,58,66
+test,85,85:0,الغرف,ROOMS#DESIGN_FEATURES,positive,84,89
+test,85,85:1,الخدمة,SERVICE#GENERAL,positive,0,6
+test,85,85:1,النظافة,HOTEL#CLEANLINESS,positive,14,21
+test,85,85:1,خدمة الانترنت,FACILITIES#GENERAL,positive,29,42
+test,85,85:2,وجبة الإفطار والعشاء ,FOOD_DRINKS#STYLE_OPTIONS,positive,0,21
+test,85,85:2,خدمة التوصيل,SERVICE#GENERAL,positive,28,40
+test,85,85:2,الموقع,LOCATION#GENERAL,positive,76,82
+test,674,674:0,إقامة,HOTEL#GENERAL,positive,0,5
+test,674,674:0,الإفطار,FOOD_DRINKS#PRICES,positive,97,104
+test,674,674:0,فندق,HOTEL#CLEANLINESS,positive,153,157
+test,674,674:0,الإدارة,SERVICE#GENERAL,positive,202,209
+test,674,674:1,المترو,LOCATION#GENERAL,positive,22,28
+test,674,674:1,إقامة,HOTEL#GENERAL,positive,83,88
+test,568,568:0,فندق,HOTEL#GENERAL,neutral,0,4
+test,2256,2256:0,فندق,HOTEL#GENERAL,negative,4,8
+test,2256,2256:1,النوافذ,ROOMS_AMENITIES#GENERAL,negative,0,7
+test,2256,2256:2,الأثاث,ROOMS_AMENITIES#QUALITY,negative,0,6
+test,2256,2256:2,الستائر,ROOMS_AMENITIES#QUALITY,negative,25,32
+test,2256,2256:2,الغرفه,ROOMS#CLEANLINESS,negative,39,45
+test,2256,2256:2,الأنترنت,FACILITIES#GENERAL,negative,62,70
+test,2256,2256:3,الأصنصير,HOTEL#MISCELLANEOUS,negative,42,50
+test,2256,2256:4,مطعم,FACILITIES#GENERAL,negative,8,12
+test,2256,2256:5,بار الماء الساخن,FACILITIES#GENERAL,negative,9,25
+test,2256,2256:6,الموقع,LOCATION#GENERAL,positive,17,23
+test,2256,2256:7,الفندق,HOTEL#COMFORT,negative,53,59
+test,2096,2096:0,المصاعد,ROOMS_AMENITIES#DESIGN_FEATURES,negative,145,152
+test,1542,1542:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1542,1542:0,خدمة,SERVICE#GENERAL,positive,11,15
+test,1542,1542:0,سعر,ROOMS#PRICES,positive,59,62
+test,1542,1542:0,الغرف,ROOMS#DESIGN_FEATURES,positive,68,73
+test,1542,1542:1,غرف,ROOMS#CLEANLINESS,positive,23,26
+test,1542,1542:1,الطعام,FOOD_DRINKS#QUALITY,neutral,40,46
+test,2008,2008:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,2008,2008:0,NULL,HOTEL#MISCELLANEOUS,negative,0,0
+test,2008,2008:1,الشاطئ,LOCATION#GENERAL,positive,48,54
+test,2008,2008:2,الفندق,HOTEL#CLEANLINESS,negative,5,11
+test,2008,2008:3,معاملة الاستقبال,SERVICE#GENERAL,negative,1,17
+test,2008,2008:4,مصعد,HOTEL#MISCELLANEOUS,negative,23,27
+test,2008,2008:5,الافطار,FOOD_DRINKS#QUALITY,negative,1,8
+test,882,882:0,موظفي الاستقبال,SERVICE#GENERAL,positive,65,80
+test,882,882:0,خدمة الغرف,SERVICE#GENERAL,positive,82,92
+test,882,882:0,المطاعم,FACILITIES#GENERAL,positive,94,101
+test,882,882:1,جناح,ROOMS#QUALITY,positive,11,15
+test,882,882:2,الفنادق,HOTEL#GENERAL,positive,19,26
+test,1549,1549:0,الموقع,LOCATION#GENERAL,positive,55,61
+test,1549,1549:0,الفندق,HOTEL#GENERAL,negative,35,41
+test,1549,1549:0,غرف,ROOMS#GENERAL,negative,122,125
+test,1549,1549:0,صيانتها,SERVICE#GENERAL,negative,184,191
+test,1549,1549:0,الخدمة,SERVICE#GENERAL,negative,216,222
+test,1549,1549:1,الإفطار,FOOD_DRINKS#QUALITY,negative,0,7
+test,1549,1549:1,التكييف,ROOMS_AMENITIES#COMFORT,negative,22,29
+test,333,333:0,فندق,HOTEL#GENERAL,positive,0,4
+test,333,333:0,حسن الضيافة,SERVICE#GENERAL,positive,78,89
+test,333,333:1,خدمة,SERVICE#GENERAL,positive,1,5
+test,333,333:1,الخدمات,SERVICE#GENERAL,positive,13,20
+test,333,333:1,موقع,LOCATION#GENERAL,positive,34,38
+test,2181,2181:0,الفندق,HOTEL#GENERAL,negative,13,19
+test,2181,2181:0,ادارته,HOTEL#GENERAL,negative,21,27
+test,2181,2181:1,فندق,SERVICE#GENERAL,negative,14,18
+test,2181,2181:1,تصنيف,HOTEL#GENERAL,negative,231,236
+test,2181,2181:1,NULL,HOTEL#QUALITY,negative,0,0
+test,2181,2181:2,الفندق,HOTEL#GENERAL,negative,21,27
+test,2181,2181:2,بأسعار,HOTEL#PRICES,negative,73,79
+test,2181,2181:2,خدمات,SERVICE#GENERAL,negative,87,92
+test,480,480:0,الخدمة,SERVICE#GENERAL,positive,108,114
+test,480,480:0,الفرف والشواطئ,FACILITIES#GENERAL,positive,133,147
+test,480,480:1,طاقم العمل,SERVICE#GENERAL,positive,7,17
+test,480,480:1,قريه,FACILITIES#GENERAL,positive,110,114
+test,1885,1885:0,منتجع,FACILITIES#GENERAL,negative,5,10
+test,1885,1885:1,المسبح,FACILITIES#DESIGN_FEATURES,negative,30,36
+test,1885,1885:2,الغرفة,ROOMS#CLEANLINESS,negative,0,6
+test,1885,1885:2,اللوبي,ROOMS#DESIGN_FEATURES,negative,36,42
+test,1885,1885:3,الطاقم,SERVICE#GENERAL,negative,1,7
+test,1885,1885:3,NULL,HOTEL#GENERAL,negative,0,0
+test,1466,1466:0,موقع,LOCATION#GENERAL,positive,21,25
+test,1466,1466:0,غرف,ROOMS#DESIGN_FEATURES,positive,33,36
+test,1466,1466:0,المناشف,ROOMS_AMENITIES#QUALITY,negative,75,82
+test,1466,1466:0,موظفة مكتب الاستقبال,SERVICE#GENERAL,negative,217,237
+test,2229,2229:0,الموقع الالكتروني,HOTEL#CLEANLINESS,negative,51,68
+test,2229,2229:0,NULL,FACILITIES#GENERAL,negative,0,0
+test,2229,2229:1,الغرفة,ROOMS#CLEANLINESS,negative,15,21
+test,2229,2229:1,الأسرة,ROOMS#CLEANLINESS,negative,42,48
+test,2229,2229:1,الوسائد,ROOMS_AMENITIES#CLEANLINESS,negative,50,57
+test,2229,2229:1,الوسائد,ROOMS_AMENITIES#CLEANLINESS,negative,131,138
+test,2229,2229:1,الملاءات,ROOMS_AMENITIES#CLEANLINESS,negative,142,150
+test,2229,2229:2,الإفطار,FOOD_DRINKS#QUALITY,neutral,49,56
+test,2229,2229:2,الحبوب,FOOD_DRINKS#QUALITY,neutral,82,88
+test,956,956:0,فندق,HOTEL#GENERAL,positive,0,4
+test,956,956:0,الفندق,HOTEL#COMFORT,positive,131,137
+test,956,956:1,المكان,LOCATION#GENERAL,positive,98,104
+test,956,956:1,خدمة,SERVICE#GENERAL,positive,126,130
+test,1220,1220:0,إقامة,HOTEL#GENERAL,positive,0,5
+test,1220,1220:1,NULL,HOTEL#GENERAL,positive,0,0
+test,1220,1220:2,طاقم العمل,SERVICE#GENERAL,positive,4,14
+test,704,704:0,الفطور,FOOD_DRINKS#QUALITY,positive,0,6
+test,704,704:1,الحمام,FACILITIES#QUALITY,negative,0,6
+test,704,704:2,الغرفة,ROOMS#GENERAL,positive,0,6
+test,704,704:2,خدمة الغرف,SERVICE#GENERAL,positive,14,24
+test,704,704:2,الاستقبال,SERVICE#GENERAL,positive,34,43
+test,704,704:2,الاستعلامات,SERVICE#GENERAL,negative,63,74
+test,1277,1277:0,مكان,LOCATION#GENERAL,positive,0,4
+test,1277,1277:0,مكان,LOCATION#GENERAL,positive,10,14
+test,1277,1277:0,تسهيلات التسوق,FACILITIES#GENERAL,negative,46,60
+test,1277,1277:1,الخدمات,SERVICE#GENERAL,positive,19,26
+test,1277,1277:1,وسائل الراحة,ROOMS_AMENITIES#GENERAL,positive,51,63
+test,1277,1277:2,مطبخ,FACILITIES#GENERAL,positive,15,19
+test,1277,1277:2,مكان,ROOMS#GENERAL,positive,27,31
+test,1277,1277:2,شرفة,ROOMS_AMENITIES#GENERAL,positive,41,45
+test,1277,1277:2,مكواة,ROOMS_AMENITIES#GENERAL,positive,47,52
+test,1277,1277:2,موقد,ROOMS_AMENITIES#GENERAL,positive,54,58
+test,1277,1277:2,غسالة,ROOMS_AMENITIES#GENERAL,positive,60,65
+test,1277,1277:3,لإقامة,HOTEL#GENERAL,positive,10,16
+test,1277,1277:3,أجرة,FACILITIES#PRICES,positive,24,28
+test,2264,2264:0,فندق,HOTEL#COMFORT,negative,0,4
+test,2264,2264:1,فندق,HOTEL#GENERAL,negative,0,4
+test,2264,2264:2,الاستقبال,HOTEL#COMFORT,negative,249,258
+test,2264,2264:2,NULL,SERVICE#GENERAL,negative,0,0
+test,2264,2264:3,المسئولين,SERVICE#GENERAL,negative,25,34
+test,2100,2100:0,NULL,LOCATION#GENERAL,positive,0,0
+test,2100,2100:1,الفندق,HOTEL#QUALITY,negative,0,6
+test,2100,2100:1,حماماته,ROOMS#GENERAL,negative,42,49
+test,2100,2100:2,NULL,HOTEL#QUALITY,negative,0,0
+test,1130,1130:0,الفندق,HOTEL#GENERAL,neutral,37,43
+test,1130,1130:1,المصعد,ROOMS_AMENITIES#GENERAL,negative,0,6
+test,1130,1130:1,الحمامات,ROOMS_AMENITIES#CLEANLINESS,positive,112,120
+test,1130,1130:1,الغرف,ROOMS#GENERAL,positive,128,133
+test,556,556:0,إقامة,HOTEL#GENERAL,positive,0,5
+test,556,556:0,فندق,HOTEL#GENERAL,positive,23,27
+test,556,556:0,كرم ضيافة,SERVICE#GENERAL,positive,156,165
+test,556,556:1,غرف,ROOMS#GENERAL,positive,28,31
+test,556,556:1,الإنترنت,FACILITIES#COMFORT,negative,39,47
+test,979,979:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2067,2067:0,خدمة,SERVICE#GENERAL,negative,24,28
+test,2067,2067:1,NULL,LOCATION#GENERAL,positive,0,0
+test,1843,1843:0,غرف,ROOMS#GENERAL,positive,0,3
+test,1843,1843:0,موقع,LOCATION#GENERAL,positive,10,14
+test,1843,1843:0,خدمة,SERVICE#GENERAL,negative,24,28
+test,1843,1843:1,الغرف,ROOMS#QUALITY,positive,5,10
+test,1843,1843:2,الموقع,LOCATION#GENERAL,positive,8,14
+test,1843,1843:3,الطعام,FOOD_DRINKS#PRICES,negative,65,71
+test,1843,1843:3,فطور بوفيه,FOOD_DRINKS#QUALITY,positive,92,102
+test,13,13:0,فندق,HOTEL#GENERAL,positive,0,4
+test,13,13:0,الفندق,HOTEL#GENERAL,positive,43,49
+test,13,13:1,العاملين,SERVICE#GENERAL,positive,18,26
+test,13,13:1,تعامل,SERVICE#GENERAL,positive,100,105
+test,1119,1119:0,المكان,HOTEL#GENERAL,positive,49,55
+test,1119,1119:0,المنظر,LOCATION#GENERAL,positive,77,83
+test,1119,1119:0,التصميم الداخلي,HOTEL#DESIGN_FEATURES,positive,116,131
+test,1119,1119:1,الخدمة,SERVICE#GENERAL,positive,0,6
+test,1119,1119:1,موظفون,SERVICE#GENERAL,positive,64,70
+test,2231,2231:0,ادارة,HOTEL#GENERAL,negative,5,10
+test,2231,2231:0,الشاطئ,FACILITIES#GENERAL,negative,24,30
+test,2231,2231:1,الاستقبال,SERVICE#GENERAL,negative,0,9
+test,2231,2231:1,الاكل,FOOD_DRINKS#QUALITY,negative,13,18
+test,2231,2231:1,اكل,FOOD_DRINKS#QUALITY,negative,43,46
+test,2231,2231:2,الشاطئ,FACILITIES#GENERAL,negative,0,6
+test,2231,2231:3,المصيف,FACILITIES#GENERAL,negative,3,9
+test,2231,2231:3,حمام سباحة,FACILITIES#GENERAL,negative,27,37
+test,2231,2231:3,فريق المسئول,SERVICE#GENERAL,positive,162,174
+test,763,763:0,فندق,HOTEL#GENERAL,positive,5,9
+test,763,763:0,الغرفة,ROOMS#COMFORT,positive,32,38
+test,763,763:0,الكعبه,LOCATION#GENERAL,positive,57,63
+test,763,763:1,الفندق,HOTEL#GENERAL,positive,0,6
+test,763,763:1,تعامل الموظفين,SERVICE#GENERAL,positive,34,48
+test,763,763:2,الفطور,FOOD_DRINKS#QUALITY,positive,0,6
+test,763,763:2,بوفيه الغداء,FOOD_DRINKS#QUALITY,positive,18,30
+test,763,763:2,قهوة خدمة الغرف,FOOD_DRINKS#QUALITY,positive,33,48
+test,243,243:0,الاستقبال,SERVICE#GENERAL,positive,59,68
+test,243,243:0,الاستقبال,SERVICE#GENERAL,positive,95,104
+test,243,243:0,الغرف,ROOMS#COMFORT,positive,115,120
+test,243,243:0,غرفة الطعام,FACILITIES#GENERAL,neutral,128,139
+test,243,243:0,موقع,LOCATION#GENERAL,neutral,216,220
+test,1866,1866:0,كذب,HOTEL#COMFORT,negative,10,13
+test,1866,1866:1,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,1866,1866:1,NULL,FACILITIES#GENERAL,negative,0,0
+test,1866,1866:2,الاحواض المياه,FACILITIES#GENERAL,negative,5,19
+test,1866,1866:2,الغرفة,ROOMS#GENERAL,negative,40,46
+test,1866,1866:3,الطعام,FOOD_DRINKS#QUALITY,negative,0,6
+test,1866,1866:3,NULL,FOOD_DRINKS#STYLE_OPTIONS,negative,0,0
+test,1866,1866:4,الشاطئ,FACILITIES#DESIGN_FEATURES,negative,0,6
+test,1866,1866:4,NULL,FACILITIES#CLEANLINESS,negative,0,0
+test,1866,1866:4,NULL,HOTEL#GENERAL,negative,0,0
+test,1614,1614:0,الغرفة,ROOMS#QUALITY,neutral,5,11
+test,1614,1614:0,غرفة,ROOMS#GENERAL,negative,13,17
+test,1614,1614:1,جدران الحمام,ROOMS_AMENITIES#GENERAL,negative,19,31
+test,1614,1614:1,قيمة,HOTEL#PRICES,negative,64,68
+test,1614,1614:2,السرير,ROOMS_AMENITIES#GENERAL,neutral,15,21
+test,1614,1614:2,الطعام,FOOD_DRINKS#QUALITY,positive,29,35
+test,1614,1614:2,الخدمة,SERVICE#GENERAL,positive,58,64
+test,1614,1614:2,جودة الغرفة,ROOMS#QUALITY,negative,75,86
+test,1840,1840:0,الغرفة,ROOMS#GENERAL,negative,0,6
+test,1840,1840:1,الغرف,ROOMS#DESIGN_FEATURES,negative,0,5
+test,1840,1840:1,رائحتها,ROOMS#CLEANLINESS,negative,13,20
+test,948,948:0,NULL,HOTEL#GENERAL,neutral,0,0
+test,948,948:1,غرفة,ROOMS#DESIGN_FEATURES,positive,10,14
+test,948,948:2,الغرفة,ROOMS#CLEANLINESS,neutral,2,8
+test,948,948:3,NULL,HOTEL#GENERAL,negative,0,0
+test,948,948:4,خدمات,SERVICE#GENERAL,neutral,2,7
+test,948,948:4,الإفطار,FOOD_DRINKS#STYLE_OPTIONS,neutral,42,49
+test,1973,1973:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,1973,1973:1,NULL,HOTEL#MISCELLANEOUS,negative,0,0
+test,1973,1973:2,والمكان,HOTEL#CLEANLINESS,negative,0,7
+test,1973,1973:3,الشقة,ROOMS#CLEANLINESS,negative,41,46
+test,163,163:0,موقع,LOCATION#GENERAL,positive,0,4
+test,163,163:0,الفندق,LOCATION#GENERAL,positive,18,24
+test,163,163:0,الأجنحة,ROOMS#DESIGN_FEATURES,positive,76,83
+test,163,163:1,مطعم,FACILITIES#GENERAL,positive,11,15
+test,163,163:1,موظفين,SERVICE#GENERAL,positive,32,38
+test,220,220:0,الفندق,HOTEL#COMFORT,positive,44,50
+test,220,220:0,الشباب,SERVICE#GENERAL,positive,66,72
+test,220,220:0,مسبح,FACILITIES#GENERAL,neutral,116,120
+test,220,220:1,الانترنت,FACILITIES#QUALITY,positive,0,8
+test,220,220:1,الفطور,FOOD_DRINKS#QUALITY,neutral,29,35
+test,220,220:1,الغداء,FOOD_DRINKS#QUALITY,positive,42,48
+test,1804,1804:0,فندق,HOTEL#GENERAL,positive,18,22
+test,1804,1804:0,المكان,LOCATION#GENERAL,positive,23,29
+test,1804,1804:0,الخدمة,SERVICE#GENERAL,positive,63,69
+test,1804,1804:0,الفندق,HOTEL#QUALITY,positive,113,119
+test,1804,1804:1,طاقم العمل,SERVICE#GENERAL,positive,43,53
+test,1804,1804:1,الفندق,HOTEL#GENERAL,positive,104,110
+test,411,411:0,مكان,FACILITIES#GENERAL,positive,6,10
+test,411,411:0,الفيلا,FACILITIES#GENERAL,positive,48,54
+test,411,411:1,NULL,HOTEL#GENERAL,positive,0,0
+test,213,213:0,خدمه,SERVICE#GENERAL,negative,11,15
+test,213,213:0,خدمه,SERVICE#GENERAL,negative,42,46
+test,213,213:0,الخدمة,SERVICE#GENERAL,negative,245,251
+test,213,213:0,فندق,HOTEL#GENERAL,negative,163,167
+test,590,590:0,خدمه,SERVICE#GENERAL,positive,0,4
+test,590,590:0,المطعم,FACILITIES#GENERAL,positive,221,227
+test,1613,1613:0,لاكل,FOOD_DRINKS#QUALITY,negative,39,43
+test,1613,1613:1,الغرف,ROOMS#CLEANLINESS,negative,0,5
+test,1613,1613:1,غرفتنا,LOCATION#GENERAL,positive,42,48
+test,1613,1613:1,الغرف,ROOMS#GENERAL,positive,97,102
+test,1613,1613:1,المبلغ,ROOMS#PRICES,neutral,128,134
+test,1613,1613:1,السوق,FACILITIES#GENERAL,negative,164,169
+test,1613,1613:1,فريق الاستقبال,SERVICE#GENERAL,negative,213,227
+test,1261,1261:0,فندق,HOTEL#GENERAL,positive,42,46
+test,1261,1261:0,التصميم,HOTEL#DESIGN_FEATURES,positive,84,91
+test,1261,1261:0,الخدمة,SERVICE#GENERAL,positive,98,104
+test,1261,1261:0,الأسعار,HOTEL#PRICES,positive,106,113
+test,1261,1261:1,فندق,HOTEL#GENERAL,positive,0,4
+test,1261,1261:1,اسلوب التعامل,SERVICE#GENERAL,positive,32,45
+test,1261,1261:1,الموظفين,SERVICE#GENERAL,positive,58,66
+test,1261,1261:1,النظام,HOTEL#COMFORT,positive,90,96
+test,1261,1261:2,NULL,HOTEL#GENERAL,positive,0,0
+test,299,299:0,شقه,ROOMS#GENERAL,positive,0,3
+test,299,299:0,شقق,ROOMS#GENERAL,positive,10,13
+test,299,299:0,تراس,ROOMS_AMENITIES#GENERAL,positive,63,67
+test,299,299:0,مطبخ,ROOMS_AMENITIES#GENERAL,positive,98,102
+test,299,299:1,الاستقبال,SERVICE#GENERAL,positive,0,9
+test,299,299:1,الموظفين,SERVICE#GENERAL,positive,23,31
+test,299,299:2,الإفطار,FOOD_DRINKS#QUALITY,positive,19,26
+test,299,299:2,NULL,SERVICE#GENERAL,positive,0,0
+test,685,685:0,الفندق,HOTEL#CLEANLINESS,positive,65,71
+test,685,685:0,الغرف,ROOMS#DESIGN_FEATURES,positive,84,89
+test,685,685:0,الواى فاي,FACILITIES#GENERAL,positive,195,204
+test,685,685:0,الفطور,FOOD_DRINKS#QUALITY,positive,212,218
+test,685,685:0,الفندق وجميع العاملين,SERVICE#GENERAL,positive,348,369
+test,145,145:0,الفندق,LOCATION#GENERAL,positive,14,20
+test,145,145:0,الموظفين,SERVICE#GENERAL,positive,42,50
+test,145,145:0,خدمات,SERVICE#GENERAL,neutral,80,85
+test,145,145:0,للانترنت,FACILITIES#COMFORT,negative,127,135
+test,1216,1216:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1216,1216:0,فريق عمل,SERVICE#GENERAL,positive,13,21
+test,1216,1216:1,بالما ,LOCATION#GENERAL,positive,8,14
+test,1216,1216:2,إفطار,FOOD_DRINKS#QUALITY,positive,0,5
+test,1216,1216:2,إنترنت,FACILITIES#QUALITY,positive,21,27
+test,1216,1216:3,حمام سباحة,FACILITIES#GENERAL,positive,10,20
+test,1216,1216:3,منصات شمسية,FACILITIES#GENERAL,positive,25,36
+test,1216,1216:4,فريق عمل,SERVICE#GENERAL,positive,0,8
+test,1216,1216:4,مطعم,FACILITIES#QUALITY,positive,25,29
+test,1216,1216:4,الغرفتين,ROOMS#GENERAL,positive,95,103
+test,2051,2051:0,الغرف,ROOMS#GENERAL,neutral,0,5
+test,2051,2051:0,الغرف,ROOMS#GENERAL,neutral,18,23
+test,2051,2051:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2051,2051:1,المياه الساخنة,ROOMS_AMENITIES#GENERAL,negative,5,19
+test,2051,2051:1,الدش,ROOMS_AMENITIES#GENERAL,negative,52,56
+test,2051,2051:2,طاقم الفندق,SERVICE#GENERAL,negative,7,18
+test,2051,2051:3,NULL,HOTEL#GENERAL,negative,0,0
+test,2051,2051:4,الإفطار,FOOD_DRINKS#QUALITY,negative,4,11
+test,1076,1076:0,الفنادق,HOTEL#QUALITY,positive,17,24
+test,1076,1076:0,نظافة,HOTEL#CLEANLINESS,positive,61,66
+test,1076,1076:1,الموظفين,SERVICE#GENERAL,positive,31,39
+test,1076,1076:1,الاستقبال,SERVICE#GENERAL,positive,59,68
+test,1076,1076:2,المطعم,FACILITIES#QUALITY,positive,0,6
+test,1076,1076:2,الاكل,FOOD_DRINKS#QUALITY,positive,42,47
+test,1076,1076:3,حوض السباحة,FACILITIES#CLEANLINESS,positive,6,17
+test,1076,1076:3,الغرف,ROOMS#CLEANLINESS,positive,19,24
+test,1076,1076:3,الحمامات,ROOMS#CLEANLINESS,positive,26,34
+test,1076,1076:4,الفندق,HOTEL#GENERAL,positive,19,25
+test,1076,1076:4,NULL,HOTEL#DESIGN_FEATURES,positive,0,0
+test,146,146:0,فندق,HOTEL#GENERAL,neutral,0,4
+test,146,146:0,القيمة,HOTEL#PRICES,positive,51,57
+test,146,146:0,الجناح,ROOMS#CLEANLINESS,positive,67,73
+test,146,146:0,NULL,SERVICE#GENERAL,neutral,0,0
+test,146,146:1,الطعام,FOOD_DRINKS#QUALITY,positive,5,11
+test,146,146:1,فندق,HOTEL#GENERAL,positive,20,24
+test,146,146:1,الخدمة,SERVICE#GENERAL,positive,31,37
+test,146,146:1,مكان,LOCATION#GENERAL,positive,48,52
+test,306,306:0,المكان,LOCATION#GENERAL,positive,54,60
+test,1644,1644:0,فندق,HOTEL#GENERAL,positive,5,9
+test,1644,1644:0,اطلالته,LOCATION#GENERAL,positive,26,33
+test,1644,1644:0,غرفة,LOCATION#GENERAL,positive,57,61
+test,1644,1644:0,البحر,LOCATION#GENERAL,positive,71,76
+test,1644,1644:1,موظفين,SERVICE#GENERAL,positive,53,59
+test,1644,1644:1,الفندق,HOTEL#GENERAL,positive,171,177
+test,1894,1894:0,الطعام,HOTEL#GENERAL,negative,50,56
+test,1894,1894:0,المنطقة,HOTEL#CLEANLINESS,negative,64,71
+test,1894,1894:0,NULL,FOOD_DRINKS#QUALITY,negative,0,0
+test,1894,1894:0,NULL,LOCATION#GENERAL,negative,0,0
+test,1894,1894:1,الغرف,ROOMS#QUALITY,negative,0,5
+test,1894,1894:1,موقع,ROOMS#CLEANLINESS,negative,38,42
+test,1894,1894:1,الإقامة,HOTEL#GENERAL,negative,160,167
+test,1894,1894:1,NULL,LOCATION#GENERAL,negative,0,0
+test,270,270:0,موقع,LOCATION#GENERAL,positive,11,15
+test,270,270:1,الشاطئ,FACILITIES#GENERAL,positive,0,6
+test,270,270:1,المنتجع,FACILITIES#GENERAL,negative,51,58
+test,123,123:0,فندق,HOTEL#COMFORT,positive,0,4
+test,123,123:0,موظف,SERVICE#GENERAL,positive,99,103
+test,2288,2288:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,2288,2288:1,مكان,HOTEL#GENERAL,negative,6,10
+test,2288,2288:1,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,2288,2288:1,NULL,HOTEL#GENERAL,negative,0,0
+test,2288,2288:2,العلملين,SERVICE#GENERAL,negative,4,12
+test,888,888:0,فنادق,HOTEL#GENERAL,positive,3,8
+test,888,888:0,خدمات,SERVICE#GENERAL,positive,52,57
+test,888,888:1,المعاملة,SERVICE#GENERAL,positive,1,9
+test,888,888:1,التعامل,SERVICE#GENERAL,positive,96,103
+test,2154,2154:0,خدمة,SERVICE#GENERAL,negative,14,18
+test,2154,2154:0,الأمانة العامة,FACILITIES#GENERAL,negative,132,146
+test,2154,2154:0,الاستقبال,SERVICE#GENERAL,negative,222,231
+test,2154,2154:1,الإقامة,SERVICE#GENERAL,negative,55,62
+test,2154,2154:1,NULL,HOTEL#GENERAL,negative,0,0
+test,2110,2110:0,غرفة,ROOMS#GENERAL,negative,0,4
+test,2110,2110:0,الخدمة,SERVICE#GENERAL,neutral,24,30
+test,2110,2110:0,المرافق,FACILITIES#GENERAL,negative,76,83
+test,2110,2110:0,الواي فاي,FACILITIES#QUALITY,negative,161,170
+test,2110,2110:0,المطعم,FACILITIES#QUALITY,negative,185,191
+test,1142,1142:0,إقامة,HOTEL#GENERAL,positive,0,5
+test,1142,1142:0,فريق عمل,SERVICE#GENERAL,positive,56,64
+test,1142,1142:0,قيمة,HOTEL#PRICES,positive,128,132
+test,1142,1142:0,الحجز,SERVICE#GENERAL,positive,160,165
+test,1142,1142:0,إفطار,FOOD_DRINKS#QUALITY,positive,180,185
+test,1142,1142:0,غرف,ROOMS#CLEANLINESS,positive,245,248
+test,1142,1142:0,واي فاي,FACILITIES#PRICES,positive,284,291
+test,431,431:0,NULL,LOCATION#GENERAL,negative,0,0
+test,728,728:0,موقعة,LOCATION#GENERAL,positive,29,34
+test,728,728:0,فخامة وجودة,HOTEL#DESIGN_FEATURES,positive,41,52
+test,728,728:1,فخامتة,HOTEL#GENERAL,positive,28,34
+test,728,728:2,الغرف,ROOMS#GENERAL,negative,8,13
+test,728,728:2,حمام الغرفة,ROOMS#MISCELLANEOUS,negative,34,45
+test,728,728:2,فرش الغرفة,ROOMS_AMENITIES#MISCELLANEOUS,negative,47,57
+test,1019,1019:0,إقامة,HOTEL#GENERAL,positive,30,35
+test,1019,1019:0,NULL,LOCATION#GENERAL,positive,0,0
+test,1019,1019:1,غرف,ROOMS#COMFORT,positive,0,3
+test,1019,1019:1,خدمة,SERVICE#GENERAL,positive,16,20
+test,1019,1019:1,الخادم الشخصي,SERVICE#GENERAL,positive,29,42
+test,1019,1019:2,الحافلة,SERVICE#GENERAL,positive,5,12
+test,1019,1019:3,الطعام,FOOD_DRINKS#QUALITY,positive,11,17
+test,1681,1681:0,NULL,HOTEL#GENERAL,positive,0,0
+test,1681,1681:1,الضيافة,SERVICE#GENERAL,positive,39,46
+test,1681,1681:2,NULL,ROOMS#CLEANLINESS,positive,0,0
+test,1681,1681:3,حمامات,FACILITIES#CLEANLINESS,positive,0,6
+test,1681,1681:4,بوفيه,FOOD_DRINKS#QUALITY,positive,0,5
+test,1681,1681:5,NULL,SERVICE#GENERAL,positive,0,0
+test,1419,1419:0,فندق,HOTEL#COMFORT,positive,0,4
+test,1419,1419:0,موقع,LOCATION#GENERAL,positive,10,14
+test,1419,1419:0,التعامل,SERVICE#GENERAL,positive,65,72
+test,1419,1419:0,غرف,HOTEL#CLEANLINESS,positive,114,117
+test,1419,1419:0,سعر,HOTEL#PRICES,positive,124,127
+test,1419,1419:0,افطار,FOOD_DRINKS#STYLE_OPTIONS,positive,134,139
+test,1419,1419:0,نظافه,HOTEL#CLEANLINESS,positive,151,156
+test,1419,1419:1,الغرف,ROOMS#DESIGN_FEATURES,positive,49,54
+test,1419,1419:1,الاضأه,ROOMS_AMENITIES#QUALITY,positive,59,65
+test,1419,1419:1,مواقف السيارات,FACILITIES#GENERAL,positive,90,104
+test,1419,1419:1,الانترنت,FACILITIES#QUALITY,positive,120,128
+test,1419,1419:1,الفندق,HOTEL#COMFORT,positive,171,177
+test,1686,1686:0,الفندق,HOTEL#GENERAL,positive,7,13
+test,1686,1686:0,موقعها,LOCATION#GENERAL,positive,58,64
+test,1686,1686:0,الموقع,LOCATION#GENERAL,positive,94,100
+test,1686,1686:1,الفندق,HOTEL#COMFORT,positive,24,30
+test,1686,1686:1,الغرف,ROOMS#DESIGN_FEATURES,positive,66,71
+test,1686,1686:2,الفندق,HOTEL#CLEANLINESS,positive,17,23
+test,1686,1686:2,خليج نعمة,LOCATION#GENERAL,positive,52,61
+test,1686,1686:2,البحر,LOCATION#GENERAL,positive,76,81
+test,1686,1686:2,الاكل,FOOD_DRINKS#QUALITY,positive,89,94
+test,1192,1192:0,أماكن,LOCATION#GENERAL,positive,45,50
+test,1192,1192:1,فالغرف,ROOMS#DESIGN_FEATURES,positive,0,6
+test,1192,1192:1,NULL,ROOMS#MISCELLANEOUS,positive,0,0
+test,1192,1192:2,الغرف,ROOMS#QUALITY,negative,0,5
+test,1192,1192:2,بالقرب,LOCATION#GENERAL,positive,51,57
+test,1192,1192:2,المأكولات,FACILITIES#PRICES,positive,77,86
+test,1192,1192:3,الموقع,LOCATION#GENERAL,positive,0,6
+test,464,464:0,فندق,HOTEL#GENERAL,positive,0,4
+test,464,464:0,فندق,HOTEL#CLEANLINESS,positive,14,18
+test,464,464:0,الموظفين,SERVICE#GENERAL,positive,69,77
+test,1421,1421:0,غرفاً,ROOMS#PRICES,negative,14,19
+test,1421,1421:0,خدمة,SERVICE#GENERAL,negative,70,74
+test,1421,1421:0,طاقم موظفين,SERVICE#GENERAL,negative,86,97
+test,1421,1421:1,مناشف,ROOMS_AMENITIES#MISCELLANEOUS,negative,8,13
+test,1421,1421:1,غرف,ROOMS#CLEANLINESS,negative,30,33
+test,1421,1421:1,جهاز تحكم,ROOMS_AMENITIES#MISCELLANEOUS,negative,78,87
+test,1421,1421:1,صيانة للغرف,SERVICE#GENERAL,negative,112,123
+test,1421,1421:1,ثلاجة,ROOMS_AMENITIES#MISCELLANEOUS,negative,135,140
+test,1421,1421:1,إفطار,FOOD_DRINKS#QUALITY,negative,175,180
+test,1392,1392:0,الموقع,LOCATION#GENERAL,positive,8,14
+test,1392,1392:1,NULL,HOTEL#CLEANLINESS,positive,0,0
+test,1392,1392:1,NULL,HOTEL#COMFORT,positive,0,0
+test,53,53:0,الفندق,HOTEL#GENERAL,positive,13,19
+test,53,53:0,الموقع,LOCATION#GENERAL,positive,52,58
+test,53,53:0,الخدمات,SERVICE#GENERAL,positive,62,69
+test,53,53:0,استقبال الموظفين,SERVICE#GENERAL,positive,77,93
+test,53,53:1,الموظف,SERVICE#GENERAL,positive,0,6
+test,53,53:1,العاملين,SERVICE#GENERAL,positive,105,113
+test,791,791:0,فندق,HOTEL#GENERAL,positive,0,4
+test,791,791:0,موقع,LOCATION#GENERAL,positive,30,34
+test,791,791:1,الفندق,HOTEL#GENERAL,positive,8,14
+test,791,791:2,المطاعم,FACILITIES#GENERAL,positive,8,15
+test,791,791:2,الطعام,FOOD_DRINKS#QUALITY,positive,22,28
+test,2257,2257:0,المدير,SERVICE#GENERAL,negative,23,29
+test,2257,2257:1,حفلة,HOTEL#COMFORT,negative,28,32
+test,892,892:0,فندق,HOTEL#GENERAL,positive,0,4
+test,892,892:0,الحرم النبوي,LOCATION#GENERAL,positive,19,31
+test,892,892:0,المواقف,FACILITIES#DESIGN_FEATURES,positive,60,67
+test,892,892:1,أثاث,ROOMS_AMENITIES#QUALITY,negative,6,10
+test,892,892:2,إفطاره,FOOD_DRINKS#QUALITY,positive,12,18
+test,892,892:2,أسعار الطعام,FOOD_DRINKS#PRICES,negative,25,37
+test,892,892:3,NULL,HOTEL#DESIGN_FEATURES,negative,0,0
+test,1926,1926:0,الفندق,HOTEL#GENERAL,negative,0,6
+test,1926,1926:0,مكان,HOTEL#CLEANLINESS,negative,34,38
+test,1926,1926:0,مكان,HOTEL#CLEANLINESS,negative,51,55
+test,1926,1926:0,المطبخ,FACILITIES#GENERAL,negative,65,71
+test,1926,1926:1,الاغطية,SERVICE#GENERAL,negative,42,49
+test,1926,1926:1,NULL,FACILITIES#CLEANLINESS,negative,0,0
+test,1926,1926:2,عامل النظافة,SERVICE#GENERAL,negative,1,13
+test,1926,1926:2,الحمام,ROOMS#CLEANLINESS,negative,26,32
+test,1926,1926:2,المياه,ROOMS#CLEANLINESS,negative,34,40
+test,1926,1926:2,الفطور,FOOD_DRINKS#QUALITY,negative,60,66
+test,363,363:0,فندق,HOTEL#GENERAL,positive,0,4
+test,363,363:0,الفندق,HOTEL#GENERAL,positive,10,16
+test,363,363:0,الموقع,LOCATION#GENERAL,positive,23,29
+test,363,363:1,الخدمة,SERVICE#GENERAL,positive,0,6
+test,363,363:1,الطعام,FOOD_DRINKS#QUALITY,positive,14,20
+test,363,363:1,الفندق,HOTEL#GENERAL,positive,38,44
+test,363,363:2,مكان,LOCATION#GENERAL,positive,30,34
+test,1079,1079:0,بالفندق,HOTEL#GENERAL,positive,191,198
+test,1079,1079:1,الفندق,HOTEL#GENERAL,positive,16,22
+test,1079,1079:1,معاملة,SERVICE#GENERAL,positive,69,75
+test,1079,1079:1,كادر,SERVICE#GENERAL,positive,92,96
+test,1079,1079:1,فندق,HOTEL#GENERAL,positive,143,147
+test,115,115:0,اوتيل,HOTEL#GENERAL,positive,11,16
+test,115,115:0,غرفه,ROOMS#DESIGN_FEATURES,negative,104,108
+test,115,115:0,حماماته,ROOMS#DESIGN_FEATURES,negative,110,117
+test,115,115:1,طاقم العمل,SERVICE#GENERAL,positive,0,10
+test,115,115:1,اكل,FOOD_DRINKS#QUALITY,positive,45,48
+test,115,115:1,طاقم العمل,SERVICE#GENERAL,positive,65,75
+test,1095,1095:0,إقامة,HOTEL#GENERAL,positive,9,14
+test,1095,1095:1,العاملون,SERVICE#GENERAL,positive,0,8
+test,1095,1095:1,المنطقة,FACILITIES#GENERAL,positive,25,32
+test,1095,1095:2,الغرف,ROOMS#CLEANLINESS,positive,5,10
+test,1095,1095:2,عامل النظافة,SERVICE#GENERAL,positive,30,42
+test,1095,1095:2,الفندق,HOTEL#QUALITY,positive,109,115
+test,1088,1088:0,إقامة,HOTEL#GENERAL,neutral,5,10
+test,1088,1088:0,أقامة,HOTEL#COMFORT,neutral,59,64
+test,1088,1088:1,NULL,FACILITIES#GENERAL,neutral,0,0
+test,1088,1088:2,موقع,LOCATION#GENERAL,neutral,18,22
+test,864,864:0,مرتبة السرير,ROOMS_AMENITIES#COMFORT,negative,13,25
+test,864,864:1,الخدمة,SERVICE#GENERAL,negative,6,12
+test,864,864:1,العاملين,SERVICE#GENERAL,negative,111,119
+test,864,864:2,صندوق الأمانات,ROOMS_AMENITIES#GENERAL,negative,33,47
+test,195,195:0,NULL,HOTEL#COMFORT,positive,0,0
+test,195,195:1,العاملين,SERVICE#GENERAL,positive,0,8
+test,195,195:1,بوفه الافطار,FOOD_DRINKS#STYLE_OPTIONS,positive,19,31
+test,195,195:1,البحر,LOCATION#GENERAL,positive,55,60
+test,195,195:2,الغرفه,ROOMS#MISCELLANEOUS,positive,0,6
+test,195,195:2,السرير,ROOMS#COMFORT,positive,31,37
+test,195,195:2,مطاعم,FACILITIES#GENERAL,negative,103,108
+test,2010,2010:0,الفندق,HOTEL#GENERAL,negative,13,19
+test,2010,2010:1,الطعام,FOOD_DRINKS#QUALITY,negative,23,29
+test,2010,2010:1,NULL,FOOD_DRINKS#STYLE_OPTIONS,negative,0,0
+test,2010,2010:2,ابراص وحشرات,HOTEL#MISCELLANEOUS,negative,0,12
+test,2010,2010:2,فار ميت,ROOMS_AMENITIES#CLEANLINESS,negative,27,34
+test,2010,2010:3,العاملين,SERVICE#GENERAL,neutral,0,8
+test,2010,2010:4,الغرف,ROOMS#DESIGN_FEATURES,positive,0,5
+test,2010,2010:4,الاثاث,ROOMS_AMENITIES#QUALITY,negative,23,29
+test,2010,2010:4,القنوات التليفزيونية,ROOMS_AMENITIES#QUALITY,negative,38,58
+test,289,289:0,فندق,HOTEL#GENERAL,neutral,37,41
+test,289,289:0,الموظفين,SERVICE#GENERAL,positive,104,112
+test,289,289:0,وجبة الإفطار,FOOD_DRINKS#MISCELLANEOUS,neutral,248,260
+test,2274,2274:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2274,2274:1,الفندق,HOTEL#MISCELLANEOUS,negative,29,35
+test,2274,2274:2,إجراءات النزول,SERVICE#GENERAL,positive,0,14
+test,2274,2274:3,غرفت,ROOMS#GENERAL,negative,10,14
+test,2274,2274:3,الغرفة,ROOMS#CLEANLINESS,negative,32,38
+test,2274,2274:4,NULL,HOTEL#QUALITY,negative,0,0
+test,2075,2075:0,خدمة,SERVICE#GENERAL,negative,38,42
+test,2075,2075:0,المدير,SERVICE#GENERAL,negative,98,104
+test,829,829:0,الحرم,LOCATION#GENERAL,positive,19,24
+test,829,829:0,الغرف,ROOMS#COMFORT,positive,26,31
+test,829,829:1,الخدمات,SERVICE#GENERAL,positive,41,48
+test,829,829:1,المطاعم,FACILITIES#QUALITY,positive,69,76
+test,829,829:2,السعر,HOTEL#PRICES,positive,5,10
+test,829,829:3,التاكسي,ROOMS_AMENITIES#GENERAL,positive,10,17
+test,613,613:0,الفندق,HOTEL#CLEANLINESS,positive,16,22
+test,613,613:0,موظفي الفندق,SERVICE#GENERAL,positive,55,67
+test,613,613:0,المكان,LOCATION#GENERAL,positive,86,92
+test,613,613:1,الفندق,HOTEL#GENERAL,positive,0,6
+test,613,613:1,خدمات ومرافق,SERVICE#GENERAL,neutral,23,35
+test,613,613:2,أثاث الفندق,ROOMS_AMENITIES#GENERAL,positive,0,11
+test,613,613:2,الفندق,HOTEL#GENERAL,positive,23,29
+test,984,984:0,NULL,HOTEL#GENERAL,negative,0,0
+test,1368,1368:0,فندق,HOTEL#DESIGN_FEATURES,positive,0,4
+test,1368,1368:0,أنشطة,HOTEL#MISCELLANEOUS,positive,14,19
+test,1368,1368:0,المنتجع,HOTEL#DESIGN_FEATURES,positive,40,47
+test,1368,1368:0,فندق,HOTEL#MISCELLANEOUS,negative,65,69
+test,1368,1368:1,التليفون,ROOMS_AMENITIES#GENERAL,negative,0,8
+test,1368,1368:2,الطعام,FOOD_DRINKS#QUALITY,positive,5,11
+test,1368,1368:2,NULL,FOOD_DRINKS#QUALITY,negative,0,0
+test,1368,1368:3,الأنشطة,HOTEL#MISCELLANEOUS,positive,17,24
+test,1368,1368:4,إنترنت الواي فاي,FACILITIES#MISCELLANEOUS,positive,48,64
+test,1368,1368:4,NULL,HOTEL#MISCELLANEOUS,negative,0,0
+test,1112,1112:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1112,1112:1,المنتجع,HOTEL#GENERAL,positive,17,24
+test,492,492:0,حسن المعاملة والإبتسامة الطيبة,SERVICE#GENERAL,positive,53,83
+test,492,492:0,الموظفين,SERVICE#GENERAL,positive,203,211
+test,1630,1630:0,المنطقة,LOCATION#GENERAL,positive,96,103
+test,1630,1630:0,المنزل,FACILITIES#GENERAL,positive,118,124
+test,1630,1630:0,الافطار,FOOD_DRINKS#QUALITY,positive,218,225
+test,1630,1630:0,الانترنت,FACILITIES#QUALITY,positive,302,310
+test,862,862:0,فندق,HOTEL#QUALITY,positive,0,4
+test,862,862:0,الغرف,ROOMS#DESIGN_FEATURES,positive,32,37
+test,862,862:0,غرفتين,ROOMS#COMFORT,positive,52,58
+test,862,862:1,الافطار,FOOD_DRINKS#QUALITY,positive,0,7
+test,862,862:1,القاعه,FACILITIES#COMFORT,negative,51,57
+test,862,862:2,NULL,HOTEL#GENERAL,positive,0,0
+test,862,862:2,NULL,HOTEL#PRICES,negative,0,0
+test,1838,1838:0,فندق,HOTEL#GENERAL,negative,5,9
+test,1838,1838:1,الثمن,HOTEL#PRICES,negative,41,46
+test,1838,1838:1,غرف,ROOMS#QUALITY,negative,48,51
+test,1838,1838:1,NULL,ROOMS#CLEANLINESS,negative,0,0
+test,1838,1838:2,سجادة,ROOMS_AMENITIES#CLEANLINESS,negative,0,5
+test,1838,1838:2,NULL,HOTEL#GENERAL,negative,0,0
+test,879,879:0,فندق,HOTEL#GENERAL,positive,31,35
+test,879,879:1,ناس,SERVICE#GENERAL,positive,0,3
+test,879,879:2,الخدمات,SERVICE#GENERAL,positive,57,64
+test,879,879:2,النظافه,HOTEL#CLEANLINESS,positive,66,73
+test,879,879:2,المعامله,HOTEL#MISCELLANEOUS,positive,75,83
+test,2197,2197:0,فندق,HOTEL#QUALITY,neutral,0,4
+test,2197,2197:1,فندق,LOCATION#GENERAL,positive,40,44
+test,2197,2197:2,الغرفة,ROOMS#GENERAL,positive,17,23
+test,2197,2197:2,الغرف,ROOMS#QUALITY,neutral,35,40
+test,2197,2197:3,الحمامات,ROOMS#QUALITY,negative,0,8
+test,2197,2197:3,حمام سباحة,FACILITIES#GENERAL,negative,31,41
+test,2197,2197:3,السعر,HOTEL#PRICES,negative,49,54
+test,2197,2197:4,الموقع,LOCATION#GENERAL,positive,0,6
+test,1390,1390:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1390,1390:0,فندق,HOTEL#GENERAL,positive,10,14
+test,1390,1390:0,مكان,LOCATION#GENERAL,positive,21,25
+test,1390,1390:0,الافطار,FOOD_DRINKS#STYLE_OPTIONS,positive,26,33
+test,1390,1390:0,لعاملين,SERVICE#GENERAL,positive,86,93
+test,1390,1390:0,الاطلاله,LOCATION#GENERAL,positive,174,182
+test,1390,1390:1,موظفين الاستقبال,SERVICE#GENERAL,negative,4,20
+test,1390,1390:1,نظافة,HOTEL#CLEANLINESS,positive,44,49
+test,1390,1390:1,الغرف,ROOMS#DESIGN_FEATURES,negative,98,103
+test,1684,1684:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1684,1684:1,الفنادق,LOCATION#GENERAL,positive,92,99
+test,1684,1684:1,NULL,HOTEL#GENERAL,positive,0,0
+test,1684,1684:2,تسجيل الدخول,HOTEL#MISCELLANEOUS,positive,10,22
+test,1684,1684:3,حسن التعامل,SERVICE#GENERAL,positive,0,11
+test,1684,1684:3,الخدمة,SERVICE#GENERAL,positive,13,19
+test,1684,1684:3,الغرف,ROOMS#GENERAL,positive,34,39
+test,1684,1684:3,المطاعم,FACILITIES#GENERAL,positive,71,78
+test,1684,1684:4,النادي الصحي,FACILITIES#QUALITY,positive,6,18
+test,1684,1684:5,الأكلات,FOOD_DRINKS#STYLE_OPTIONS,negative,24,31
+test,916,916:0,NULL,HOTEL#GENERAL,positive,0,0
+test,916,916:1,الصاله,ROOMS#DESIGN_FEATURES,positive,26,32
+test,916,916:1,الغرف,ROOMS#GENERAL,positive,66,71
+test,916,916:2,ممر,FACILITIES#DESIGN_FEATURES,positive,5,8
+test,916,916:3,المكان,LOCATION#GENERAL,positive,0,6
+test,1366,1366:0,صاحب المكان و موظفة الإستقبال,SERVICE#GENERAL,positive,0,29
+test,1366,1366:1,الإقامة,HOTEL#GENERAL,positive,6,13
+test,1366,1366:1,NULL,HOTEL#QUALITY,positive,0,0
+test,1304,1304:0,فريق عمل,HOTEL#MISCELLANEOUS,positive,0,8
+test,1304,1304:0,موقع,LOCATION#GENERAL,positive,16,20
+test,1304,1304:1,غرفة,ROOMS#DESIGN_FEATURES,positive,0,4
+test,1304,1304:1,NULL,ROOMS#CLEANLINESS,positive,0,0
+test,1304,1304:1,NULL,ROOMS#COMFORT,positive,0,0
+test,1304,1304:2,فريق العمل,HOTEL#MISCELLANEOUS,positive,0,10
+test,1304,1304:2,الخدمة,SERVICE#GENERAL,positive,30,36
+test,1304,1304:3,اتصال واي فاي,FACILITIES#MISCELLANEOUS,negative,8,21
+test,1304,1304:3,NULL,HOTEL#PRICES,positive,0,0
+test,630,630:0,طاقم الأعمال,SERVICE#GENERAL,negative,161,173
+test,630,630:0,فندقا,HOTEL#GENERAL,negative,212,217
+test,630,630:0,الفندق,HOTEL#COMFORT,negative,269,275
+test,1138,1138:0,طاقم الفندق,SERVICE#GENERAL,negative,22,33
+test,1138,1138:0,الغرفة,ROOMS#CLEANLINESS,negative,170,176
+test,1138,1138:0,أغطية السرير,ROOMS_AMENITIES#CLEANLINESS,negative,193,205
+test,1138,1138:0,صنابير الحمام,ROOMS_AMENITIES#QUALITY,negative,223,236
+test,1611,1611:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1611,1611:0,موقعه,LOCATION#GENERAL,positive,34,39
+test,1611,1611:1,الاستقبال,SERVICE#GENERAL,positive,0,9
+test,1611,1611:1,اللوبي,FACILITIES#GENERAL,positive,33,39
+test,1611,1611:2,الإفطار,FOOD_DRINKS#QUALITY,positive,1,8
+test,1611,1611:2,أكلهم,FOOD_DRINKS#QUALITY,positive,20,25
+test,1611,1611:2,سعر,HOTEL#PRICES,neutral,48,51
+test,1611,1611:2,التكاسي,ROOMS_AMENITIES#GENERAL,neutral,109,116
+test,1611,1611:2,الفندق,HOTEL#GENERAL,positive,178,184
+test,453,453:0,الإقامة,HOTEL#GENERAL,positive,0,7
+test,453,453:0,الموظفين,SERVICE#GENERAL,positive,35,43
+test,453,453:0,الاقامه,HOTEL#GENERAL,positive,67,74
+test,453,453:0,الفندق,HOTEL#GENERAL,neutral,87,93
+test,453,453:1,الموظفين,SERVICE#GENERAL,positive,21,29
+test,453,453:1,الشقة,ROOMS#CLEANLINESS,negative,75,80
+test,1319,1319:0,فندق,HOTEL#MISCELLANEOUS,negative,154,158
+test,1319,1319:1,خدمات,SERVICE#GENERAL,negative,7,12
+test,1319,1319:1,وسائل الراحة,HOTEL#COMFORT,negative,28,40
+test,1319,1319:1,NULL,HOTEL#QUALITY,negative,0,0
+test,358,358:0,الغرف,ROOMS#CLEANLINESS,negative,135,140
+test,358,358:1,وجبات الافطار,FOOD_DRINKS#QUALITY,negative,87,100
+test,448,448:0,فندق,HOTEL#GENERAL,positive,0,4
+test,448,448:0,السعر,HOTEL#PRICES,neutral,140,145
+test,448,448:0,الأنشطة,SERVICE#GENERAL,neutral,218,225
+test,210,210:0,السكن,FACILITIES#GENERAL,positive,0,5
+test,210,210:0,البحيرة,LOCATION#GENERAL,positive,38,45
+test,210,210:0,تذاكر مجانية,FACILITIES#PRICES,positive,118,130
+test,210,210:0,المنطقة,FACILITIES#GENERAL,positive,208,215
+test,473,473:0,منتجع,FACILITIES#GENERAL,positive,43,48
+test,1998,1998:0,فندق,HOTEL#GENERAL,negative,0,4
+test,1998,1998:0,NULL,HOTEL#QUALITY,negative,0,0
+test,1998,1998:1,ميدان تقسيم,LOCATION#GENERAL,positive,65,76
+test,1998,1998:2,نظافة الفندق,HOTEL#CLEANLINESS,negative,4,16
+test,1998,1998:3,الاقامة,HOTEL#DESIGN_FEATURES,negative,64,71
+test,1998,1998:3,NULL,HOTEL#QUALITY,negative,0,0
+test,1998,1998:4,الطاقم,SERVICE#GENERAL,negative,0,6
+test,2074,2074:0,فندقٌ,HOTEL#COMFORT,negative,30,35
+test,2074,2074:0,غرف,ROOMS#DESIGN_FEATURES,negative,143,146
+test,2074,2074:0,خدمةٌ,SERVICE#GENERAL,negative,166,171
+test,2074,2074:0,الموقع,LOCATION#GENERAL,positive,187,193
+test,1410,1410:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1410,1410:0,الفندق,LOCATION#GENERAL,positive,24,30
+test,1410,1410:0,الغرف,ROOMS#CLEANLINESS,positive,107,112
+test,1410,1410:0,المنطقة,LOCATION#GENERAL,positive,165,172
+test,1410,1410:0,الموظفين,SERVICE#GENERAL,positive,180,188
+test,1410,1410:1,NULL,FACILITIES#GENERAL,positive,0,0
+test,1410,1410:2,بوفيه,FOOD_DRINKS#QUALITY,positive,0,5
+test,1410,1410:2,خدمة,SERVICE#GENERAL,positive,14,18
+test,1410,1410:2,سعر,FOOD_DRINKS#PRICES,positive,25,28
+test,1961,1961:0,NULL,HOTEL#GENERAL,negative,0,0
+test,1961,1961:1,الفندق,HOTEL#MISCELLANEOUS,negative,9,15
+test,1961,1961:1,غرف,ROOMS#PRICES,positive,24,27
+test,1961,1961:2,النظافة,HOTEL#CLEANLINESS,negative,0,7
+test,1961,1961:2,الإضاءة,HOTEL#MISCELLANEOUS,negative,19,26
+test,1961,1961:2,الخدمة,SERVICE#GENERAL,negative,28,34
+test,1961,1961:3,NULL,HOTEL#GENERAL,negative,0,0
+test,2015,2015:0,الحمام,ROOMS#CLEANLINESS,negative,17,23
+test,2015,2015:0,الموظفين,SERVICE#GENERAL,negative,93,101
+test,2015,2015:1,الفندق,HOTEL#COMFORT,negative,4,10
+test,2015,2015:2,المياه,HOTEL#MISCELLANEOUS,negative,10,16
+test,418,418:0,فندق,HOTEL#COMFORT,positive,0,4
+test,418,418:0,خدمت,SERVICE#GENERAL,positive,16,20
+test,418,418:0,فندق,HOTEL#COMFORT,positive,29,33
+test,418,418:0,غرف,ROOMS#CLEANLINESS,positive,80,83
+test,418,418:0,بحر,LOCATION#GENERAL,positive,120,123
+test,418,418:1,خدمة الفندق,SERVICE#GENERAL,positive,0,11
+test,418,418:1,اداره,SERVICE#GENERAL,positive,55,60
+test,620,620:0,فندق,HOTEL#MISCELLANEOUS,positive,0,4
+test,620,620:0,الأسعار,HOTEL#PRICES,neutral,75,82
+test,620,620:0,موقع,LOCATION#GENERAL,positive,135,139
+test,620,620:1,فندق,HOTEL#CLEANLINESS,neutral,0,4
+test,620,620:1,الموظفون,SERVICE#GENERAL,neutral,29,37
+test,1541,1541:0,موقع,LOCATION#GENERAL,positive,0,4
+test,1541,1541:0,الفندق,HOTEL#GENERAL,positive,19,25
+test,1541,1541:0,الغرف,ROOMS#CLEANLINESS,positive,41,46
+test,1541,1541:0,البوفيه,FOOD_DRINKS#QUALITY,positive,54,61
+test,1541,1541:0,التعامل,SERVICE#GENERAL,positive,212,219
+test,1532,1532:0,الطعام,FOOD_DRINKS#STYLE_OPTIONS,positive,151,157
+test,1532,1532:0,خدمة,SERVICE#GENERAL,positive,165,169
+test,1532,1532:1,فندق,HOTEL#GENERAL,positive,0,4
+test,1532,1532:1,صالة ألعاب رياضية,FACILITIES#DESIGN_FEATURES,neutral,124,141
+test,1532,1532:1,الفندق,LOCATION#GENERAL,positive,158,164
+test,958,958:0,فندق,HOTEL#CLEANLINESS,positive,0,4
+test,958,958:0,موظفين,SERVICE#GENERAL,positive,17,23
+test,958,958:0,سعره,HOTEL#PRICES,positive,116,120
+test,958,958:0,موقعه,LOCATION#GENERAL,positive,143,148
+test,958,958:1,غرفه,ROOMS#QUALITY,neutral,101,105
+test,958,958:1,حمام,ROOMS#DESIGN_FEATURES,positive,134,138
+test,1642,1642:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1642,1642:0,فندق,HOTEL#GENERAL,positive,14,18
+test,1642,1642:0,الخدمة,SERVICE#GENERAL,positive,45,51
+test,1642,1642:0,خدمة الغرف,SERVICE#GENERAL,neutral,89,99
+test,1642,1642:0,العاملين,SERVICE#GENERAL,positive,113,121
+test,1014,1014:0,إقامة,HOTEL#GENERAL,neutral,5,10
+test,1014,1014:0,الموقع,LOCATION#GENERAL,negative,18,24
+test,1014,1014:1,إقامة,HOTEL#GENERAL,neutral,31,36
+test,1014,1014:2,أماكن الاهتمام,FACILITIES#GENERAL,negative,18,32
+test,1014,1014:3,مناشف,ROOMS_AMENITIES#MISCELLANEOUS,positive,22,27
+test,1014,1014:3,الموقع,ROOMS_AMENITIES#CLEANLINESS,negative,73,79
+test,1014,1014:3,NULL,LOCATION#GENERAL,negative,0,0
+test,2020,2020:0,NULL,HOTEL#GENERAL,negative,0,0
+test,2020,2020:1,الفندق,HOTEL#GENERAL,positive,4,10
+test,2020,2020:2,مستوى الطعام,FOOD_DRINKS#QUALITY,neutral,6,18
+test,2020,2020:3,موظفي مكتب الاستقبال,SERVICE#GENERAL,negative,1,21
+test,2020,2020:4,مكيف الهواء,ROOMS_AMENITIES#GENERAL,negative,0,11
+test,2020,2020:5,فندق,HOTEL#QUALITY,negative,17,21
+test,2238,2238:0,حديقة حيوان,LOCATION#GENERAL,positive,6,17
+test,2238,2238:0,مجمع تسوق,FACILITIES#GENERAL,positive,53,62
+test,2238,2238:0,مطاعمَ,FACILITIES#GENERAL,positive,69,75
+test,2238,2238:0,متاجر,FACILITIES#GENERAL,positive,119,124
+test,2238,2238:0,NULL,FACILITIES#GENERAL,positive,0,0
+test,2238,2238:1,خدمة الإنترنت,FACILITIES#PRICES,negative,20,33
+test,2238,2238:2,وجبة,FOOD_DRINKS#MISCELLANEOUS,negative,7,11
+test,2238,2238:2,خدمة الخادمة,FOOD_DRINKS#PRICES,negative,89,101
+test,2238,2238:2,NULL,SERVICE#GENERAL,negative,0,0
+test,2238,2238:3,المكان,HOTEL#CLEANLINESS,positive,27,33
+test,2238,2238:3,خدمة الإفطار,FOOD_DRINKS#MISCELLANEOUS,positive,47,59
+test,2240,2240:0,موقع,HOTEL#GENERAL,negative,33,37
+test,2240,2240:0,خدمات,LOCATION#GENERAL,positive,73,78
+test,2240,2240:0,NULL,SERVICE#GENERAL,negative,0,0
+test,2240,2240:0,NULL,HOTEL#QUALITY,negative,0,0
+test,2240,2240:1,الأثاث,ROOMS#CLEANLINESS,negative,0,6
+test,2240,2240:1,طاقم خدمة,ROOMS#QUALITY,negative,25,34
+test,2240,2240:1,NULL,SERVICE#GENERAL,negative,0,0
+test,2240,2240:2,صندوق الخزنة,ROOMS#QUALITY,negative,0,12
+test,2240,2240:2,السجادة,ROOMS_AMENITIES#CLEANLINESS,negative,20,27
+test,2240,2240:2,الغلاية,ROOMS_AMENITIES#QUALITY,negative,42,49
+test,2240,2240:2,الثلاجة,ROOMS_AMENITIES#QUALITY,negative,59,66
+test,2240,2240:3,طاقم خدمة الغرف,SERVICE#GENERAL,negative,18,33
+test,2240,2240:4,الفندق,HOTEL#GENERAL,negative,38,44
+test,1766,1766:0,المكان,LOCATION#GENERAL,positive,0,6
+test,1766,1766:0,المُضيف,SERVICE#GENERAL,positive,8,15
+test,1766,1766:0,المضيف,SERVICE#GENERAL,positive,32,38
+test,1766,1766:0,الإفطار,FOOD_DRINKS#QUALITY,positive,74,81
+test,1766,1766:1,الفندق,HOTEL#DESIGN_FEATURES,positive,33,39
+test,1766,1766:1,NULL,HOTEL#COMFORT,positive,0,0
+test,1766,1766:2,الإفطار,FOOD_DRINKS#QUALITY,positive,0,7
+test,1766,1766:3,ساحة البلدة,LOCATION#GENERAL,positive,53,64
+test,1766,1766:3,المكان,LOCATION#GENERAL,positive,79,85
+test,314,314:0,المكان,HOTEL#CLEANLINESS,positive,139,145
+test,314,314:0,الخدمة,SERVICE#GENERAL,neutral,148,154
+test,314,314:0,الشقة,ROOMS#GENERAL,positive,43,48
+test,518,518:0,الفندق,HOTEL#GENERAL,negative,0,6
+test,518,518:0,الفندق,HOTEL#GENERAL,neutral,59,65
+test,518,518:0,الفندق,HOTEL#COMFORT,positive,138,144
+test,185,185:0,الموقع,LOCATION#GENERAL,positive,0,6
+test,185,185:0,شقة فندقية,ROOMS#GENERAL,positive,12,22
+test,185,185:0,موقعٍ,LOCATION#GENERAL,positive,38,43
+test,185,185:0,الشقة,ROOMS#DESIGN_FEATURES,positive,245,250
+test,1084,1084:0,بتكييف هواء,ROOMS_AMENITIES#GENERAL,negative,20,31
+test,1084,1084:1,فريق عمل,SERVICE#GENERAL,positive,0,8
+test,1084,1084:1,خدمة إنترنت,FACILITIES#PRICES,positive,15,26
+test,1386,1386:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1386,1386:0,الاقامة,HOTEL#GENERAL,positive,11,18
+test,1386,1386:0,تعامل الموظفين,SERVICE#GENERAL,positive,27,41
+test,1386,1386:1,الغرفه,ROOMS#COMFORT,positive,1,7
+test,1386,1386:1,بوفيه الافطار,FOOD_DRINKS#QUALITY,positive,15,28
+test,1386,1386:2,الخدمة,SERVICE#GENERAL,positive,1,7
+test,1386,1386:2,النظافة,HOTEL#CLEANLINESS,positive,20,27
+test,1386,1386:3,فندق,HOTEL#GENERAL,positive,0,4
+test,1386,1386:3,كبير الموظفين,SERVICE#GENERAL,positive,18,31
+test,374,374:0,الفندق,HOTEL#GENERAL,positive,30,36
+test,374,374:0,الغرف,ROOMS#GENERAL,neutral,77,82
+test,374,374:0,العاملين,SERVICE#GENERAL,positive,94,102
+test,1977,1977:0,السجاد,HOTEL#CLEANLINESS,negative,20,26
+test,1977,1977:0,NULL,HOTEL#CLEANLINESS,negative,0,0
+test,1977,1977:0,NULL,ROOMS_AMENITIES#CLEANLINESS,negative,0,0
+test,1977,1977:1,إنذارات الحريق,HOTEL#COMFORT,negative,0,14
+test,1977,1977:2,البواب,SERVICE#GENERAL,negative,0,6
+test,1977,1977:2,NULL,HOTEL#PRICES,negative,0,0
+test,1660,1660:0,خدمة,SERVICE#GENERAL,positive,0,4
+test,1660,1660:0,العاملين,SERVICE#GENERAL,positive,220,228
+test,1534,1534:0,مخيم,FACILITIES#GENERAL,positive,0,4
+test,1534,1534:0,الموظفون,SERVICE#GENERAL,positive,55,63
+test,1534,1534:0,الغرف,ROOMS#PRICES,neutral,116,121
+test,1534,1534:1,الموقع,LOCATION#GENERAL,neutral,106,112
+test,1472,1472:0,فندق,HOTEL#GENERAL,positive,0,4
+test,1472,1472:0,فندق,HOTEL#GENERAL,positive,9,13
+test,1472,1472:0,فريق العمال,SERVICE#GENERAL,positive,29,40
+test,1472,1472:0,الإفطار,FOOD_DRINKS#STYLE_OPTIONS,positive,80,87
+test,1472,1472:0,لأكل,FOOD_DRINKS#PRICES,positive,101,105
+test,1472,1472:0,النضافة,HOTEL#CLEANLINESS,positive,146,153
+test,1472,1472:0,الخدمة,SERVICE#GENERAL,positive,160,166
+test,1472,1472:0,الهدوء,HOTEL#COMFORT,positive,168,174
+test,1472,1472:0,موقع,LOCATION#GENERAL,positive,175,179
+test,1472,1472:1,الانترنت,ROOMS_AMENITIES#QUALITY,negative,28,36
+test,1472,1472:1,الحمام التركي,FACILITIES#MISCELLANEOUS,neutral,80,93
+test,1472,1472:1,صالة الرياضة,FACILITIES#MISCELLANEOUS,neutral,95,107
+test,2022,2022:0,معاملة,SERVICE#GENERAL,negative,47,53
+test,2022,2022:0,اكل,FOOD_DRINKS#QUALITY,negative,76,79
+test,2022,2022:1,المعاملة,SERVICE#GENERAL,negative,0,8
+test,2022,2022:2,الفندق,LOCATION#GENERAL,positive,13,19
+test,2022,2022:2,سوهو سكوير,LOCATION#GENERAL,positive,41,51
+test,2022,2022:3,الغرف,ROOMS#GENERAL,positive,2,7
+test,2022,2022:4,شاطىء,FACILITIES#GENERAL,positive,6,11
+test,1226,1226:0,طاقم,HOTEL#COMFORT,positive,6,10
+test,1226,1226:0,عرض,SERVICE#GENERAL,positive,33,36
+test,1226,1226:0,NULL,HOTEL#GENERAL,positive,0,0
+test,1226,1226:1,الغرف,LOCATION#GENERAL,positive,0,5
+test,1226,1226:1,الفطور,FOOD_DRINKS#STYLE_OPTIONS,negative,61,67
+test,1226,1226:2,الرسوم,HOTEL#PRICES,positive,0,6
+test,1226,1226:2,الخدمة,SERVICE#GENERAL,positive,21,27
+test,1226,1226:3,NULL,FACILITIES#GENERAL,positive,0,0
+test,1226,1226:4,NULL,HOTEL#GENERAL,positive,0,0
+test,1226,1226:4,NULL,HOTEL#PRICES,positive,0,0
+test,1865,1865:0,السرير,ROOMS#QUALITY,negative,42,48
+test,1865,1865:0,الحمام,ROOMS#CLEANLINESS,negative,106,112
+test,1865,1865:0,المعامله,SERVICE#GENERAL,negative,137,145
+test,1865,1865:1,NULL,HOTEL#QUALITY,negative,0,0
+test,1769,1769:0,فندق,HOTEL#DESIGN_FEATURES,positive,0,4
+test,1769,1769:0,موقع,LOCATION#GENERAL,positive,18,22
+test,1769,1769:1,الحدائق,FACILITIES#GENERAL,positive,45,52
+test,1769,1769:1,الموقع,LOCATION#GENERAL,positive,61,67
+test,1769,1769:2,الموظفون,SERVICE#GENERAL,positive,1,9
+test,1769,1769:2,الإفطار,FOOD_DRINKS#STYLE_OPTIONS,positive,26,33
+test,1769,1769:2,المناطق العامة,FACILITIES#GENERAL,positive,41,55
+test,1769,1769:2,الغرفة,ROOMS#DESIGN_FEATURES,positive,64,70
+test,1769,1769:3,بالمدفأة,ROOMS_AMENITIES#DESIGN_FEATURES,positive,8,16
+test,1769,1769:3,سرير,ROOMS_AMENITIES#COMFORT,positive,76,80
+test,1769,1769:4,التاكسي,FACILITIES#DESIGN_FEATURES,positive,6,13
+test,1949,1949:0,NULL,SERVICE#GENERAL,negative,0,0
+test,1949,1949:1,الفندق,HOTEL#GENERAL,negative,18,24
+test,1949,1949:1,خدمة الغرف,SERVICE#GENERAL,negative,97,107
+test,54,54:0,فندق,HOTEL#GENERAL,positive,0,4
+test,54,54:0,الفندق,HOTEL#GENERAL,positive,10,16
+test,54,54:0,خدمه,SERVICE#GENERAL,positive,100,104
+test,54,54:1,العاملين,SERVICE#GENERAL,positive,14,22
+test,54,54:1,الخدمة,SERVICE#GENERAL,positive,33,39
+test,54,54:1,الفندق,HOTEL#GENERAL,positive,26,32
+test,1712,1712:0,طاقم العمل,SERVICE#GENERAL,positive,107,117
+test,1712,1712:0,التصميم,HOTEL#DESIGN_FEATURES,positive,119,126
+test,1424,1424:0,طاقم الضيافة,SERVICE#GENERAL,negative,5,17
+test,1424,1424:0,مكانه,LOCATION#GENERAL,negative,73,78
+test,1424,1424:0,طاقم الضيافة,SERVICE#GENERAL,negative,95,107
+test,1424,1424:1,NULL,ROOMS_AMENITIES#QUALITY,negative,0,0
+test,596,596:0,السمك والربيان,FOOD_DRINKS#QUALITY,positive,51,65
+test,596,596:0,طعم,FOOD_DRINKS#QUALITY,positive,6,9
+test,596,596:0,السعر,HOTEL#PRICES,negative,228,233
+test,498,498:0,الفندق,HOTEL#GENERAL,positive,95,101
+test,498,498:0,الخدمة,SERVICE#GENERAL,positive,109,115
+test,498,498:0,موقع,LOCATION#GENERAL,positive,124,128
+test,498,498:1,الفطور,FOOD_DRINKS#STYLE_OPTIONS,positive,0,6
+test,498,498:2,فندق,HOTEL#GENERAL,positive,22,26
+test,498,498:2,سعر,HOTEL#PRICES,positive,33,36
+test,1519,1519:0,إدارة,SERVICE#GENERAL,neutral,36,41
+test,250,250:0,الإنترنت,FACILITIES#PRICES,positive,108,116
+test,250,250:0,الأطباق,FOOD_DRINKS#QUALITY,positive,199,206
+test,250,250:0,بار,ROOMS_AMENITIES#GENERAL,neutral,228,231
+test,495,495:0,فندق,HOTEL#GENERAL,positive,0,4
+test,495,495:0,موقع,LOCATION#GENERAL,positive,65,69
+test,495,495:1,الفندق,LOCATION#GENERAL,positive,0,6
+test,495,495:2,فريق عمل,SERVICE#GENERAL,positive,0,8
+test,495,495:3,وجبة الفطور,FOOD_DRINKS#QUALITY,positive,0,11
+test,495,495:4,السعر,HOTEL#PRICES,neutral,0,5
+test,2055,2055:0,فندق,HOTEL#GENERAL,negative,6,10
+test,2055,2055:1,الاصطاف,SERVICE#GENERAL,positive,11,18
+test,2055,2055:1,العاملين,SERVICE#GENERAL,positive,20,28
+test,1500,1500:0,موظفو الاستقبال,SERVICE#GENERAL,negative,0,15
+test,404,404:0,فندق,HOTEL#GENERAL,positive,0,4
+test,404,404:0,موقع,LOCATION#GENERAL,positive,10,14
+test,404,404:1,غرف الفندق,ROOMS#DESIGN_FEATURES,positive,0,10
+test,404,404:1,بوفيه الفطور,FOOD_DRINKS#QUALITY,positive,75,87
+test,404,404:1,العاملين,SERVICE#GENERAL,positive,114,122
+test,1254,1254:0,NULL,HOTEL#GENERAL,positive,0,0
+test,1254,1254:1,الطعام,FOOD_DRINKS#QUALITY,positive,0,6
+test,1254,1254:1,بوفيه,FOOD_DRINKS#QUALITY,positive,18,23
+test,1254,1254:2,فريق العمل,SERVICE#GENERAL,negative,0,10
+test,1254,1254:3,غرف,ROOMS#DESIGN_FEATURES,positive,0,3
+test,1254,1254:4,NULL,HOTEL#COMFORT,negative,0,0
+test,1254,1254:5,موقع,LOCATION#GENERAL,positive,5,9
+test,1254,1254:5,السعر,HOTEL#PRICES,positive,182,187
+test,422,422:0,الموقع,LOCATION#GENERAL,positive,50,56
+test,422,422:0,الغرفة,ROOMS#DESIGN_FEATURES,negative,77,83
+test,422,422:0,النظافة,ROOMS#CLEANLINESS,negative,85,92
+test,422,422:0,التكييف,ROOMS_AMENITIES#MISCELLANEOUS,negative,99,106
+test,422,422:1,الحمام,FACILITIES#GENERAL,negative,19,25
+test,422,422:2,السعر,HOTEL#PRICES,negative,0,5
+test,653,653:0,الاستقبال,SERVICE#GENERAL,positive,87,96
+test,653,653:1,المخيم,FACILITIES#GENERAL,positive,79,85
+test,1709,1709:0,المياه,FACILITIES#GENERAL,negative,50,56
+test,1709,1709:1,المناشف,ROOMS_AMENITIES#QUALITY,negative,15,22
+test,1709,1709:2,الموقع,HOTEL#GENERAL,negative,75,81
+test,1709,1709:2,وجبة الإفطار,LOCATION#GENERAL,positive,83,95
+test,1709,1709:2,NULL,FOOD_DRINKS#QUALITY,positive,0,0
+test,516,516:0,إقامة,HOTEL#GENERAL,positive,0,5
+test,516,516:0,الاستقبال,SERVICE#GENERAL,positive,116,125
+test,516,516:0,الخدمة,SERVICE#GENERAL,positive,133,139
+test,516,516:0,الإفطار,FOOD_DRINKS#STYLE_OPTIONS,positive,149,156
+test,516,516:1,الغرف,ROOMS#DESIGN_FEATURES,positive,0,5
+test,516,516:1,دورات المياة,ROOMS#QUALITY,positive,13,25
+test,516,516:1,المسبح,FACILITIES#DESIGN_FEATURES,negative,60,66
+test,516,516:1,واي فاي,FACILITIES#PRICES,negative,118,125

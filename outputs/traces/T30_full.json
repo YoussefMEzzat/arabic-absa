@@ -1,0 +1,27 @@
+{
+ "question": "إيه رقم موبايل مدير فندق مكة هيلتون؟",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: The data does not contain contact details or phone numbers of hotel managers.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "إيه رقم موبايل مدير فندق مكة هيلتون؟",
+  "mode": "full",
+  "total_seconds": 3.4,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: The data does not contain contact details or phone numbers of hotel managers. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 3.36
+   }
+  ]
+ }
+}

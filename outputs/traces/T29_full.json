@@ -1,0 +1,27 @@
+{
+ "question": "سعر الليلة في هيلتون جدة كام ريال؟",
+ "mode": "full",
+ "status": "unanswerable",
+ "answer": "**الخلاصة:** لا يمكن الإجابة: Our data does not contain room prices in money or any numerical pricing information.",
+ "tool_calls": 0,
+ "tools_used": [],
+ "cited_ids": [],
+ "retrieved_ids": [],
+ "verification": null,
+ "trace": {
+  "question": "سعر الليلة في هيلتون جدة كام ريال؟",
+  "mode": "full",
+  "total_seconds": 3.1,
+  "steps": [
+   {
+    "step": 1,
+    "role": "Planner",
+    "thought": "status=unanswerable: Our data does not contain room prices in money or any numerical pricing information. | steps=[]",
+    "tool": null,
+    "args": null,
+    "result": null,
+    "seconds": 3.07
+   }
+  ]
+ }
+}
