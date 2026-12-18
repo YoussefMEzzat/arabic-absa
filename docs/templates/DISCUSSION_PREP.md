@@ -34,9 +34,9 @@
   جملة test، {{int:data.semeval.train.opinions}} و {{int:data.semeval.test.opinions}} opinion. اخترناها لأنها
   benchmark رسمي بـ test set ثابت، فنقدر نقارن بأبحاث منشورة.
 * **الـ traps اللي لقيناها وحلناها:**
-  - `target="NULL"` ({{int:data.traps.null_targets_train}} في train) = aspect ضمني. بنستخدمه في A و B، ومش في C.
+  - `target="NULL"` ({{int:data.traps.null_targets_train}} في train) معناه إن مفيش كلمة محددة للهدف. بنحتفظ بالـ category في A و B، وفي C مش بنضيف span للهدف الضمني.
   - نفس الـ category بـ polarity متعارضة في نفس الجملة ({{data.traps.conflict_pairs_train}} في train،
-    {{data.traps.conflict_pairs_test}} في test): شلناها من تدريب B بس، وسبناها في الـ test عشان تتحسب علينا (أمانة).
+    {{data.traps.conflict_pairs_test}} في test). في B استبعدنا الأزواج المتعارضة من train وdev، وقيّمنا على كل الـ {{int:data.semeval.test.opinions}} رأي في test.
   - {{data.traps.targets_not_on_word_boundary_pct}}% من الـ targets مش على حدود كلمة (الواو والباء لازقين):
     عشان كده الـ labels بتاعة C معمولة بالـ **character offsets** بتاعة الـ tokenizer، مش بالكلمات.
   - الـ offsets على النص الخام، فـ C بيشتغل على النص الخام.
@@ -44,16 +44,17 @@
   - جمل `OutOfScope` ({{data.traps.out_of_scope_train}} في train) مالهاش labels: شلناها من الـ train.
 * **Train/dev split:** 85/15 **grouped by review id** ({{int:data.splits.train.sentences}} / {{int:data.splits.dev.sentences}}
   جملة)، عشان جمل نفس الريفيو متبقاش في الناحيتين. أي tuning على dev بس.
-  البديل المرفوض: random split على مستوى الجملة، لأنه بيسرّب أسلوب نفس الكاتب.
+  الـ review ID بيفصل المراجعات، لكنه مش معرّف للكاتب. لقينا {{data.train_dev_overlap.distinct_texts}} نصوص متكررة بين مراجعات مختلفة في train وdev. مفيش تطابق نصي مع test بعد التنقية.
 * **HARD:** الملف الـ unbalanced (مش الـ balanced) لأن الـ balanced متلعب فيه ومفيهوش 3 نجوم، فالنسب منه تضلل المدير.
-  شلنا التكرار جوه كل فندق، وفصلنا العنوان ("استثنائي.") عن النص لأنه بيعكس التقييم مش رأي في جانب. اخترنا 20 فندق
-  عندهم 500+ ريفيو على مسافات متساوية من ترتيب متوسط التقييم (من الأسوأ للأحسن)، و 300 ريفيو عشوائي من كل واحد.
+  شلنا تكرار المراجعة الكاملة داخل كل فندق قبل فصل العنوان. بعد الفصل لقينا {{data.hard.repeated_bodies_within_hotel}} تكرار في المتن داخل نفس الفندق بعناوين مختلفة.
+  اخترنا {{data.hard.sample_hotels}} فندق عندهم 500 مراجعة أو أكتر من ترتيب متوسط التقييم، و{{data.hard.reviews_per_hotel}} مراجعة من كل فندق. نسبة الأربع والخمس نجوم {{f2:data.hard.four_five_star_pct}}% في العينة. كل فندق له نفس الوزن، فمينفعش نعمم النسبة على كل الفنادق.
 
 ### الـ preprocessing (section 4)
 * **Light cleaning:** URLs، emails، HTML، control chars، التطويل، تكرار الحروف (`جمييييل` -> `جمييل`)، المسافات.
 * **Aggressive normalization** (أ/إ/آ -> ا، ى -> ي، ة -> ه، تشكيل) عملناها **ablation** مش افتراض.
-  النتيجة: {{ablation_preprocessing.0.task}} للـ SVM اتغير بـ {{ablation_preprocessing.0.delta}}، و
-  {{ablation_preprocessing.3.task}} للـ {{ablation_preprocessing.3.model}} اتغير بـ {{ablation_preprocessing.3.delta}}.
+  بنحسب الفرق بطرح نتيجة التنظيف الخفيف من نتيجة التطبيع الأقوى. في test، الـ {{ablation_preprocessing.0.task}} للـ SVM اتغير بـ +{{f4:ablation_preprocessing.0.delta}}، ولـ {{ablation_preprocessing.3.model}} اتغير بـ {{f4:ablation_preprocessing.3.delta}}.
+  على seed 42، الـ dev macro-F1 المسجّل أثناء التدريب زاد بـ {{f4:ablation_preprocessing.5.delta}} لكن الـ test macro-F1 قلّ (الفرق {{f4:ablation_preprocessing.4.delta}}). دي مقارنة على seed واحد. الموديل النهائي لـ A اتختار على dev من بين 3 seeds وهو seed 43.
+  عشان نقيس تأثير التكرار، ثبّتنا عتبة كل نسخة وقارنّا التنبؤات المحفوظة على {{preprocessing_sensitivity.n_full}} جملة dev وعلى {{preprocessing_sensitivity.n_filtered}} بعد استبعاد المتكرر. الفرق في macro-F1 كان {{f6:preprocessing_sensitivity.delta.full}} وبقى {{f6:preprocessing_sensitivity.delta.filtered}}. اختيار الموديل الأصلي لسه مبني على dev كاملة.
 * **مش بنشيل كلمات النفي** (لا، مش، ليس، غير، مو، ما) أبدا: "الغرفة مش نظيفة" من غير "مش" بتقلب المعنى. فيه assert في الكود.
 * **ليه مفيش stemming ولا stopword removal للـ Transformers؟** لأن الـ WordPiece vocabulary اتعلم على نص عادي، والـ attention
   بيستخدم كلمات زي "بس" و"لكن" و"جدا" كـ context. والـ stemming كمان بيبوّظ الـ offsets بتاعة C.
@@ -171,14 +172,14 @@
 17. **الـ conflicting pairs؟** شلناها من تدريب B، وسبناها في الـ test فبتتحسب علينا: الموديل يدي إجابة واحدة والـ gold فيه اتنين.
 18. **إزاي اتأكدتوا إن مفيش leakage؟** split بالـ review id، شيلنا الـ 5 جمل المتكررة، والـ test اتلمس مرة لكل موديل نهائي.
 19. **الـ bootstrap بيقول إيه؟** فرق Task A عن الـ SVM بين {{bootstrap.A_gap_vs_svm.ci_low}} و {{bootstrap.A_gap_vs_svm.ci_high}}.
-20. **الـ preprocessing ablation طلع إيه؟** شوفوا 8.5: الـ delta للـ Transformer في Task A = {{ablation_preprocessing.3.delta}}.
+20. **الـ preprocessing ablation طلع إيه؟** في 8.5، فرق الـ test micro-F1 لـ AraBERT في Task A كان {{f4:ablation_preprocessing.3.delta}}. التطبيع الأقوى مفيش دليل إنه أفضل في كل الحالات.
     التوحيد الكتير بيشيل معلومة الـ Transformer اتدرب عليها.
 21. **ليه max length 128؟** الجمل قصيرة (الـ percentiles مطبوعة في section 3)، و 128 sub-word token بتغطي أغلبها وأسرع ومناسبة لـ 6 GB GPU.
 22. **ليه fp16؟** نص الذاكرة وأسرع على الـ GPU، والأوزان المحفوظة fp16 (حجم أصغر).
 23. **إزاي بتختاروا الـ epoch؟** early stopping على dev (patience 2)، وبنحفظ أحسن state.
 24. **ليه lr مختلف لـ A؟** بـ 3e-5 الـ dev macro-F1 كان لسه طالع عند آخر epoch، فرفعناه لـ 5e-5 (القرار على dev، والـ log موجود).
-25. **الـ error analysis طلع إيه؟** {{error_analysis.n_labelled}} غلطة متقسمة على مجموعات (dialect، negation، implicit، mixed، annotation noise، other).
-    التصنيف مبدئي، ولسه لازم نراجعه بنفسنا (TODO_HUMANS).
+25. **الـ error analysis طلع إيه؟** العينة فيها {{error_analysis.n_labelled}} خطأ من {{error_analysis.n_sentences}} جملة، منهم 60 رأي في B و30 قرار تصنيف في A. النسب بتوصف العينة بس.
+    في الجملة 373:0، «الخدمة» و«طقم الريسيبشن» رأيين مختلفين بنفس الفئة والتنبؤ. بنفرق بينهم برقم الرأي في ملف الاختبار. التصنيف مبدئي، واقتراحات المراجعة في `data/error_analysis_review.csv` مستنية تأكيد حسن.
 26. **HARD ليه unbalanced؟** الـ balanced متلعب فيه ومفيهوش 3 نجوم، فالنسب منه غلط للمدير.
 27. **ليه شلتوا عنوان الريفيو؟** "استثنائي." بيعكس التقييم مش جانب معين، ولو دخل الموديل هيحسب إيجابي على جانب مش موجود.
 28. **ليه Spearman مع النجوم ضعيف نسبيا ({{f2:corpus.hard_rating_check.spearman_rho}})؟** النجوم noisy، والريفيو الإيجابي

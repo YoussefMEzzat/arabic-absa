@@ -223,6 +223,11 @@ def save_fig(fig, name):
 # Source: <https://github.com/msmadi/ABSA-Hotels> (MIT licence). We use only
 # `AR_Hotels_Train_SB1.xml` (train) and `AR_HOTE_SB1_TEST.xml.gold` (test). Each sentence carries zero or more
 # opinions `(target, category, polarity, from, to)`, where `from/to` are character offsets in the raw text.
+#
+# **Reproduction note.** The saved outputs for sections 3, 4, 8.5 and 8.7 were refreshed separately
+# with `python tools/check_hassan.py --refresh`. The check uses the packaged data, training log and
+# cached predictions. It fits only the two aggressive SVM baselines. Other sections keep their
+# original execution outputs.
 
 # %%
 import csv
@@ -234,7 +239,7 @@ SEMEVAL_DIR = DATA_DIR / "raw" / "semeval" / "SemEval2016_arabic" / "SemEval2016
 TRAIN_XML = SEMEVAL_DIR / "AR_Hotels_Train_SB1.xml"
 TEST_XML = SEMEVAL_DIR / "AR_HOTE_SB1_TEST.xml.gold"
 
-if not TRAIN_XML.exists():
+if not TRAIN_XML.exists() or not TEST_XML.exists():
     zip_path = DATA_DIR / "raw" / "semeval" / "SemEval2016_arabic.zip"
     zip_path.parent.mkdir(parents=True, exist_ok=True)
     urllib.request.urlretrieve("https://github.com/msmadi/ABSA-Hotels/raw/master/SemEval2016_arabic.zip", zip_path)
@@ -262,7 +267,27 @@ def parse_semeval(path, split):
 train_sents_full, train_ops_full = parse_semeval(TRAIN_XML, "train")
 test_sents, test_ops = parse_semeval(TEST_XML, "test")
 
-# The numbers we verified by hand; if any of them changes, stop here.
+def validate_semeval(sents, ops):
+    """Check keys and offsets against unmodified XML text, before any filtering."""
+    assert sents.sid.is_unique and sents[["sid", "rid", "text"]].notna().all().all()
+    assert sents.text.str.strip().ne("").all()
+    by_id = sents.set_index("sid")
+    assert ops.sid.isin(by_id.index).all() and ops.rid.eq(ops.sid.map(by_id.rid)).all()
+    assert not ops.sid.isin(sents.loc[sents.out_of_scope, "sid"]).any()
+    assert ops.target.notna().all() and ops.category.notna().all()
+    for r in ops.itertuples():
+        raw_text = by_id.at[r.sid, "text"]
+        if r.target == "NULL":
+            assert r.start == r.end == 0, r.sid
+        else:
+            assert 0 <= r.start < r.end <= len(raw_text) and raw_text[r.start:r.end] == r.target, r.sid
+    return {"reviews": int(sents.rid.nunique()), "sentences": len(sents), "opinions": len(ops),
+            **ops.polarity.value_counts().to_dict()}
+
+
+train_stats = validate_semeval(train_sents_full, train_ops_full)
+test_stats = validate_semeval(test_sents, test_ops)
+# Reference totals for the two official XML files.
 assert (train_sents_full.rid.nunique(), len(train_sents_full), len(train_ops_full)) == (1839, 4802, 10509)
 assert (test_sents.rid.nunique(), len(test_sents), len(test_ops)) == (452, 1227, 2604)
 assert train_ops_full.polarity.value_counts().to_dict() == {"positive": 6197, "negative": 3629, "neutral": 683}
@@ -275,10 +300,8 @@ print("All SemEval counts match.")
 for name, df in [("train_sentences", train_sents_full), ("train_opinions", train_ops_full),
                  ("test_sentences", test_sents), ("test_opinions", test_ops)]:
     df.to_csv(DATA_DIR / "semeval_parsed" / f"{name}.csv", index=False, encoding="utf-8")
-log_metric("data.semeval.train", {"reviews": 1839, "sentences": 4802, "opinions": 10509,
-                                  "positive": 6197, "negative": 3629, "neutral": 683})
-log_metric("data.semeval.test", {"reviews": 452, "sentences": 1227, "opinions": 2604,
-                                 "positive": 1508, "negative": 927, "neutral": 169})
+log_metric("data.semeval", {"train": train_stats, "test": test_stats})
+print(pd.DataFrame({"train": train_stats, "test": test_stats}))
 
 # %% [markdown]
 # ### 3.2 Label design: 34 categories -> 9 business aspects
@@ -350,7 +373,9 @@ EXPECTED_ASPECT_SENTENCES = {"HOTEL": (1814, 465), "SERVICE": (1709, 438), "LOCA
                              "FACILITIES": (906, 234), "ROOMS": (795, 182), "FOOD_DRINKS": (779, 197),
                              "CLEANLINESS": (716, 169), "PRICE": (518, 106), "ROOMS_AMENITIES": (446, 105)}
 for ops in (train_ops_full, test_ops):
+    assert set(ops.category) == set(CATEGORIES) and set(ops.polarity) == set(POLARITIES)
     ops["aspect"] = ops.category.map(CAT2ASPECT)
+assert set(CAT2ASPECT.values()) == set(ASPECTS) and (ASPECT_MEMBERS.sum(axis=0) == 1).all()
 aspect_counts = pd.DataFrame({
     "train": train_ops_full.groupby("aspect").sid.nunique(),
     "test": test_ops.groupby("aspect").sid.nunique()}).loc[list(EXPECTED_ASPECT_SENTENCES)]
@@ -364,12 +389,12 @@ print(aspect_counts)
 # | # | Trap | Our handling |
 # |---|---|---|
 # | 1 | `target="NULL"` = implicit aspect | Kept for Tasks A and B; contributes no span to Task C |
-# | 2 | Same category with **conflicting polarities** in one sentence | Dropped from *sentiment training only*; kept in test, so they count against us |
+# | 2 | Same category with **conflicting polarities** in one sentence | Excluded from Task B train and dev. Test keeps every opinion, including conflicts. |
 # | 3 | ~19% of target spans do not start/end on a word boundary (clitics و، ب) | Task C labels are aligned with tokenizer **character offsets** |
 # | 4 | Offsets refer to the raw text | Task C trains and predicts on raw text |
 # | 5 | Five test sentences also occur in train | Removed from train |
 # | 6 | `OutOfScope` sentences / sentences without opinions | Out-of-scope dropped from train (no labels at all); the 2 in-scope train sentences with no opinion are kept as "no aspect" examples; test is untouched |
-# | 7 | README counts "tuples", not sentences | We report the sentence-level counts verified above |
+# | 7 | A sentence can carry several opinions about one category | Count distinct categories for A, individual gold test opinions for B and distinct spans per sentence–category pair for C |
 #
 # The next cell measures each trap, so the table is backed by numbers.
 
@@ -396,6 +421,7 @@ no_op_train = (~train_sents_full.sid.isin(train_ops_full.sid)).sum()
 trap_stats = {
     "null_targets_train": int((train_ops_full.target == "NULL").sum()),
     "null_targets_test": int((test_ops.target == "NULL").sum()),
+    "explicit_targets_test": int((test_ops.target != "NULL").sum()),
     "conflict_pairs_train": int(conflict_train), "conflict_pairs_test": int(conflict_test),
     "explicit_targets_train": len(explicit), "offsets_matching_text": int(offset_ok),
     "targets_not_on_word_boundary": int(not_boundary),
@@ -413,7 +439,8 @@ print("Leaked sentences:", leaked.text.tolist())
 # ### 3.4 Clean training set and the train/dev split
 # We remove the 5 leaked sentences and the out-of-scope sentences from train, then split train 85/15 into
 # train/dev **grouped by review id**, so sentences of one review never sit on both sides. Dev is used for every
-# choice (epochs, thresholds, hyper-parameters); the test set is touched once per final model.
+# choice of epochs, thresholds and hyperparameters. A review ID identifies a review, not an author.
+# Different reviews can repeat the same words, so we also check exact text overlap separately.
 
 # %%
 from sklearn.model_selection import GroupShuffleSplit
@@ -426,12 +453,28 @@ tr_idx, dv_idx = next(splitter.split(train_all_sents, groups=train_all_sents.rid
 train_sents = train_all_sents.iloc[tr_idx].reset_index(drop=True)
 dev_sents = train_all_sents.iloc[dv_idx].reset_index(drop=True)
 assert not set(train_sents.rid) & set(dev_sents.rid)
+assert not set(train_all_sents.rid) & set(test_sents.rid)
+assert not train_all_sents.text.str.strip().isin(test_texts).any()
+
+
+def shared_dev_mask(train_frame, dev_frame, column="text"):
+    return dev_frame[column].str.strip().isin(train_frame[column].str.strip()).to_numpy()
+
+
+shared_dev = shared_dev_mask(train_sents, dev_sents)
+shared_texts = set(dev_sents.loc[shared_dev, "text"].str.strip())
+overlap = {"distinct_texts": len(shared_texts), "train_rows": int(train_sents.text.str.strip().isin(shared_texts).sum()),
+           "dev_rows": int(shared_dev.sum()), "dev_sids": dev_sents.loc[shared_dev, "sid"].tolist()}
+print("Repeated text across different train/dev reviews:", overlap)
+test_op_numbers = np.arange(1, len(test_ops) + 1)
 
 if FAST_DEV_RUN:   # tiny subset so everything runs on CPU in minutes
     train_sents = train_sents.sample(300, random_state=SEED).reset_index(drop=True)
     dev_sents = dev_sents.sample(120, random_state=SEED).reset_index(drop=True)
     test_sents = test_sents.sample(150, random_state=SEED).reset_index(drop=True)
-    test_ops = test_ops[test_ops.sid.isin(test_sents.sid)].reset_index(drop=True)
+    selected_ops = test_ops.sid.isin(test_sents.sid)
+    test_op_numbers = test_op_numbers[selected_ops.to_numpy()]
+    test_ops = test_ops[selected_ops].reset_index(drop=True)
 
 ops_by_split = {"train": train_all_ops[train_all_ops.sid.isin(train_sents.sid)],
                 "dev": train_all_ops[train_all_ops.sid.isin(dev_sents.sid)], "test": test_ops}
@@ -440,43 +483,57 @@ split_sizes = {k: {"reviews": int(v.rid.nunique()), "sentences": len(v), "opinio
                for k, v in sents_by_split.items()}
 if not FAST_DEV_RUN:
     log_metric("data.splits", split_sizes)
+    log_metric("data.train_dev_overlap", overlap)
 print(pd.DataFrame(split_sizes))
 
 # %% [markdown]
 # ### 3.5 Exploratory analysis
+# The following plots describe the original XML files, before filtering or splitting. The four shared
+# texts occur in five training rows and four development rows. The split stays fixed for compatibility
+# with the saved models. Section 8.5 measures the effect of excluding those development rows when scoring.
 
 # %%
-fig, axes = plt.subplots(1, 2, figsize=(15, 7))
+fig, axes = plt.subplots(1, 2, figsize=(15, 8), layout="constrained")
 cat_counts = train_ops_full.category.value_counts().sort_values()
 axes[0].barh(cat_counts.index, cat_counts.values, color="#4C72B0")
 axes[0].set_xscale("log")
 axes[0].set_title("Opinions per category (train, log scale)")
+axes[0].set_xlabel("Gold opinions")
 axes[0].tick_params(axis="y", labelsize=7)
 pol_by_aspect = pd.crosstab(train_ops_full.aspect, train_ops_full.polarity)[POLARITIES].loc[ASPECTS]
 pol_by_aspect.index = [ar(ASPECT_AR[a]) for a in pol_by_aspect.index]
 pol_by_aspect.plot.barh(stacked=True, ax=axes[1], color=["#55A868", "#C44E52", "#8C8C8C"])
 axes[1].set_title("Polarity per business aspect (train)")
+axes[1].set(xlabel="Gold opinions", ylabel="")
 save_fig(fig, "eda_categories_polarity")
 
-fig, axes = plt.subplots(1, 2, figsize=(13, 4))
+fig, axes = plt.subplots(1, 2, figsize=(13, 4), layout="constrained")
+word_bins = np.arange(0, max(df.text.str.split().str.len().max() for df in [train_sents_full, test_sents]) + 6, 5)
 for split, sents in [("train", train_sents_full), ("test", test_sents)]:
-    axes[0].hist(sents.text.str.split().str.len(), bins=40, alpha=0.6, label=split, density=True)
-axes[0].set_title("Sentence length (words)")
+    axes[0].hist(sents.text.str.split().str.len(), bins=word_bins, alpha=0.6, label=split, density=True)
+axes[0].set(title="Sentence length", xlabel="Whitespace-separated words", ylabel="Probability density")
 axes[0].legend()
 labels_per_sentence = train_ops_full.groupby("sid").category.nunique().reindex(train_sents_full.sid, fill_value=0)
-labels_per_sentence.value_counts().sort_index().plot.bar(ax=axes[1], color="#4C72B0")
-axes[1].set_title("Distinct categories per sentence (train)")
+labels_per_sentence.value_counts().sort_index().plot.bar(ax=axes[1], color="#4C72B0", rot=0)
+axes[1].set(title="Distinct categories per sentence (train)", xlabel="Categories", ylabel="Sentences")
 save_fig(fig, "eda_lengths")
-print("Word length percentiles (train):", train_sents_full.text.str.split().str.len().quantile([.5, .9, .99]).to_dict())
+word_counts = train_sents_full.text.str.split().str.len()
+eda = {"multi_label_sentences": int((labels_per_sentence >= 2).sum()),
+       "multi_label_pct": round(100 * (labels_per_sentence >= 2).mean(), 2),
+       "neutral_pct": round(100 * train_stats["neutral"] / len(train_ops_full), 2),
+       "implicit_pct": round(100 * trap_stats["null_targets_train"] / len(train_ops_full), 2),
+       "word_percentiles": {str(q): int(word_counts.quantile(q / 100, interpolation="nearest")) for q in (50, 90, 99)}}
+log_metric("data.eda", eda)
+print("Original train XML:", eda)
 
 # %% [markdown]
 # **What the EDA tells us.** The label distribution is extremely skewed (log scale!): a handful of categories
 # such as `SERVICE#GENERAL`, `HOTEL#GENERAL` and `LOCATION#GENERAL` dominate, while several `*#PRICES` and
 # `*#MISCELLANEOUS` categories have only tens of examples. This is why we (i) report **macro**-F1 next to
-# micro-F1, (ii) use a capped `pos_weight` in the loss, and (iii) tune thresholds on dev. Neutral is rare in every
-# aspect, so Task B needs class weights. Sentences are short (see the word-length percentiles printed above), so a
-# maximum length of 128 loses almost nothing. Many sentences carry two or more categories, so Task A is truly
-# multi-label.
+# micro-F1, (ii) use a capped `pos_weight` in the loss, and (iii) tune thresholds on dev. For example,
+# SERVICE#GENERAL has 2,221 opinions and ROOMS_AMENITIES#PRICES has 13. Neutral accounts for about
+# 6.5% of training opinions, which motivates class weighting. More than half of sentences have multiple
+# categories. Word counts cannot establish how often the 128-token limit truncates subwords or sentence pairs.
 
 # %% [markdown]
 # ### 3.6 Unlabelled corpus for the agents: HARD (Hotel Arabic Reviews Dataset)
@@ -484,14 +541,15 @@ print("Word length percentiles (train):", train_sents_full.text.str.split().str.
 # We use the **unbalanced** file: the balanced version has an artificial 50/50 mix and no 3-star reviews, so
 # percentages computed from it would mislead a hotel manager.
 #
-# * Duplicate review texts are removed **within each hotel**.
+# * Duplicate full review texts are removed **within each hotel**, before separating titles.
 # * Booking-style reviews often start with a short title ("استثنائي." / "“فندق رائع”.") that echoes the rating.
-#   We move it to its own column and never feed it to the models.
+#   The heuristic below moves recognised titles to a separate column. Models receive the body only.
 # * Sample: 20 hotels with at least 500 reviews, chosen at evenly spaced positions of the average-rating ranking
 #   (so the sample covers good *and* bad hotels), then 300 random reviews per hotel with a fixed seed = 6,000 reviews.
 # * **HARD has no dates** (it was collected in June/July 2016). The system can never answer questions about trends.
 #
-# The raw `.rar` is only needed once; the sample is saved as `data/hard_sample.parquet`.
+# The packaged Parquet sample is enough for analysis. Rebuilding the sample requires the extracted
+# UTF-16 source. Raw-corpus counts can only be checked when that file is available.
 
 # %%
 HARD_SAMPLE = DATA_DIR / "hard_sample.parquet"
@@ -511,10 +569,27 @@ def split_title(review, short_titles):
     return "", text
 
 
+def describe_hard(sample):
+    required = ["review_id", "hotel", "rating", "traveller_type", "room_type", "nights", "title", "body"]
+    assert set(required).issubset(sample.columns) and not sample[required].isna().any().any()
+    assert sample.review_id.is_unique and sample.rating.isin(range(1, 6)).all()
+    assert sample.hotel.str.strip().ne("").all() and sample.body.str.strip().str.len().ge(3).all()
+    hotel_sizes = sample.groupby("hotel").size()
+    assert len(hotel_sizes) == 20 and hotel_sizes.eq(300).all()
+    return {"sample_reviews": len(sample), "sample_hotels": len(hotel_sizes),
+            "reviews_per_hotel": int(hotel_sizes.iloc[0]), "with_title": int(sample.title.ne("").sum()),
+            "repeated_bodies_within_hotel": int(sample.duplicated(["hotel", "body"]).sum()),
+            "repeated_title_body_within_hotel": int(sample.duplicated(["hotel", "title", "body"]).sum()),
+            "rating_counts": {str(k): int(v) for k, v in sample.rating.value_counts().sort_index().items()},
+            "four_five_star_pct": round(100 * sample.rating.ge(4).mean(), 2)}
+
+
 if HARD_SAMPLE.exists():
     hard = pd.read_parquet(HARD_SAMPLE)
     print("Loaded saved sample:", hard.shape)
 else:
+    if not HARD_RAW.exists():
+        raise FileNotFoundError(f"Restore {HARD_SAMPLE} from the repository or extract HARD to {HARD_RAW}.")
     raw = pd.read_csv(HARD_RAW, sep="\t", encoding="utf-16", quoting=csv.QUOTE_NONE)
     raw.columns = ["no", "hotel", "rating", "traveller_type", "room_type", "nights", "review"]
     assert len(raw) == 409562 and raw.hotel.nunique() == 1173
@@ -535,44 +610,49 @@ else:
     hard = hard.rename(columns={"no": "review_id"})[
         ["review_id", "hotel", "rating", "traveller_type", "room_type", "nights", "title", "body"]]
     hard = hard.reset_index(drop=True)
+    describe_hard(hard)
     hard.to_parquet(HARD_SAMPLE, index=False)
-    log_metric("data.hard", {"rows_raw": len(raw), "hotels_raw": int(raw.hotel.nunique()),
+    log_metric("data.hard_raw", {"rows_raw": len(raw), "hotels_raw": int(raw.hotel.nunique()),
                              "duplicate_texts_global": global_dups,
                              "duplicates_removed_within_hotel": int(len(raw) - len(raw.drop_duplicates(["hotel", "review"]))),
-                             "eligible_hotels_500plus": len(eligible), "title_words": sorted(short_titles),
-                             "sample_reviews": len(hard), "sample_hotels": int(hard.hotel.nunique())})
+                             "eligible_hotels_500plus": len(eligible), "title_words": sorted(short_titles)})
     del raw, deduped
 
-assert len(hard) == 6000 and hard.hotel.nunique() == 20 and hard.review_id.is_unique
+hard_stats = describe_hard(hard)
+log_metric("data.hard", hard_stats)
+print("Sample audit:", hard_stats)
 print(hard.groupby("hotel").rating.agg(["size", "mean"]).sort_values("mean").round(2))
-print("Reviews with a title stripped:", (hard.title != "").mean().round(3))
-print(hard[["title", "body"]].head(5).to_string())
+print(hard[["title", "body"]].head(3).to_string(index=False, max_colwidth=65))
 
 # %%
-fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-hard.rating.value_counts().sort_index().plot.bar(ax=axes[0], color="#4C72B0")
-axes[0].set_title("HARD sample: star ratings")
+fig, axes = plt.subplots(1, 2, figsize=(14, 6), layout="constrained", width_ratios=[1, 1.35])
+hard.rating.value_counts().sort_index().plot.bar(ax=axes[0], color="#4C72B0", rot=0)
+axes[0].set(title="HARD sample ratings", xlabel="Stars", ylabel="Reviews")
+axes[0].bar_label(axes[0].containers[0], padding=3)
+axes[0].margins(y=0.12)
 means = hard.groupby("hotel").rating.mean().sort_values()
-axes[1].barh([ar(h) for h in means.index], means.values, color="#DD8452")
-axes[1].set_title("Average rating of the 20 sampled hotels")
-axes[1].tick_params(axis="y", labelsize=8)
+bars = axes[1].barh([ar(h) for h in means.index], means.values, color="#DD8452")
+axes[1].bar_label(bars, fmt="%.2f", fontsize=8, padding=3)
+axes[1].set(title="Mean rating by hotel (300 reviews each)", xlabel="Stars", xlim=(0, 5.2))
+axes[1].tick_params(axis="y", labelsize=9)
 save_fig(fig, "eda_hard")
 
 # %% [markdown]
-# The 20 hotels span a wide range of average ratings, which is what a fair evaluation of the agents needs (a
-# sample of only excellent hotels would make every "what should we fix?" question trivial). Most reviews are
-# 4-5 stars, as on every booking site, which is one more reason to report sample sizes and percentages
-# rather than raw counts.
+# In this sample, 4,087 of 6,000 reviews give four or five stars. Each hotel contributes the same
+# number of reviews, so this distribution describes the sample and cannot estimate the population mix.
+# There are 21 repeated bodies beyond the first occurrence within a hotel, but no duplicate
+# (hotel, title, body) triples. Different titles can leave identical bodies. Keeping those review IDs
+# preserves the link to the stored predictions. Repeated wording may receive extra weight.
 
 # %% [markdown]
 # ## 4. Preprocessing and text representation
 #
-# **Light cleaning (used everywhere):** remove URLs, e-mails, HTML tags and invisible control characters, delete the
+# **Light cleaning (Tasks A and B):** remove URLs, e-mails, HTML tags and invisible control characters, delete the
 # tatweel `ـ`, shorten letters repeated 3+ times to two (`جمييييل -> جمييل`), normalise whitespace.
 #
 # **Aggressive normalisation (tested as an ablation, not assumed):** light cleaning + remove diacritics,
 # unify Alef forms `أ إ آ -> ا`, `ى -> ي`, `ة -> ه`. It reduces spelling variation, but also destroys information the
-# pre-trained Transformers were trained with, so whether it helps is an empirical question (section 8.3).
+# pre-trained Transformers may use, so we compare both treatments in section 8.5.
 #
 # **What we never do:**
 # * We never remove negation words (لا، مش، ليس، غير، مو، ما). "الغرفة مش نظيفة" without "مش" flips the label.
@@ -624,11 +704,33 @@ for sents in (train_sents, dev_sents, test_sents):
     sents["aggr"] = sents.text.map(normalize_aggressive)
 changed = (train_sents.clean != train_sents.text).mean()
 print(f"Share of SemEval train sentences changed by light cleaning: {changed:.1%}")
-print(f"HARD bodies changed by light cleaning: {(hard.body.map(clean_light) != hard.body).mean():.1%}")
+hard_light = hard.body.map(clean_light)
+assert hard_light.ne("").all()
+for frame in sents_by_split.values():
+    assert frame.clean.ne("").all() and frame.aggr.ne("").all()
+if not FAST_DEV_RUN:
+    for column in ("clean", "aggr"):
+        assert not pd.concat([train_sents[column], dev_sents[column]]).isin(test_sents[column]).any()
+        assert np.array_equal(shared_dev, shared_dev_mask(train_sents, dev_sents, column))
+    cleaning = {"train_changed": int((train_sents.clean != train_sents.text).sum()),
+                "hard_changed": int(hard_light.ne(hard.body).sum()),
+                "train_aggressive_extra": int((train_sents.clean != train_sents.aggr).sum())}
+    log_metric("data.cleaning", cleaning)
+    print("Training rows changed by aggressive normalization after light cleaning:", cleaning["train_aggressive_extra"])
+print(f"HARD bodies changed by light cleaning: {(hard_light != hard.body).mean():.1%}")
+for name, texts in [("SemEval train", train_sents.text), ("HARD", hard.body)]:
+    raw_example = next((t for t in texts if t != clean_light(t) and len(t) < 110), None)
+    if raw_example is not None:
+        print(name, repr(raw_example), "→", clean_light(raw_example), "→", normalize_aggressive(raw_example))
 
 # %% [markdown]
-# SemEval sentences are already fairly clean, so light cleaning mostly normalises whitespace; HARD reviews (scraped
-# from Booking) need it more. Negation words survive both cleaners (asserted above).
+# Light cleaning changes similar shares of training sentences and HARD bodies. The examples show raw,
+# light and aggressive versions in that order. We preserve words such as مش and غير because they
+# change the polarity. A changed string alone is no evidence that a classifier improves.
+#
+# **Task tables.** A keeps one row per sentence, even when all labels are zero. For B, we exclude
+# conflicting pairs from train and dev and collapse repeated labels there. Test keeps one row per
+# opinion. For C, an implicit target adds no span. A pair with only implicit targets has an empty list.
 #
 # **Text representations used in this project**
 #
@@ -685,6 +787,10 @@ TB = {"train": build_task_b(train_sents, ops_by_split["train"], drop_conflicts=T
 TC = {s: build_task_c(sents_by_split[s], ops_by_split[s]) for s in ["train", "dev", "test"]}
 if not FAST_DEV_RUN:
     assert len(TB["test"]) == 2604   # Task B is scored on every gold opinion, conflicts included
+    assert TB["test"][["sid", "category", "polarity"]].equals(test_ops[["sid", "category", "polarity"]])
+    assert all(not TB[k].duplicated(["sid", "category"]).any() for k in ("train", "dev"))
+    assert all(YA[k].shape == (len(sents_by_split[k]), 34) for k in YA)
+    assert all(not TC[k].duplicated(["sid", "category"]).any() for k in TC)
 for s in ["train", "dev", "test"]:
     print(f"{s:5s}  Task A sentences={len(YA[s]):5d}  Task B rows={len(TB[s]):5d}  "
           f"Task C pairs={len(TC[s]):5d} (with >=1 span: {(TC[s].spans.str.len() > 0).sum()})")
@@ -1765,8 +1871,24 @@ print(pd.DataFrame(ci).T)
 
 # %% [markdown]
 # ### 8.5 Preprocessing ablation: light cleaning vs aggressive normalisation
-# Same models, same hyper-parameters, only the input text changes (`clean` vs `aggr`). Transformers: the Task A
-# winner, seed 42.
+# **Question.** Does removing diacritics and merging letter variants help? Compare the same data,
+# training recipe and search grids. Each variant selects its own settings on development data.
+# The Task A SVM, for example, selected thresholds of −0.05 and −0.10 for light and aggressive cleaning.
+# The transformer comparison pairs two AraBERT runs at seed 42. Section 8.2 evaluates the final model,
+# selected using development performance across seeds, which uses seed 43 for Task A.
+#
+# **Reading the table.** Deltas are aggressive minus light. The first five rows are test scores.
+# The final row is the recorded best development macro-F1 during training. The two measures can
+# move in opposite directions. We report both and keep the original model choices fixed.
+# The SVM changes are small and vary by task. AraBERT improved on the training-time dev metric,
+# but both test F1 scores fell. This single paired seed cannot establish a general advantage.
+#
+# **Sensitivity check.** Score the saved seed-42 probabilities twice, with and without the four
+# overlapping development sentences. For each variant freeze the threshold chosen on the original
+# development set with the section 7 early-stopping grid. This isolates the effect on scoring.
+# The checkpoints and thresholds still saw the full development set. This cannot undo selection effects.
+# Saved probabilities and training-time logs can differ slightly, so we show the two sources separately.
+# Only AraBERT has both variants' development predictions in the repository.
 
 # %%
 svm_vec_a2, svm_a2 = train_svm_task_a("aggr")
@@ -1788,9 +1910,48 @@ ablation = pd.DataFrame([
     {"model": WINNER["A"], "task": "A dev macro-F1 (selection metric)", "light": RUNS[("A", WINNER["A"], 42)]["log"]["best_dev_metric"],
      "aggressive": run_aggr["log"]["best_dev_metric"]}])
 ablation["delta"] = (ablation.aggressive - ablation.light).round(4)
+print(ablation.to_string(index=False))
+
+
+def score_overlap_sensitivity(labels, light, aggressive, shared):
+    assert labels.shape == light.shape == aggressive.shape
+    assert shared.shape == (len(labels),) and (~shared).any()
+    grid = np.round(np.arange(0.05, 0.95, 0.05), 2)
+    rows = []
+    for name, probs in [("light", light), ("aggressive", aggressive)]:
+        threshold = tune_global_threshold(labels, probs, grid)
+        predictions = probs >= threshold
+        scores = {}
+        for key, mask in [("full", np.ones(len(labels), dtype=bool)), ("filtered", ~shared)]:
+            scores[key] = round(float(f1_score(labels[mask], predictions[mask], average="macro",
+                                              zero_division=0)), 6)
+        rows.append({"variant": name, "threshold": threshold, **scores})
+    deltas = {key: round(rows[1][key] - rows[0][key], 6) for key in ("full", "filtered")}
+    return {"n_full": len(labels), "n_filtered": int((~shared).sum()), "scores": rows, "delta": deltas}
+
+
 if not FAST_DEV_RUN:
     log_metric("ablation_preprocessing", ablation.to_dict(orient="records"))
-print(ablation.to_string(index=False))
+    light_run = RUNS[("A", WINNER["A"], 42)]
+    sensitivity = score_overlap_sensitivity(YA["dev"], light_run["dev"], run_aggr["dev"], shared_dev)
+    log_metric("preprocessing_sensitivity", sensitivity)
+    print("Cached Task A dev macro-F1, full and filtered:", sensitivity["n_full"], "and", sensitivity["n_filtered"])
+    print(pd.DataFrame(sensitivity["scores"]).to_string(index=False))
+    print("Aggressive minus light:", sensitivity["delta"])
+
+    fig, ax = plt.subplots(figsize=(10, 4.4), layout="constrained")
+    row_names = [f"{r.model}  ·  {r.task}" + ("" if "dev" in r.task else " (test)") for r in ablation.itertuples()]
+    bars = ax.barh(row_names, ablation.delta, color=["#16756A" if v >= 0 else "#B25238" for v in ablation.delta])
+    ax.axvline(0, color="#26364A", linewidth=0.9)
+    ax.axhline(4.5, color="#8893A1", linestyle="--", linewidth=0.8)
+    ax.bar_label(bars, fmt="%+.4f", padding=4, fontsize=9)
+    ax.invert_yaxis()
+    ax.margins(x=0.25)
+    ax.set(title="Effect of aggressive normalization on F1", xlabel="Aggressive minus light (F1 units)")
+    save_fig(fig, "preprocessing_ablation")
+    print("Removing the four repeated dev rows leaves the direction of the difference unchanged."
+          if sensitivity["delta"]["full"] * sensitivity["delta"]["filtered"] > 0
+          else "The sign of the difference is sensitive to the repeated dev rows.")
 
 # %% [markdown]
 # ### 8.6 The comparison table: SVM vs BiLSTM vs AraBERT vs MARBERTv2
@@ -1850,40 +2011,106 @@ for task in ["A", "B"]:
 
 # %% [markdown]
 # ### 8.7 Error analysis
-# We export Task B and Task A mistakes of the final models to `outputs/error_analysis_candidates.csv`. Of these,
-# 90 are assigned one group each: **dialect, negation, implicit aspect, mixed sentiment,
-# annotation noise, other**. The labels live in `data/error_analysis_labels.csv`; they are preliminary and still to be checked by the team.
+# **Sampling.** With seed 42 we sample 60 wrong Task B opinion labels and 30 wrong Task A
+# sentence–category decisions from the final models. Each sampling pool has a different size. The
+# breakdown describes these 90 cases, and cannot estimate failure rates for all predictions.
+# Several opinions can share a sentence and category. For B, `case_id` adds the one-based opinion
+# position in the original test XML to the legacy `error_id`. This distinguishes, for example,
+# الخدمة and طقم الريسيبشن in sentence 373:0. Both have the same gold and predicted polarity.
+#
+# **Review rubric.** Assign one primary description per case based on the specific target and context.
+# These are hypotheses about difficulty, not proven causes.
+#
+# | Group | Evidence required |
+# |---|---|
+# | Dialect | A colloquial expression carries the relevant meaning |
+# | Negation | The scope of a negator changes the relevant reading |
+# | Implicit aspect | The aspect is inferred without an explicit target in the gold opinion |
+# | Mixed sentiment | Different judgments compete in the sentence or for the same category |
+# | Annotation noise | A possible contradiction or omission after checking the exact gold target |
+# | Other | Includes category confusion, factual mentions and sentiment expressed indirectly about a named target |
+#
+# **Review status.** The original six-group labels remain preliminary in `data/error_analysis_labels.csv`.
+# The separate AI-assisted review in `data/error_analysis_review.csv` proposes corrections with excerpts.
+# Confidence refers to the proposed explanation. Hassan must confirm flagged cases before changes
+# enter the original summary. Gold annotations and official scores are unchanged.
+#
+# **What to investigate next.** For B, check conflicting opinions separately because one prediction
+# per sentence–category pair cannot satisfy two different polarities. For A, compare nearby labels
+# such as ROOMS#COMFORT and ROOMS_AMENITIES#COMFORT before treating a prediction as a missing annotation.
+#
+# Of the 90 cases, 23 have a proposed change of group. Nine of the 24 originally marked as
+# possible annotation noise have another plausible explanation. For instance, the neutral target
+# in sentence 1642:0 is خدمة الغرف (daily room service). The praise الخدمة فيه رائعة refers to a
+# different service mention. The two gold labels differ even though the classifier sees the same
+# sentence and category. We suggest checking target-specific context before revising a label.
 
 # %%
+def validate_error_labels(cases, labels):
+    """Reject stale labels even if the number of rows happens to match."""
+    fields = ["error_id", "kind", "sid", "category", "gold", "pred", "text"]
+    allowed = {"dialect", "negation", "implicit aspect", "mixed sentiment", "annotation noise", "other"}
+    for frame in (cases, labels):
+        if "case_id" not in frame or not frame.case_id.is_unique or frame.case_id.eq("").any():
+            raise ValueError("Every sampled error must have a unique case_id.")
+    def keyed(frame):
+        return frame.set_index("case_id")[fields].astype(str).sort_index()
+    if not keyed(cases).equals(keyed(labels)):
+        raise ValueError("The labelled sample differs from the current predictions. Review before replacing labels.")
+    if not labels.group.isin(allowed).all() or not labels.note.str.strip().ne("").all():
+        raise ValueError("Each case needs a recognised group and a non-empty note.")
+
+
 errors_b = TB["test"].assign(pred=[POLARITIES[k] for k in pol_live.argmax(1)])
 errors_b = errors_b[errors_b.pred != errors_b.polarity]
 errors_b = errors_b.assign(error_id="B|" + errors_b.sid + "|" + errors_b.category, kind="B wrong polarity",
                            gold=errors_b.polarity, text=errors_b.clean)
+errors_b["case_id"] = errors_b.error_id + "|op" + pd.Index(test_op_numbers[errors_b.index]).astype(str)
 a_rows = []
 for i, sid in enumerate(test_sents.sid):
     for j in np.where(best_pred_a[i] != YA["test"][i].astype(bool))[0]:
         a_rows.append({"error_id": f"A|{sid}|{CATEGORIES[j]}", "sid": sid, "category": CATEGORIES[j],
                        "kind": "A missed aspect" if YA["test"][i, j] else "A spurious aspect",
                        "gold": int(YA["test"][i, j]), "pred": int(best_pred_a[i, j]), "text": test_sents.clean.iloc[i]})
-candidates = pd.concat([errors_b[["error_id", "kind", "sid", "category", "gold", "pred", "text"]].sample(
-    min(60, len(errors_b)), random_state=SEED), pd.DataFrame(a_rows).sample(min(30, len(a_rows)), random_state=SEED)])
-candidates.to_csv(OUT_DIR / "error_analysis_candidates.csv", index=False, encoding="utf-8")
-print(f"Task B errors: {len(errors_b)} | Task A errors (category level): {len(a_rows)} | exported: {len(candidates)}")
+case_fields = ["error_id", "kind", "sid", "category", "gold", "pred", "text", "case_id"]
+errors_a = pd.DataFrame(a_rows, columns=case_fields)
+errors_a["case_id"] = errors_a.error_id
+candidates = pd.concat([errors_b[case_fields].sample(min(60, len(errors_b)), random_state=SEED),
+                        errors_a.sample(min(30, len(errors_a)), random_state=SEED)], ignore_index=True)
+print(f"Task B errors: {len(errors_b)} | Task A errors (category level): {len(a_rows)}")
+print(f"Sample: {len(candidates)} cases from {candidates.sid.nunique()} sentences")
 
 labels_path = DATA_DIR / "error_analysis_labels.csv"
 if labels_path.exists() and not FAST_DEV_RUN:
-    err = pd.read_csv(labels_path)
-    err = err[err.group.notna()]
+    err = pd.read_csv(labels_path, dtype=str, keep_default_na=False)
+    validate_error_labels(candidates, err)
     summary = err.groupby("group").size().sort_values(ascending=False)
-    log_metric("error_analysis", {"n_labelled": len(err), "groups": summary.to_dict()})
-    print(f"{len(err)} mistakes read and grouped")
-    print(summary.to_string())
-    for group in summary.index:
-        print(f"\n--- {group} ---")
-        for r in err[err.group == group].head(3).itertuples():
-            print(f"[{r.kind}] {r.category} gold={r.gold} pred={r.pred} :: {r.text[:150]}\n    note: {r.note}")
+    by_kind = pd.crosstab(err.group, err.kind).loc[summary.index]
+    by_category = pd.crosstab(err.category, err.kind)
+    log_metric("error_analysis", {"n_labelled": len(err), "groups": summary.to_dict(),
+               "n_sentences": int(err.sid.nunique()), "by_kind": err.kind.value_counts().to_dict(),
+               "by_category": by_category.to_dict(orient="index"), "status": "preliminary"})
+    print("Original groups, pending human review")
+    print(by_kind.assign(total=summary).to_string())
+    print("Most frequent categories in this sample")
+    print(by_category.assign(total=by_category.sum(axis=1)).sort_values("total", ascending=False,
+                                                                      kind="stable").head(8).to_string())
+    review_path = DATA_DIR / "error_analysis_review.csv"
+    if review_path.exists():
+        review = pd.read_csv(review_path, dtype=str, keep_default_na=False)
+        checked = err.merge(review, on=["case_id", "kind", "sid", "category", "gold", "pred", "text"], validate="one_to_one",
+                            how="outer", indicator=True)
+        if not checked._merge.eq("both").all() or not checked.group.eq(checked.original_group).all():
+            raise ValueError("The review sheet must refer to the same preliminary sample.")
+        print("AI-assisted proposals, pending human review")
+        print(checked.status.value_counts().to_string())
+        print("Proposed changes by original group")
+        print(pd.crosstab(checked.original_group, checked.proposed_group).to_string())
+        for r in checked.groupby("proposed_group", sort=True).head(1).itertuples():
+            print(f"{r.case_id}   {r.gold} → {r.pred}   [{r.proposed_group}]\n  {r.evidence}\n  {r.rationale}")
 else:
-    print("data/error_analysis_labels.csv not found: error grouping skipped (see TODO_HUMANS.md).")
+    print("Preliminary groups skipped for a smoke run or missing label file.")
+candidates.to_csv(OUT_DIR / "error_analysis_candidates.csv", index=False, encoding="utf-8")
 
 # %% [markdown]
 # ### 8.8 Egyptian dialect challenge set

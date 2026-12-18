@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 METRICS = json.loads((ROOT / "outputs" / "metrics.json").read_text(encoding="utf-8"))
-PLACEHOLDER = re.compile(r"\{\{\s*(?:(pct|pp|int|f1|f2):)?([\w#.\-]+)\s*\}\}")
+PLACEHOLDER = re.compile(r"\{\{\s*(?:(pct|pp|int|f[1246]):)?([\w#.\-]+)\s*\}\}")
 TEMPLATES = {"docs/templates/README.md": "README.md",
              "docs/templates/DISCUSSION_PREP.md": "docs/DISCUSSION_PREP.md",
              "docs/templates/DEMO_SCRIPT.md": "docs/DEMO_SCRIPT.md",
@@ -39,10 +39,8 @@ def fmt(match):
         return f"{100 * value:+.1f} points"
     if kind == "int":
         return f"{int(value):,}"
-    if kind == "f1":
-        return f"{value:.1f}"
-    if kind == "f2":
-        return f"{value:.2f}"
+    if kind and kind.startswith("f"):
+        return f"{value:.{int(kind[1:])}f}"
     return f"{value:.3f}" if isinstance(value, float) else str(value)
 
 

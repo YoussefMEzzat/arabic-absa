@@ -21,6 +21,7 @@
   "traps": {
    "null_targets_train": 889,
    "null_targets_test": 232,
+   "explicit_targets_test": 2372,
    "conflict_pairs_train": 94,
    "conflict_pairs_test": 28,
    "explicit_targets_train": 9620,
@@ -48,6 +49,49 @@
     "sentences": 1227,
     "opinions": 2604
    }
+  },
+  "train_dev_overlap": {
+   "distinct_texts": 4,
+   "train_rows": 5,
+   "dev_rows": 4,
+   "dev_sids": [
+    "1606:2",
+    "1080:0",
+    "395:1",
+    "426:3"
+   ]
+  },
+  "eda": {
+   "multi_label_sentences": 2655,
+   "multi_label_pct": 55.29,
+   "neutral_pct": 6.5,
+   "implicit_pct": 8.46,
+   "word_percentiles": {
+    "50": 18,
+    "90": 40,
+    "99": 66
+   }
+  },
+  "hard": {
+   "sample_reviews": 6000,
+   "sample_hotels": 20,
+   "reviews_per_hotel": 300,
+   "with_title": 5995,
+   "repeated_bodies_within_hotel": 21,
+   "repeated_title_body_within_hotel": 0,
+   "rating_counts": {
+    "1": 188,
+    "2": 575,
+    "3": 1150,
+    "4": 1867,
+    "5": 2220
+   },
+   "four_five_star_pct": 68.12
+  },
+  "cleaning": {
+   "train_changed": 604,
+   "hard_changed": 843,
+   "train_aggressive_extra": 3735
   }
  },
  "comparison": {
@@ -748,6 +792,147 @@
    "implicit aspect": 8,
    "negation": 4,
    "dialect": 2
+  },
+  "n_sentences": 85,
+  "by_kind": {
+   "B wrong polarity": 60,
+   "A spurious aspect": 20,
+   "A missed aspect": 10
+  },
+  "by_category": {
+   "FACILITIES#DESIGN_FEATURES": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 1
+   },
+   "FACILITIES#GENERAL": {
+    "A missed aspect": 1,
+    "A spurious aspect": 3,
+    "B wrong polarity": 1
+   },
+   "FACILITIES#MISCELLANEOUS": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 1
+   },
+   "FACILITIES#PRICES": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 1
+   },
+   "FACILITIES#QUALITY": {
+    "A missed aspect": 0,
+    "A spurious aspect": 1,
+    "B wrong polarity": 0
+   },
+   "FOOD_DRINKS#QUALITY": {
+    "A missed aspect": 1,
+    "A spurious aspect": 2,
+    "B wrong polarity": 5
+   },
+   "FOOD_DRINKS#STYLE_OPTIONS": {
+    "A missed aspect": 0,
+    "A spurious aspect": 1,
+    "B wrong polarity": 0
+   },
+   "HOTEL#DESIGN_FEATURES": {
+    "A missed aspect": 0,
+    "A spurious aspect": 1,
+    "B wrong polarity": 2
+   },
+   "HOTEL#GENERAL": {
+    "A missed aspect": 1,
+    "A spurious aspect": 4,
+    "B wrong polarity": 11
+   },
+   "HOTEL#MISCELLANEOUS": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 1
+   },
+   "HOTEL#PRICES": {
+    "A missed aspect": 1,
+    "A spurious aspect": 0,
+    "B wrong polarity": 3
+   },
+   "HOTEL#QUALITY": {
+    "A missed aspect": 1,
+    "A spurious aspect": 1,
+    "B wrong polarity": 0
+   },
+   "LOCATION#GENERAL": {
+    "A missed aspect": 2,
+    "A spurious aspect": 0,
+    "B wrong polarity": 7
+   },
+   "ROOMS#CLEANLINESS": {
+    "A missed aspect": 1,
+    "A spurious aspect": 2,
+    "B wrong polarity": 3
+   },
+   "ROOMS#DESIGN_FEATURES": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 2
+   },
+   "ROOMS#GENERAL": {
+    "A missed aspect": 0,
+    "A spurious aspect": 2,
+    "B wrong polarity": 4
+   },
+   "ROOMS#PRICES": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 2
+   },
+   "ROOMS#QUALITY": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 1
+   },
+   "ROOMS_AMENITIES#COMFORT": {
+    "A missed aspect": 0,
+    "A spurious aspect": 1,
+    "B wrong polarity": 0
+   },
+   "ROOMS_AMENITIES#MISCELLANEOUS": {
+    "A missed aspect": 1,
+    "A spurious aspect": 0,
+    "B wrong polarity": 1
+   },
+   "ROOMS_AMENITIES#QUALITY": {
+    "A missed aspect": 1,
+    "A spurious aspect": 2,
+    "B wrong polarity": 1
+   },
+   "SERVICE#GENERAL": {
+    "A missed aspect": 0,
+    "A spurious aspect": 0,
+    "B wrong polarity": 13
+   }
+  },
+  "status": "preliminary"
+ },
+ "preprocessing_sensitivity": {
+  "n_full": 691,
+  "n_filtered": 687,
+  "scores": [
+   {
+    "variant": "light",
+    "threshold": 0.65,
+    "full": 0.423754,
+    "filtered": 0.423704
+   },
+   {
+    "variant": "aggressive",
+    "threshold": 0.7,
+    "full": 0.432309,
+    "filtered": 0.432052
+   }
+  ],
+  "delta": {
+   "full": 0.008555,
+   "filtered": 0.008348
   }
  }
 }

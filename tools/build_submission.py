@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "submission.zip"
 
 FILES = ["README.md", "requirements.txt", "SUBMISSION_CHECKLIST.md", "DECISIONS.md", "PROGRESS.md", "TODO_HUMANS.md",
+         "errors.md",
 ]
 TREES = ["notebook", "app", "docs", "tools", "data", "outputs", "models/task_a", "models/task_b", "models/task_c"]
 SKIP_PARTS = {"__pycache__", ".ipynb_checkpoints", "hard"}          # data/raw/hard = full HARD corpus

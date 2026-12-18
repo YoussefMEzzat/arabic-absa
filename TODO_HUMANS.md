@@ -6,7 +6,7 @@ Nothing here blocks the submission; the notebook runs without them and says whic
 - [x] Fill the team contributions table (notebook section 14).
 - [ ] Record the demo video following docs/DEMO_SCRIPT.md (about 5 minutes) and add its link.
 - [ ] Upload the weights (`models/task_a|b|c`, `models/bilstm_task_*.pt`) to Google Drive or a private Kaggle dataset and put the link in README ("Weights" section).
-- [ ] Check the error-analysis labels in `data/error_analysis_labels.csv` (90 mistakes, preliminary groups). Change any group you disagree with.
+- [ ] Hassan reviews all 90 [error cases](data/error_analysis_review.csv), starting with `needs_Hassan`. The sheet contains AI-assisted suggestions. Cross-check the Arabic excerpt, target and offsets against the original opinion. Record decisions before revising the [preliminary groups](data/error_analysis_labels.csv). See the [validation notes](docs/HASSAN_VALIDATION.md).
 - [ ] Check the hand check of 20 corpus predictions in `data/hand_check_20.csv` (preliminary verdicts).
 - [ ] Optional: Egyptian challenge set: write 50 Egyptian-dialect hotel sentences with labels in `data/egyptian_challenge_TEMPLATE.csv`, save as `data/egyptian_challenge.csv` (see `data/egyptian_challenge_README.md`).
 - [ ] Optional: retrieval relevance: fill the `relevant` column (1/0) of `outputs/retrieval_judging_sheet.csv` and save as `data/retrieval_judgments.csv`.
