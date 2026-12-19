@@ -1,23 +1,23 @@
 # Arabic hotel reviews · Error analysis
 
-**Section 8.7 · 46 cases awaiting Hassan’s review**
+**Section 8.7 · 46 flagged cases reviewed · 23 groups revised, 23 retained**
 
-[23 proposed changes](#proposed-changes) · [23 proposed confirmations](#proposed-confirmations) · [Review sheet](data/error_analysis_review.csv) · [Reproduction notes](docs/HASSAN_VALIDATION.md)
+[23 revisions](#revisions) · [23 retained cases](#retained-cases) · [Review sheet](data/error_analysis_review.csv) · [Reproduction notes](docs/HASSAN_VALIDATION.md)
 
-These proposals concern how we explain mistakes. The SemEval reference annotations, model predictions and reported scores remain unchanged. The explanations are AI-assisted and have not received human sign-off.
+The [working labels](data/error_analysis_labels.csv) now use the revised explanations. The SemEval reference annotations, model predictions and reported scores remain unchanged. The explanations are AI-assisted and have not received human sign-off.
 
 ## What the sample shows
 
 The two tasks count different things. Task A checks whether a category appears in a sentence. Task B predicts sentiment for a sentence and category, so two targets with different reference polarities can receive the same prediction. That explains several apparent annotation problems, including the two service mentions in case 03.
 
-| Task | All test errors | Sampled | Flagged | Proposed changes |
+| Task | All test errors | Sampled | Flagged | Revisions |
 |---|---:|---:|---:|---:|
 | A · Aspect detection | 1,739 | 30 | 13 | 8 |
 | B · Sentiment | 282 | 60 | 33 | 15 |
 
-The 90 sampled errors span 85 sentences. Task A includes 10 missed and 20 extra categories. Sampling used seed 42 and separate quotas for the two tasks. The proportions below describe the sample only. The other 44 cases remain in the review sheet with a preliminary recommendation to retain their groups.
+The 90 sampled errors span 85 sentences. Task A includes 10 missed and 20 extra categories. Sampling used seed 42 and separate quotas for the two tasks. The proportions below describe the sample only. The remaining 44 cases kept their groups. All 90 cases are in the review sheet.
 
-| Error group | Current count | If all proposals are accepted | Change |
+| Error group | Original count | Revised count | Change |
 |---|---:|---:|---:|
 | Annotation noise | 24 | 18 | -6 |
 | Dialect | 2 | 2 | 0 |
@@ -31,13 +31,13 @@ Nine of the 24 cases initially labelled annotation noise have another plausible 
 
 ## How to read a case
 
-- **Gold** is the dataset reference. **Model** is the final prediction. **Confidence** refers to the proposed error group.
+- **Gold** is the dataset reference. **Model** is the final prediction. **Confidence** refers to the assigned error group.
 - **Mixed sentiment** includes competing judgments across targets, even when one is neutral. **Implicit aspect** requires an unexpressed gold target. **Other** includes category disagreements, indirect opinions about named targets and list structure.
 - The Arabic excerpt comes from the [test sentences](data/semeval_parsed/test_sentences.csv). Expand a case for the full text and its [gold opinions](data/semeval_parsed/test_opinions.csv). Bold text in the full sentence marks the scored target when one exists. Offsets use the original text with an exclusive end.
-- Case numbers 01–23 cover suggested changes and 24–46 cover suggested confirmations. CSV data rows start at 1 after the header. Use the unique `case_id` when joining files. In Task B, `op` gives the one-based opinion position in the test XML.
-- Enter the chosen group and any comments in `hassan_group` and `hassan_note` in the [review sheet](data/error_analysis_review.csv). The [original labels](data/error_analysis_labels.csv) remain preliminary.
+- Case numbers 01–23 cover revisions and 24–46 cover retained explanations. CSV data rows start at 1 after the header. Use the unique `case_id` when joining files. In Task B, `op` gives the one-based opinion position in the test XML.
+- The [review sheet](data/error_analysis_review.csv) preserves the initial flag and original group. `ai_revised` and `ai_retained` describe the AI audit. Only Hassan should fill `hassan_group` and `hassan_note`. The [HARD review](docs/HASSAN_VALIDATION.md#hard-corpus-audit) is separate.
 
-## Proposed changes
+## Revisions
 
 ### 01 · Two location labels
 
@@ -615,7 +615,7 @@ The predicted category has no matching gold opinion in this sentence. Case ID `A
 
 </details>
 
-## Proposed confirmations
+## Retained cases
 
 ### 24 · Praise and a leak
 
@@ -1190,4 +1190,4 @@ The predicted category has no matching gold opinion in this sentence. Case ID `A
 
 </details>
 
-[Back to proposed changes](#proposed-changes) · [Back to proposed confirmations](#proposed-confirmations)
+[Back to revisions](#revisions) · [Back to retained cases](#retained-cases)

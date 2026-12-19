@@ -245,7 +245,10 @@ def check_analysis(e, original):
     cases, labels, reviewed = e["candidates"], e["err"], e["checked"]
     assert len(e["errors_b"]) == 282 and len(e["errors_a"]) == 1739
     assert len(cases) == 90 and cases.sid.nunique() == 85 and cases.error_id.nunique() == 89
-    assert metrics["error_analysis"]["groups"] == original["error_analysis"]["groups"]
+    assert metrics["error_analysis"]["groups"] == {
+        "other": 41, "mixed sentiment": 21, "annotation noise": 18, "negation": 5,
+        "implicit aspect": 3, "dialect": 2}
+    assert metrics["error_analysis"]["status"] == "ai_reviewed_provisional"
     assert metrics["error_analysis"]["by_kind"] == {"A missed aspect": 10, "A spurious aspect": 20,
                                                     "B wrong polarity": 60}
     assert reviewed.proposed_group.isin(labels.group).all() and reviewed.rationale.str.strip().ne("").all()
@@ -256,8 +259,15 @@ def check_analysis(e, original):
     assert reviewed.confidence.isin(["medium", "high", "low"]).all()
     flag = (reviewed.original_group != reviewed.proposed_group) | (reviewed.confidence != "high") | (
         reviewed.proposed_group == "annotation noise")
-    assert reviewed.status.eq("needs_Hassan").equals(flag)
-    assert flag.sum() == 46
+    assert reviewed.initially_flagged.isin(["yes", "no"]).all()
+    assert reviewed.initially_flagged.eq("yes").equals(flag)
+    changed = reviewed.group != reviewed.original_group
+    assert reviewed.status.isin(["ai_revised", "ai_retained"]).all()
+    assert reviewed.status.eq("ai_revised").equals(changed)
+    assert reviewed.group.equals(reviewed.proposed_group)
+    assert reviewed.loc[flag, "note"].equals(reviewed.loc[flag, "rationale"])
+    assert flag.sum() == 46 and changed.sum() == 23 and (flag & ~changed).sum() == 23
+    assert reviewed.loc[changed, "kind"].str.startswith("B").sum() == 15
     for r in reviewed.itertuples():
         assert r.evidence and r.evidence in r.text
         ops = e["test_ops"]
@@ -275,7 +285,7 @@ def check_analysis(e, original):
     expect_failure(e["validate_error_labels"], cases, labels.assign(case_id="same"))
     expect_failure(e["validate_error_labels"], cases, labels.assign(pred="stale"))
     expect_failure(e["validate_error_labels"], cases, labels.assign(group="unknown"))
-    print("Review", len(reviewed), "cases,", int(flag.sum()), "flagged")
+    print("Review", len(reviewed), "cases,", int(flag.sum()), "initially flagged,", int(changed.sum()), "revised")
 
 
 def main():

@@ -44,17 +44,26 @@ Four distinct sentence texts from five training rows reappear in four developmen
 
 The direction stays the same. This check measures the contribution of the repeated rows to scoring. Model selection still used the original development set. Training-log scores and saved-probability scores are separate measurements.
 
-## Review the 90 sampled errors
+## Review of the 90 sampled errors
 
-Read the [46 flagged cases](../errors.md) in review order, starting with the 23 proposed changes. Each case includes the original Arabic sentence, its annotated targets and the reasoning behind the recommendation.
+Section 8.7 uses the [revised working labels](../data/error_analysis_labels.csv). The [case report](../errors.md) explains all 46 flagged decisions with the Arabic text and gold targets. An AI review changed 8 Task A groups and 15 Task B groups. The other 23 flagged cases and 44 unflagged cases retained their original groups. These descriptions remain provisional pending human sign-off.
 
-Open the [review sheet](../data/error_analysis_review.csv) as UTF-8. Import `sid` and `raw_offsets` as text in spreadsheet software. Both `hassan_group` and `hassan_note` are blank for human review. The proposed groups and rationales are AI-assisted.
+The [audit trail](../data/error_analysis_review.csv) links each case by `case_id`. Import `sid` and `raw_offsets` as text. `initially_flagged` records the original review selection. `original_group` preserves the earlier label and `proposed_group` records the AI decision applied to the working labels. Confidence describes the explanation. `NULL` means an implicit gold target. `(absent)` means the predicted category has no gold opinion in that sentence.
 
-1. Start with the **46** rows marked `needs_Hassan`. This includes all **23** proposed changes, possible annotation noise and uncertain explanations. The other 44 have a recommendation to keep the preliminary group.
-2. Read the full sentence, highlighted excerpt in `evidence`, and target. Use the [test opinions](../data/semeval_parsed/test_opinions.csv) for context. Offsets use the original text with an exclusive end. `NULL` means an implicit target. `(absent)` means the predicted category has no gold opinion in that sentence.
-3. Enter the chosen group in `hassan_group` for each case. Use the six group names from section 8.7. Record any disagreement or unresolved ambiguity in `hassan_note`. Keep the original and proposed columns intact for comparison.
-4. The notebook reports the [preliminary labels](../data/error_analysis_labels.csv) and shows proposals separately. Filling the review sheet does not silently replace those labels or change any official scores. After sign-off, reconcile the approved decisions by `case_id` and update the status and report together.
+Hassan can record independent judgments in `hassan_group` and `hassan_note`. These fields are reserved for human input. They do not automatically change the published results. Any later revisions must be reconciled by case ID before refreshing the notebook.
 
 The sample contains 60 of 282 Task B errors and 30 of 1,739 Task A errors. The latter include 10 missed and 20 spurious categories. The sample covers 85 sentences. Two service opinions in sentence `373:0` share a legacy identifier but have different targets and positions, `op1324` and `op1325`. Task B case IDs use the one-based opinion position in test XML order, excluding the CSV header.
 
 Nine of the 24 preliminary annotation-noise cases have another plausible explanation. For example, the neutral room service mention in sentence `1642:0` describes daily service, while a different mention praises service generally. Review both before concluding the annotation is wrong. These descriptions characterize the sample and should not be extrapolated to the whole test set.
+
+## HARD corpus audit
+
+The [20 original judgments](../data/hand_check_20.csv) in section 9.1 remain preliminary. The [separate AI audit](../data/hand_check_20_audit.csv) checks those same predictions against the Arabic sentences. Full credit requires coverage of the main expressed concerns and support for the predicted polarities. Partial credit indicates at least one supported judgment with an omission or an unsupported addition. A wrong prediction has no supported judgment. Context can clarify an elliptical list. The excerpt and confidence accompany each verdict.
+
+| Sentence | Arabic evidence | Reason for partial credit |
+|---|---|---|
+| 277479_0 | النظافه -الهدوء-الامان | Cleanliness and quiet are covered. Safety may warrant separate treatment. |
+| 191611_0 | القيمه مقابل المال , انترنت سريع | A fast connection says nothing about its price. The model added positive facilities pricing. |
+| 374731_2 | وتم الزامنا بجناح اخر صغير | The model captured suite size but missed the complaint about a forced substitution. |
+
+The original split was 10 correct and 10 partial. The AI audit found 7 correct and 13 partial, with no wholly wrong predictions. These counts describe just the 20 examples. Section 9.1 retains the team's original counts. A team member can fill `human_verdict` and `human_note` independently. No human verdicts have been inferred.

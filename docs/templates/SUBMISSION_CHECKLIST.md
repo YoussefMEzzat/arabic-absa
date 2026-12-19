@@ -20,8 +20,9 @@ Deadline: Saturday 19/12/2026, 11:59 PM Cairo time. Model results are rendered f
 
 - [x] IDs of Hassan Gebril and Nour Eldin filled (notebook section 14, README, DISCUSSION_PREP).
 - [x] Contributions table filled by the team.
-- [ ] Hassan has checked the [error review sheet](data/error_analysis_review.csv), including proposed changes. Original groups remain preliminary until sign-off.
-- [ ] Hand check of 20 corpus predictions (`data/hand_check_20.csv`, preliminary) checked by a team member.
+- [x] AI audit completed for the [46 flagged errors](errors.md) and [20 HARD sentences](docs/HASSAN_VALIDATION.md#hard-corpus-audit).
+- [ ] Hassan has independently checked the [error groups](data/error_analysis_review.csv). The working labels remain provisional.
+- [ ] A team member has checked the [20 corpus judgments](data/hand_check_20_audit.csv), including the three disagreements.
 - [ ] Optional: Egyptian challenge set (`data/egyptian_challenge_TEMPLATE.csv`) and retrieval judgments
       (`outputs/retrieval_judging_sheet.csv`) filled by humans, then the notebook re-run with `LOAD_TRAINED=1`.
 - [x] Weights linked in the README. The replay is packaged locally and is excluded from Git.

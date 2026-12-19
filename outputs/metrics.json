@@ -786,11 +786,11 @@
  "error_analysis": {
   "n_labelled": 90,
   "groups": {
-   "other": 35,
-   "annotation noise": 24,
-   "mixed sentiment": 17,
-   "implicit aspect": 8,
-   "negation": 4,
+   "other": 41,
+   "mixed sentiment": 21,
+   "annotation noise": 18,
+   "negation": 5,
+   "implicit aspect": 3,
    "dialect": 2
   },
   "n_sentences": 85,
@@ -911,7 +911,7 @@
     "B wrong polarity": 13
    }
   },
-  "status": "preliminary"
+  "status": "ai_reviewed_provisional"
  },
  "preprocessing_sensitivity": {
   "n_full": 691,

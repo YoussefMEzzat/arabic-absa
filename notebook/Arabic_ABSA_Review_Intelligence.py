@@ -2030,16 +2030,17 @@ for task in ["A", "B"]:
 # | Annotation noise | A possible contradiction or omission after checking the exact gold target |
 # | Other | Includes category confusion, factual mentions and sentiment expressed indirectly about a named target |
 #
-# **Review status.** The original six-group labels remain preliminary in `data/error_analysis_labels.csv`.
-# The separate AI-assisted review in `data/error_analysis_review.csv` proposes corrections with excerpts.
-# Confidence refers to the proposed explanation. Hassan must confirm flagged cases before changes
-# enter the original summary. Gold annotations and official scores are unchanged.
+# **Review status.** An AI-assisted review covered all 90 cases. Of 46 initially flagged cases,
+# 23 changed group and 23 kept their original group. The other 44 groups stayed the same.
+# `data/error_analysis_labels.csv` contains the revised working labels. The review sheet preserves
+# the original groups, targets, excerpts and confidence in each explanation. These judgments remain
+# provisional until human review. Gold annotations, model predictions and official scores are unchanged.
 #
 # **What to investigate next.** For B, check conflicting opinions separately because one prediction
 # per sentence–category pair cannot satisfy two different polarities. For A, compare nearby labels
 # such as ROOMS#COMFORT and ROOMS_AMENITIES#COMFORT before treating a prediction as a missing annotation.
 #
-# Of the 90 cases, 23 have a proposed change of group. Nine of the 24 originally marked as
+# Nine of the 24 originally marked as
 # possible annotation noise have another plausible explanation. For instance, the neutral target
 # in sentence 1642:0 is خدمة الغرف (daily room service). The praise الخدمة فيه رائعة refers to a
 # different service mention. The two gold labels differ even though the classifier sees the same
@@ -2089,8 +2090,8 @@ if labels_path.exists() and not FAST_DEV_RUN:
     by_category = pd.crosstab(err.category, err.kind)
     log_metric("error_analysis", {"n_labelled": len(err), "groups": summary.to_dict(),
                "n_sentences": int(err.sid.nunique()), "by_kind": err.kind.value_counts().to_dict(),
-               "by_category": by_category.to_dict(orient="index"), "status": "preliminary"})
-    print("Original groups, pending human review")
+               "by_category": by_category.to_dict(orient="index"), "status": "ai_reviewed_provisional"})
+    print("AI-reviewed working groups, pending human sign-off")
     print(by_kind.assign(total=summary).to_string())
     print("Most frequent categories in this sample")
     print(by_category.assign(total=by_category.sum(axis=1)).sort_values("total", ascending=False,
@@ -2100,16 +2101,16 @@ if labels_path.exists() and not FAST_DEV_RUN:
         review = pd.read_csv(review_path, dtype=str, keep_default_na=False)
         checked = err.merge(review, on=["case_id", "kind", "sid", "category", "gold", "pred", "text"], validate="one_to_one",
                             how="outer", indicator=True)
-        if not checked._merge.eq("both").all() or not checked.group.eq(checked.original_group).all():
-            raise ValueError("The review sheet must refer to the same preliminary sample.")
-        print("AI-assisted proposals, pending human review")
+        if not checked._merge.eq("both").all() or not checked.group.eq(checked.proposed_group).all():
+            raise ValueError("Reconcile the working groups with the case IDs and AI audit.")
+        print("Initially flagged:", checked.initially_flagged.eq("yes").sum())
         print(checked.status.value_counts().to_string())
-        print("Proposed changes by original group")
-        print(pd.crosstab(checked.original_group, checked.proposed_group).to_string())
-        for r in checked.groupby("proposed_group", sort=True).head(1).itertuples():
-            print(f"{r.case_id}   {r.gold} → {r.pred}   [{r.proposed_group}]\n  {r.evidence}\n  {r.rationale}")
+        print("Original and revised working groups")
+        print(pd.crosstab(checked.original_group, checked.group).to_string())
+        for r in checked.groupby("group", sort=True).head(1).itertuples():
+            print(f"{r.case_id}   {r.gold} → {r.pred}   [{r.group}]\n  {r.evidence}\n  {r.rationale}")
 else:
-    print("Preliminary groups skipped for a smoke run or missing label file.")
+    print("Error groups skipped for a smoke run or missing label file.")
 candidates.to_csv(OUT_DIR / "error_analysis_candidates.csv", index=False, encoding="utf-8")
 
 # %% [markdown]

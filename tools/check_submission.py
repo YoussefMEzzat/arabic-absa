@@ -84,14 +84,35 @@ def check_corpus(metrics):
         with (ROOT / "data/hand_check_20.csv").open(encoding="utf-8-sig", newline="") as handle:
             sample = list(csv.DictReader(handle))
         require(len({r["sentence_id"] for r in sample}) == len(sample) == 20, "Invalid hand-check sample")
+        with (ROOT / "data/hand_check_20_audit.csv").open(encoding="utf-8-sig", newline="") as handle:
+            decisions = list(csv.DictReader(handle))
+        audit = {r["sentence_id"]: r for r in decisions}
+        require(len(audit) == len(decisions) == 20, "Missing or duplicate corpus audit decisions")
+        disagreements = set()
         for row in sample:
             sid = row["sentence_id"]
+            decision = audit[sid]
+            require(decision["original_verdict"] == row["verdict"] and
+                    decision["ai_verdict"] in {"correct", "partly", "wrong"} and
+                    decision["human_verdict"] in {"", "correct", "partly", "wrong"} and
+                    decision["confidence"] in {"high", "medium", "low"} and
+                    decision["evidence"].strip() and decision["evidence"] in row["text"] and
+                    decision["rationale"].strip(), f"Invalid corpus review for {sid}")
+            if decision["ai_verdict"] != row["verdict"]:
+                disagreements.add(sid)
             require(db.execute("SELECT text FROM sentences WHERE sentence_id=?", (sid,)).fetchone()
                     == (row["text"],), f"Hand-check text differs for {sid}")
             predictions = db.execute("SELECT category || ':' || polarity FROM category_opinions "
                                      "WHERE sentence_id=?", (sid,)).fetchall()
             require(sorted(p[0] for p in predictions) == sorted(row["predicted"].split()),
                     f"Hand-check predictions differ for {sid}")
+        require(disagreements == {"277479_0", "191611_0", "374731_2"} and
+                all(audit[s]["ai_verdict"] == "partly" for s in disagreements),
+                "Corpus disagreements differ from the review notes")
+        for key, verdict in (("fully_correct", "correct"), ("partly_correct", "partly"), ("wrong", "wrong")):
+            require(sum(r["verdict"] == verdict for r in sample) == metrics["corpus"]["hand_check"][key],
+                    f"Original corpus count differs for {key}")
+        print("HARD audit: 20 cases matched, three AI disagreements kept separate from section 9.1.")
         saved = [read(OUT / "traces" / f"demo_{i}.json") for i in (1, 2, 3)]
         require([r["status"] for r in saved] == ["answered", "answered", "unanswerable"],
                 "Expected two saved answers and a refusal")
