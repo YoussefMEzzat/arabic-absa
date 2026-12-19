@@ -6,11 +6,29 @@ A missing key stops the script, so no document can silently contain a made-up nu
     python tools/render_docs.py
 """
 import json
+import math
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-METRICS = json.loads((ROOT / "outputs" / "metrics.json").read_text(encoding="utf-8"))
+metrics_path = ROOT / "outputs" / "metrics.json"
+METRICS = json.loads(metrics_path.read_text(encoding="utf-8"))
+# The combined DataFrame fills columns belonging to the other task with NaN.
+# Use JSON null for those cells only. Fail on any non-finite measured score.
+missing_columns = {
+    "A": {"test_accuracy", "test_macro_f1", "test_neutral_f1"},
+    "B": {"test_micro_f1_34", "test_macro_f1_34", "test_micro_f1_9", "test_macro_f1_9",
+          "test_micro_f1_34_global_t"},
+}
+normalized = False
+for run in METRICS["transformers"]["runs"]:
+    for field in missing_columns.get(run["task"], set()):
+        if isinstance(run.get(field), float) and math.isnan(run[field]):
+            run[field] = None
+            normalized = True
+serialized = json.dumps(METRICS, ensure_ascii=False, indent=1, allow_nan=False)
+if normalized:
+    metrics_path.write_text(serialized, encoding="utf-8")
 PLACEHOLDER = re.compile(r"\{\{\s*(?:(pct|pp|int|f[1246]):)?([\w#.\-]+)\s*\}\}")
 TEMPLATES = {"docs/templates/README.md": "README.md",
              "docs/templates/DISCUSSION_PREP.md": "docs/DISCUSSION_PREP.md",

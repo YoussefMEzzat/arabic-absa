@@ -8,7 +8,11 @@ The system reads Arabic hotel reviews (MSA and dialect), detects **which aspects
 reviews into SQLite + a hybrid search index, and a **Planner -> Analyst (tools) -> Verifier** team of agents built on a
 local open-source LLM answers a hotel manager's questions with verified numbers and cited evidence.
 
-## Headline results (SemEval-2016 Arabic hotels, official test set)
+## Results
+
+Tasks A–C and end-to-end scores use the official SemEval-2016 Arabic Hotels test set.
+The separate agent evaluation uses 30 questions over the HARD sample. Its reference answers
+come from the prediction database, so agent success measures agreement with that evidence.
 
 | | metric | value |
 |---|---|---|
@@ -21,8 +25,23 @@ local open-source LLM answers a hotel manager's questions with verified numbers 
 | End-to-end (sentence, aspect, polarity) | F1 @34 / @9 | {{e2e.34.f1}} / {{e2e.9.f1}} |
 | Agents, full system (30 tasks) | task success | {{pct:agent.eval.full.task_success}} |
 
-All numbers are written by the notebook to `outputs/metrics.json`; this file is rendered from it by
-`tools/render_docs.py`.
+The results table comes from [metrics.json](outputs/metrics.json). The agent answered 22 of 30 tasks
+successfully, including 3 of 8 comparisons. It incorrectly refused 6 of 24 answerable questions.
+See the [error analysis](errors.md) and [validation notes](docs/HASSAN_VALIDATION.md) for sampling
+limitations and the status of human review.
+
+## Inspect the saved results
+
+Open the [executed notebook](notebook/Arabic_ABSA_Review_Intelligence.ipynb) without running it.
+Section 12 shows Arabic examples, including failures, and saved agent traces. Use
+`python tools/check_submission.py` to check notebook consistency, saved model outputs, database,
+retrieval index, agent traces and the local model inventory. Run `python tools/check_hassan.py` for
+the CPU replay of sections 3, 4, 8.5 and 8.7. Neither check downloads models.
+
+The local submission ZIP includes `Arabic_ABSA_Replay.mp4`, a silent, Arabic-captioned walkthrough
+of the saved examples and evaluation (4 min 16 s). To rebuild the ZIP, place that MP4 inside
+`submission/`, restore the weights, then run `python tools/build_submission.py`. The video and ZIP
+stay outside version control. E5 and Qwen are external base models and download separately for live use.
 
 ## Repository layout
 
@@ -46,12 +65,18 @@ pip install torch --index-url https://download.pytorch.org/whl/cu126
 pip install -r requirements.txt
 ```
 
-* **Demo app** (needs the weights in `models/` and `outputs/absa.sqlite`):
-  `python app/app.py` (add `--share` on Kaggle/Colab, `--no-llm` to skip loading the LLM).
-* **Notebook, loading the trained weights** (what the submitted notebook does): open it in Jupyter and run all, or
-  `LOAD_TRAINED=1 jupyter nbconvert --to notebook --execute notebook/Arabic_ABSA_Review_Intelligence.ipynb`.
-* **Retrain everything:** delete `models/` and `outputs/`, then run with `LOAD_TRAINED=0`. A smoke test on a tiny
-  subset that finishes on a CPU: `FAST_DEV_RUN=1`. Weights that already exist are loaded, never retrained.
+* **Demo app** — restore the final weights first, then run `python app/app.py --no-llm` for the
+  analyser, dashboard and saved runs. This mode still loads the ABSA models and uses multilingual E5
+  for live search. Run `python app/app.py` for live Qwen answers on compatible hardware.
+* **Full notebook** — restore the models and run logs below. From the repository root, run
+  `jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 notebook/Arabic_ABSA_Review_Intelligence.ipynb`.
+  The default is `LOAD_TRAINED=1`. The first run needs access to Hugging Face unless dependencies are
+  cached. Work on a copy because execution writes metrics and predictions. The notebook still runs
+  a live Qwen injection test. After execution, run `python tools/render_docs.py` to convert empty
+  cross-task metric cells to JSON null and refresh the generated documents.
+* **Training experiments** — in a separate copy, use a fresh `models/` and `outputs/` directory
+  and set `LOAD_TRAINED=0`. Existing checkpoints are reused. A small training run needs both
+  `FAST_DEV_RUN=1` and `LOAD_TRAINED=0`. This still requires model downloads.
 * **Kaggle:** upload the folder as a private dataset and run the notebook with a T4 GPU and internet enabled; the first
   cell copies the assets into `/kaggle/working`.
 
@@ -59,13 +84,15 @@ Hardware used: one NVIDIA RTX 3060 Laptop GPU (6 GB). The LLM (Qwen3-4B-Instruct
 
 ## Weights
 
-The transformer weights are too large for GitHub. Download them from Google Drive:
+For a Git checkout, download the transformer files from Google Drive. A package built with
+`python tools/build_submission.py` requires all three final checkpoints and ten run logs.
 https://drive.google.com/drive/folders/1g1nQaLVkAwtZ1REOcwf8L75iGeGrF22p
 
 The Drive folder holds one `models/` folder with:
 
 * `models/task_a`, `models/task_b`, `models/task_c`: the final models (needed by the demo app and the notebook).
-* `models/runs/`: the seed runs and the model comparison runs (needed to run the whole notebook with `LOAD_TRAINED=1`).
+* `models/runs/`: retain each run's `train_log.json` alongside the corresponding files in
+  `outputs/predictions/`. Section 8.6 uses the recorded timings when comparison weights are absent.
 
 Put them in the `models/` folder at the root of this repository, next to the BiLSTM checkpoints that are already there:
 
@@ -76,9 +103,9 @@ models/
   runs/                                  from Drive
 ```
 
-If Google Drive splits the download into several zip files, extract all of them into the same place. Check that
-`models/task_a/model.safetensors` exists, then run with `LOAD_TRAINED=1` (the default): the saved weights are loaded
-and nothing is retrained.
+If Drive splits the download, extract the parts into the same place. Run
+`python tools/check_submission.py --require-weights` to verify all three final checkpoints and the ten
+training logs. Loading trained neural models still runs the small SVM fits.
 
 ## Datasets and licences
 
@@ -90,7 +117,8 @@ and nothing is retrained.
 
 ## Honesty notes
 
-* Task A thresholds, epochs and every choice were tuned on a dev split (15% of train, grouped by review); the test set
-  was used once per final model. Published numbers are cited for context only (different protocols).
-* Things only humans can do are listed in `TODO_HUMANS.md` (team IDs, contributions table, Egyptian challenge set,
-  retrieval relevance labels, re-checking the error-analysis labels, the video).
+* Task A thresholds were tuned on the development split, grouped by review. Four sentence texts also
+  occur in training under other reviews. Section 8.5 repeats the development comparison without those
+  four rows using saved predictions. The official test split is separate.
+* The [team checklist](TODO_HUMANS.md) tracks pending human review. Retrieval precision uses predicted
+  labels as a proxy until humans provide relevance judgments.

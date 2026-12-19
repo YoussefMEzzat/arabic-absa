@@ -296,9 +296,9 @@
     "test_micro_f1_9": 0.7859,
     "test_macro_f1_9": 0.763,
     "test_micro_f1_34_global_t": 0.6493,
-    "test_accuracy": NaN,
-    "test_macro_f1": NaN,
-    "test_neutral_f1": NaN
+    "test_accuracy": null,
+    "test_macro_f1": null,
+    "test_neutral_f1": null
    },
    {
     "task": "A",
@@ -312,9 +312,9 @@
     "test_micro_f1_9": 0.7876,
     "test_macro_f1_9": 0.7654,
     "test_micro_f1_34_global_t": 0.6186,
-    "test_accuracy": NaN,
-    "test_macro_f1": NaN,
-    "test_neutral_f1": NaN
+    "test_accuracy": null,
+    "test_macro_f1": null,
+    "test_neutral_f1": null
    },
    {
     "task": "B",
@@ -323,11 +323,11 @@
     "best_epoch_dev": 0.7941,
     "epochs_run": 6,
     "train_time_s": 480.6,
-    "test_micro_f1_34": NaN,
-    "test_macro_f1_34": NaN,
-    "test_micro_f1_9": NaN,
-    "test_macro_f1_9": NaN,
-    "test_micro_f1_34_global_t": NaN,
+    "test_micro_f1_34": null,
+    "test_macro_f1_34": null,
+    "test_micro_f1_9": null,
+    "test_macro_f1_9": null,
+    "test_micro_f1_34_global_t": null,
     "test_accuracy": 0.8917,
     "test_macro_f1": 0.7712,
     "test_neutral_f1": 0.4686
@@ -339,11 +339,11 @@
     "best_epoch_dev": 0.7904,
     "epochs_run": 6,
     "train_time_s": 501.6,
-    "test_micro_f1_34": NaN,
-    "test_macro_f1_34": NaN,
-    "test_micro_f1_9": NaN,
-    "test_macro_f1_9": NaN,
-    "test_micro_f1_34_global_t": NaN,
+    "test_micro_f1_34": null,
+    "test_macro_f1_34": null,
+    "test_micro_f1_9": null,
+    "test_macro_f1_9": null,
+    "test_micro_f1_34_global_t": null,
     "test_accuracy": 0.8882,
     "test_macro_f1": 0.776,
     "test_neutral_f1": 0.4858
@@ -360,9 +360,9 @@
     "test_micro_f1_9": 0.7821,
     "test_macro_f1_9": 0.7591,
     "test_micro_f1_34_global_t": 0.6307,
-    "test_accuracy": NaN,
-    "test_macro_f1": NaN,
-    "test_neutral_f1": NaN
+    "test_accuracy": null,
+    "test_macro_f1": null,
+    "test_neutral_f1": null
    },
    {
     "task": "A",
@@ -376,9 +376,9 @@
     "test_micro_f1_9": 0.7839,
     "test_macro_f1_9": 0.7597,
     "test_micro_f1_34_global_t": 0.658,
-    "test_accuracy": NaN,
-    "test_macro_f1": NaN,
-    "test_neutral_f1": NaN
+    "test_accuracy": null,
+    "test_macro_f1": null,
+    "test_neutral_f1": null
    },
    {
     "task": "B",
@@ -387,11 +387,11 @@
     "best_epoch_dev": 0.7931,
     "epochs_run": 6,
     "train_time_s": 490.4,
-    "test_micro_f1_34": NaN,
-    "test_macro_f1_34": NaN,
-    "test_micro_f1_9": NaN,
-    "test_macro_f1_9": NaN,
-    "test_micro_f1_34_global_t": NaN,
+    "test_micro_f1_34": null,
+    "test_macro_f1_34": null,
+    "test_micro_f1_9": null,
+    "test_macro_f1_9": null,
+    "test_micro_f1_34_global_t": null,
     "test_accuracy": 0.8882,
     "test_macro_f1": 0.7636,
     "test_neutral_f1": 0.4551
@@ -403,11 +403,11 @@
     "best_epoch_dev": 0.7616,
     "epochs_run": 4,
     "train_time_s": 324.1,
-    "test_micro_f1_34": NaN,
-    "test_macro_f1_34": NaN,
-    "test_micro_f1_9": NaN,
-    "test_macro_f1_9": NaN,
-    "test_micro_f1_34_global_t": NaN,
+    "test_micro_f1_34": null,
+    "test_macro_f1_34": null,
+    "test_micro_f1_9": null,
+    "test_macro_f1_9": null,
+    "test_micro_f1_34_global_t": null,
     "test_accuracy": 0.8479,
     "test_macro_f1": 0.7394,
     "test_neutral_f1": 0.4332
