@@ -9,6 +9,23 @@ Record the screen at 1080p and use a headset microphone. Before recording, start
 **saved runs** in tab 3, which are clearly labelled as saved in the UI, and say so on camera.
 Narration is in Egyptian Arabic. Speakers follow the split in notebook section 14.
 
+## Check the numbers before presenting
+
+For Dar Al Naeem cleanliness, count the model-labelled opinions in SQLite. There are 93 negative,
+10 positive and 1 mixed out of 104. A concise answer in Egyptian Arabic is
+
+> من ١٠٤ آراء عن النظافة في فندق دار النعيم، الموديل صنّف ٩٣ رأي سلبي (٨٩٫٤٪)، و١٠ إيجابي (٩٫٦٪)، ورأي واحد مختلط (١٪). دي آراء، وممكن نزيل واحد يكون له أكتر من رأي.
+
+In a separate two-question CPU check with Qwen3-4B-Instruct-2507 (Q4_K_M, llama.cpp), the agent
+correctly declined a year-over-year comparison and returned 89.4% for the negative share. All four
+quotes matched the reviews. The verifier accepted two misleading descriptions in the answer.
+The 9.6% share is **positive**. The nine-aspect end-to-end score is **F1 = {{f4:e2e.9.f1}}**.
+Sentiment accuracy given gold aspects is **{{f4:final.taskB.accuracy}}**. Check the meaning of
+each figure against the tool output even after a verifier pass. This CPU check used a different
+inference backend from the 30-task evaluation and leaves those scores unchanged.
+
+## Recording sequence
+
 | # | Time | On screen | Narration (Egyptian Arabic) | Speaker |
 |---|---|---|---|---|
 | 1 | 0:00-0:30 | Title slide or notebook section 1 | "التقييم بالنجوم مش بيقول السبب. فندق 3 نجوم ممكن موقعه ممتاز وأوضه وحشة. إحنا عملنا سيستم بيقرا ريفيوهات الفنادق بالعربي، فصحى وعامية، ويطلع كل جانب اتكلموا عنه، رأيهم فيه إيه، والكلمة بالظبط اللي اشتكوا منها. وفوقه فريق agents بيجاوب مدير الفندق." | Member 3 (Hassan) |
