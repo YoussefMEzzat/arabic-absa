@@ -2669,7 +2669,7 @@ class AgentTools:
                 continue
             if "enum" in prop and value not in prop["enum"]:
                 return {"error": f"'{value}' is not valid for {arg}. Choose one of {prop['enum']}."}
-            if prop["type"] == "integer" and not isinstance(value, int):
+            if prop["type"] == "integer" and (not isinstance(value, int) or isinstance(value, bool)):
                 return {"error": f"{arg} must be an integer."}
             if prop["type"] == "array" and not isinstance(value, list):
                 return {"error": f"{arg} must be a list."}
@@ -2686,6 +2686,8 @@ class AgentTools:
         exact = self.hotels[self.hotels.name == hotel.strip()]
         if len(exact):
             return exact.iloc[0]
+        if all(w in GENERIC_HOTEL_WORDS for w in re.sub(r"[^\w\s]", " ", normalize_aggressive(hotel).lower()).split()):
+            raise ToolError(f"'{hotel}' is not a specific hotel name. Use find_hotel or one of the hotel names.")
         scored = process.extract(hotel_key(hotel), [hotel_key(n) for n in names], scorer=fuzz.WRatio, limit=2)
         if not scored or scored[0][1] < 85:
             raise ToolError(f"No hotel in the database matches '{hotel}'. Use find_hotel, or tell the user this "
@@ -3043,7 +3045,7 @@ class AgentSystem:
     def strip_unsupported(draft, bad_numbers, bad_ids):
         """Remove the sentences that carry unsupported numbers or citations; say how many were removed."""
         kept, removed = [], 0
-        for piece in re.split(r"(?<=[.!؟?\n])", draft):
+        for piece in re.split(r"(?<=[.!؟?\n])(?!\d)", draft):
             nums = set(numbers_in(piece))
             ids = {int(i) for i in CITATION_RE.findall(piece)}
             if nums & set(bad_numbers) or ids & set(bad_ids):

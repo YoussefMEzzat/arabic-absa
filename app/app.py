@@ -120,6 +120,11 @@ def dashboard(hotel):
 
 
 # ---------------- tab 3: ask the agents ----------------
+def show_quotes(answer):
+    """Gradio Markdown drops unknown HTML tags with their text, so show <review>x</review> as «x»."""
+    return answer.replace("<review>", "«").replace("</review>", "»")
+
+
 def ask(question):
     if not question or not question.strip():
         yield "اكتب سؤال.", ""
@@ -143,7 +148,7 @@ def ask(question):
         item = updates.get()
         if isinstance(item, tuple) and item[0] == "done":
             res = item[1]
-            yield res["answer"], rt.render_trace(res["trace"])
+            yield show_quotes(res["answer"]), rt.render_trace(res["trace"])
             return
         if isinstance(item, tuple) and item[0] == "error":
             yield f"حصل خطأ: {item[1]}", ""
@@ -153,11 +158,11 @@ def ask(question):
 
 def show_saved(name):
     res = json.loads(SAVED_RUNS[name].read_text(encoding="utf-8"))
-    return ("> 🗂️ **تشغيل محفوظ مسبقاً (saved run)، مش تشغيل مباشر.**\n\n" + res["answer"],
+    return ("> 🗂️ **تشغيل محفوظ مسبقاً (saved run)، مش تشغيل مباشر.**\n\n" + show_quotes(res["answer"]),
             rt.render_trace(res["trace"]))
 
 
-CSS = ".rtl, .rtl * {direction: rtl; text-align: right} table {direction: rtl}"
+CSS = ".rtl, .rtl * {direction: rtl; text-align: right}"   # no global table rule: it flipped the Dataframe headers but not the cells
 with gr.Blocks(title="تحليل آراء الفنادق", css=CSS) as demo:
     gr.Markdown("# 🏨 نظام ذكاء آراء الفنادق العربية\nنماذج مدرَّبة على SemEval-2016 + وكلاء ذكاء اصطناعي محليين",
                 elem_classes="rtl")
@@ -185,7 +190,7 @@ with gr.Blocks(title="تحليل آراء الفنادق", css=CSS) as demo:
         btn3.click(ask, q, [answer, trace_md])
         if SAVED_RUNS:
             gr.Markdown("### أمثلة محفوظة (saved runs)", elem_classes="rtl")
-            saved = gr.Dropdown(list(SAVED_RUNS), label="اختار مثال محفوظ")
+            saved = gr.Dropdown(list(SAVED_RUNS), value=None, label="اختار مثال محفوظ")   # no preselection, so example 1 fires .change
             saved.change(show_saved, saved, [answer, trace_md])
 
 if __name__ == "__main__":
